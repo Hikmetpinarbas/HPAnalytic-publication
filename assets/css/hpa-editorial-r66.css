@@ -1,0 +1,43 @@
+/* R66: readable editorial rhythm. All typefaces are the site's local OFL assets. */
+@font-face{font-family:HPAEditorial;src:url('/yazitipi/Newsreader.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:HPAInterface;src:url('/yazitipi/HankenGrotesk.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:HPAData;src:url('/yazitipi/JetBrainsMono.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+#premier-title{font-family:HPAEditorial,Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.08;text-wrap:balance;overflow-wrap:break-word}
+#premier-title .hpa-r21-subject,#premier-title .hpa-r21-thesis{font-family:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit}
+article.prose.hpa-editorial-r66{max-width:min(100%,74ch);margin-inline:auto;min-width:0;color:#e5e3dd;font-family:HPAInterface,'Hanken Grotesk',system-ui,sans-serif;font-size:clamp(17px,1.3vw,19px);line-height:1.68;font-kerning:normal;text-rendering:optimizeLegibility}
+.hpa-editorial-r66 > p,.hpa-editorial-r66 .hpa-evidence-copy > p{font-family:inherit;font-size:inherit;line-height:inherit;letter-spacing:0;margin:0 0 1.08em;max-width:none;overflow-wrap:break-word}
+.hpa-editorial-r66 > h2,.hpa-editorial-r66 > h3,.hpa-editorial-r66 .hpa-evidence-copy > h2,.hpa-editorial-r66 .hpa-evidence-copy > h3{font-family:HPAEditorial,Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.025em;line-height:1.16;color:#f4f2ec;text-wrap:balance}
+.hpa-editorial-r66 > h2,.hpa-editorial-r66 .hpa-evidence-copy > h2{font-size:clamp(27px,3.2vw,41px);margin:1.6em 0 .55em}
+.hpa-editorial-r66 > h3,.hpa-editorial-r66 .hpa-evidence-copy > h3{font-size:clamp(22px,2.4vw,29px);margin:1.25em 0 .45em}
+.hpa-editorial-r66 .hpa-evidence-pair{min-width:0;gap:0;align-items:start}
+.hpa-editorial-r66 .decision-pair-track{align-items:start;gap:12px;min-width:0;max-width:100%;scroll-snap-type:x mandatory}
+.hpa-editorial-r66 .decision-pair-track > :is(.r65-pizza,.kr-figure){flex:0 0 100%!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important;scroll-snap-align:start}
+.hpa-editorial-r66 .r65-pizza,.hpa-editorial-r66 .kr-figure,.hpa-editorial-r66 .r59-chart,.hpa-editorial-r66 .hpa-decision{max-width:100%;min-width:0;box-sizing:border-box}
+.hpa-editorial-r66 .r65-pizza h3,.hpa-editorial-r66 .kr-figure h3{font-family:HPAEditorial,Newsreader,Georgia,serif;font-weight:500;line-height:1.2;letter-spacing:-.02em}
+.hpa-editorial-r66 .r65-readout,.hpa-editorial-r66 .kr-readout,.hpa-editorial-r66 .r59-readout{font-family:HPAData,'JetBrains Mono',monospace;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.hpa-editorial-r66 .r65-story-frame figcaption,.hpa-editorial-r66 .r65-note,.hpa-editorial-r66 .r59-scope{font-family:HPAInterface,system-ui,sans-serif;letter-spacing:0}
+.hpa-editorial-r66 :is(button,select,a):focus-visible{outline:2px solid #b4ff39;outline-offset:2px}
+@media(max-width:700px){
+ .hpa-editorial-r66{font-size:17px;line-height:1.68}
+ .hpa-editorial-r66 > h2{font-size:clamp(26px,7.2vw,33px);margin-top:1.45em}
+ .hpa-editorial-r66 .r65-peers{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+ .hpa-editorial-r66 .r65-peers button,.hpa-editorial-r66 .r65-story-nav button{min-height:44px;white-space:nowrap}
+ .hpa-editorial-r66 .r65-readout{min-height:3em}
+}
+@media(prefers-reduced-motion:reduce){.hpa-editorial-r66 .r65-sector{transition:none!important}}
+
+/* Paired metric rings: one figure, a compact player rail, then the readout. */
+.hpa-editorial-r66 .r66-rings{margin:1.5em 0;padding:clamp(14px,3vw,24px);background:radial-gradient(ellipse at 45% 30%,#1b241e,#101217 75%);border:1px solid #30313a;border-radius:12px;min-width:0}
+.r66-rings figcaption h3{font:500 clamp(22px,2.7vw,32px)/1.15 HPAEditorial,Georgia,serif;letter-spacing:-.025em;color:#f4f2ec;margin:0 0 5px}
+.r66-rings figcaption p,.r66-ring-note{font:400 12px/1.5 HPAInterface,system-ui,sans-serif;color:#a5a5ae;margin:0 0 8px}
+.r66-ring-body{min-width:0}
+.r66-ring-plot{display:block;width:min(100%,230px);height:auto;margin:8px auto;touch-action:pan-y}
+.r66-ring-number{font:700 21px HPAData,monospace;fill:#f4f2ec}
+.r66-ring-unit{font:500 9px HPAInterface,system-ui,sans-serif;fill:#a5a5ae}
+.r66-ring-select{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:4px 0 7px;min-width:0}
+.r66-ring-select button{flex:none;min-height:40px;padding:7px 12px;border:1px solid #35363e;border-radius:20px;background:#14151a;color:#e5e3dd;font:500 13px/1.3 HPAInterface,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.r66-ring-select button[aria-pressed=true],.r66-ring-select button.is-preview{border-color:#b4ff39;color:#b4ff39}
+.r66-ring-read{display:flex;gap:4px 15px;flex-wrap:wrap;align-items:baseline;border-top:1px solid #34353e;padding:10px 0 5px;font:500 13px/1.5 HPAData,monospace;color:#e5e3dd;min-height:56px}
+.r66-ring-read strong{font:600 15px/1.5 HPAInterface,system-ui,sans-serif;color:#b4ff39}
+.r66-ring-note{margin:4px 0 0}
+@media(prefers-reduced-motion:reduce){.r66-rings *{animation:none!important;transition:none!important}}

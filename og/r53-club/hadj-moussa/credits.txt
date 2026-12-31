@@ -1,3 +1,3 @@
-HPAnalytic · Fotoğraf kaynağı: Feyenoord
-https://www.feyenoord.com/nl/news/feyenoord-boekt-zevende-zege-op-rij-030525
-Kadraj ve grafik uyarlaması: HPAnalytic.
+HPAnalytic · Özgün veri görselleştirmesi.
+Kaynak: makaledeki kapsamı belirtilen oyuncu özetleri.
+Fotoğraf kullanılmadı. Tasarım: HPAnalytic.

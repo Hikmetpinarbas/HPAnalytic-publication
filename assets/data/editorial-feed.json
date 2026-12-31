@@ -1,1 +1,48 @@
-{"items":[{"source":"HPAnalytic","text":"Çizim Atölyesi","type":"navigation","url":"/atolye.html"},{"source":"HPAnalytic","text":"Premier analizleri ve yazılar","type":"navigation","url":"/yazi/index.html"},{"source":"HPAnalytic","text":"HPAnalytic yayın ilkeleri","type":"navigation","url":"/lab/manifesto.html"},{"source":"HPAnalytic","text":"Beşiktaş’ın dört stoper adayı: Savunmadan oyunu büyütmenin dört yolu","type":"article","url":"/premier-besiktas-stoper.html"},{"source":"HPAnalytic","text":"Anis Hadj Moussa: Beşiktaş’ın sağında çalım oyunu nasıl değiştirir?","type":"article","url":"/premier-hadj-moussa.html"},{"source":"HPAnalytic","text":"Winsley Boteli: Galatasaray’ın ceza sahasına yeni bir tehdit mi?","type":"article","url":"/premier-boteli.html"},{"source":"HPAnalytic","text":"Matvey Kislyak: Galatasaray’ın pas oyununa yeni bir yol mu?","type":"article","url":"/premier-kislyak.html"}],"mode":"site_navigation","schema":"hpa.site.feed.v1"}
+{
+  "items": [
+    {
+      "source": "HPAnalytic",
+      "text": "Çizim Atölyesi",
+      "type": "navigation",
+      "url": "/atolye.html"
+    },
+    {
+      "source": "HPAnalytic",
+      "text": "Premier analizleri ve yazılar",
+      "type": "navigation",
+      "url": "/yazi/index.html"
+    },
+    {
+      "source": "HPAnalytic",
+      "text": "HPAnalytic yayın ilkeleri",
+      "type": "navigation",
+      "url": "/lab/manifesto.html"
+    },
+    {
+      "source": "HPAnalytic",
+      "text": "Beşiktaş’ın dört stoper adayı: Hava topu mu, pasla çıkış mı?",
+      "type": "article",
+      "url": "/premier-besiktas-stoper.html"
+    },
+    {
+      "source": "HPAnalytic",
+      "text": "Anis Hadj Moussa: Beşiktaş sağda bire biri kazanır mı?",
+      "type": "article",
+      "url": "/premier-hadj-moussa.html"
+    },
+    {
+      "source": "HPAnalytic",
+      "text": "Winsley Boteli: Galatasaray’ın ceza sahasında yeni bir seçenek mi?",
+      "type": "article",
+      "url": "/premier-boteli.html"
+    },
+    {
+      "source": "HPAnalytic",
+      "text": "Matvey Kislyak: Galatasaray pasla bir hat daha aşabilir mi?",
+      "type": "article",
+      "url": "/premier-kislyak.html"
+    }
+  ],
+  "mode": "site_navigation",
+  "schema": "hpa.site.feed.v1"
+}

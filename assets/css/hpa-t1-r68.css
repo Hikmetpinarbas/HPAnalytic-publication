@@ -1,0 +1,11 @@
+@import url('/assets/css/hpa-spatial-r68.css');
+.t1-plot{width:100%;display:block;height:auto;max-height:440px;margin:0 auto}.t1-sector{cursor:pointer;outline:none}.t1-sector.is-active path:first-child,.t1-sector:focus-visible path:first-child{stroke:#b4ff39;stroke-width:2}.t1-axis-number{fill:#f4f2ec;font:600 12px HPAMono,monospace}.t1-center{fill:#f4f2ec;font:600 17px HPAUI,system-ui}.t1-score{fill:#f4f2ec;font:500 41px HPAHead,Georgia}.t1-label{fill:#a5a5ae;font:500 12px HPAUI,system-ui}.t1-area{padding:12px 20px;background:radial-gradient(ellipse at center,#1b291e,#101217 75%)}.t1-area svg{max-width:690px}.t1-area [role=button]{cursor:pointer}.t1-area [role=button]:focus-visible{outline:2px solid #b4ff39}.t1-stat{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px;color:#a5a5ae;font:13px HPAMono,monospace}.t1-stat b{color:#b4ff39}.t1-plot .t1-fill{transition:opacity .15s}.t1-plot .t1-sector:not(.is-active) .t1-fill{opacity:.72}#t1-read{white-space:normal}.t1-note{font:12px/1.5 HPAUI,system-ui;color:#a5a5ae;padding:10px 20px}.hpa-sp-stage .hpa-sp-filters[hidden]{display:none}
+
+#t1-metrics{padding:9px 20px;display:flex;gap:6px;overflow-x:auto}#t1-metrics[hidden]{display:none}#t1-metrics button{flex:none;border:1px solid #30363a;border-radius:20px;background:#14151a;color:#a5a5ae;padding:6px 10px;font:500 12px HPAUI,system-ui;min-height:38px}#t1-metrics button[aria-pressed=true]{color:#b4ff39;border-color:#b4ff39}
+
+.t1-area{display:grid;place-items:center;aspect-ratio:16/9;max-height:65vh;overflow:hidden}
+.t1-area[data-aspect="1:1"]{aspect-ratio:1;max-width:760px;margin:auto}
+.t1-area[data-aspect="9:16"]{aspect-ratio:9/16;max-width:460px;max-height:none;margin:auto}
+.t1-area svg{max-height:100%;width:100%;height:100%}
+
+.t1-team-a,.t1-team-b{font:600 12px HPAUI,system-ui,sans-serif}.t1-team-a{fill:#b4ff39}.t1-team-b{fill:#ff6b35}
