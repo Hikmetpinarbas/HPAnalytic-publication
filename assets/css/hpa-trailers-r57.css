@@ -1,0 +1,28 @@
+
+@font-face{font-family:HPNews;src:url('/yazitipi/Newsreader.woff2') format('woff2');font-weight:300 600;font-display:swap}
+@font-face{font-family:HPHanken;src:url('/yazitipi/HankenGrotesk.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:HPMono;src:url('/yazitipi/JetBrainsMono.woff2') format('woff2');font-weight:400 600;font-display:swap}
+.film-page{margin:0;background:#0a0a0c;color:#f4f2ec;font-family:HPHanken,sans-serif;min-height:100vh}
+.film-page *{box-sizing:border-box}.film-page a{color:inherit}.film-page a:focus-visible,.film-page video:focus-visible,.hpa-trailer-link:focus-visible{outline:2px solid #b4ff39;outline-offset:4px}
+.film-header,.film-footer{max-width:1180px;margin:auto;padding:20px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2a33}
+.film-header a{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:600}.film-header img{display:block}
+.film-page main{max-width:1180px;margin:auto;padding:clamp(36px,6vw,84px) 20px}
+.film-page h1,.film-page h2{font-family:HPNews,Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.07}
+.film-page h1{font-size:clamp(2.2rem,5.5vw,4.9rem);max-width:18ch;margin:12px 0}
+.kicker{font:600 .73rem/1.5 HPMono,monospace;letter-spacing:.1em;color:#b4ff39}
+.film-lede,.film-note{color:#a5a5ad;line-height:1.55;max-width:55ch}
+.film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:38px}
+.film{min-width:0;border-top:1px solid #2a2a33;padding-top:15px;scroll-margin-top:20px}
+.film-copy h2{font-size:clamp(1.65rem,3vw,2.6rem);margin:6px 0}.film-copy p{margin:4px 0 10px}
+.screen{position:relative;background:#14151a;border:1px solid #2a2a33;border-radius:12px;overflow:hidden}
+.screen video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0a0a0c}
+.screen.is-vertical{max-width:390px;margin:auto}.screen.is-vertical video{aspect-ratio:9/16}
+.film-link{position:absolute;top:10px;right:10px;z-index:2;background:#0a0a0cdd;border:1px solid #b4ff39;color:#b4ff39!important;border-radius:99px;padding:8px 12px;text-decoration:none;font:600 .75rem/1.3 HPHanken,sans-serif}
+.film-link:hover{background:#b4ff39;color:#0a0a0c!important}
+.film-note{font-size:.9rem}.film-footer{border-top:1px solid #2a2a33;border-bottom:0;color:#a5a5ad;font-size:.85rem}
+.hpa-trailer-link{display:inline-flex;align-items:center;gap:.45rem;font:600 .85rem/1.4 'Hanken Grotesk',sans-serif;color:#b4ff39!important;text-decoration:none;padding:8px 0;min-height:36px}.hpa-trailer-link:hover{text-decoration:underline}
+@media(max-width:700px){.film-grid{grid-template-columns:1fr;gap:26px}.film-page main{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.film-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border:1px solid #b4ff39;border-radius:50%;display:grid;place-items:center;color:#b4ff39;background:#0a0a0cbb;cursor:pointer}
+.film-play[hidden]{display:none}.film-play svg{width:23px;height:23px}.film-play:hover{background:#b4ff39;color:#0a0a0c}.film-fallback{position:absolute;bottom:12px;left:12px;background:#0a0a0c;padding:8px;border-radius:8px}

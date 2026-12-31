@@ -183,13 +183,14 @@
     context.append(svg,ticker,out);paint();
    }
    }
-   let requested=0,timer;
+   let requested=0,timer,programmatic=false;
    const offset=i=>slides[i].getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft;
    const current=()=>slides.reduce((b,_,i)=>Math.abs(offset(i)-track.scrollLeft)<Math.abs(offset(b)-track.scrollLeft)?i:b,0);
    let last=0;function sync(){const i=current();if(i!==last){last=i;slides[i].dispatchEvent(new CustomEvent('hpa:chart-slide',{bubbles:true}))}count.textContent=(i+1)+' / '+slides.length+' · '+(i===0?'Saha görevi':i===1?'Hedef takım':i===3&&data.duelProfiles?'Mücadele profilleri':data.fitness?'Takımın fiziksel referansı':'Profil akranları');prev.disabled=i===0;next.disabled=i===slides.length-1;}
-   function go(i){requested=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:offset(requested),behavior:rm.matches?'instant':'smooth'});sync()}
+   function go(i){clearTimeout(timer);programmatic=true;requested=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:offset(requested),behavior:rm.matches?'instant':'smooth'});sync()}
    prev.onclick=()=>go(requested-1);next.onclick=()=>go(requested+1);
-   track.addEventListener('scroll',()=>{sync();clearTimeout(timer);timer=setTimeout(()=>{requested=current();sync()},150)},{passive:true});
+   for(const type of ['pointerdown','touchstart','wheel','focusin'])track.addEventListener(type,()=>{programmatic=false;requested=current()},{passive:true});
+   track.addEventListener('scroll',()=>{if(!programmatic)requested=current();sync();clearTimeout(timer);timer=setTimeout(()=>{requested=current();programmatic=false;sync()},150)},{passive:true});
    track.addEventListener('keydown',e=>{if(e.target!==track)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(requested+(e.key==='ArrowLeft'?-1:1))}});
    roleRender();compareRender();contextRender();sync();
    let lastWidth=plotWidth(compare);

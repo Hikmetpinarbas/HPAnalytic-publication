@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const s=fs.readFileSync('assets/js/hpa-decision-r46.js','utf8');
+const a=s.indexOf('let requested=0'),z=s.indexOf('roleRender();compareRender();contextRender();sync();',a);
+assert(a>=0&&z>a);const block=s.slice(a,z);
+const listeners={},track={scrollLeft:0,addEventListener:(n,f)=>listeners[n]=f,getBoundingClientRect:()=>({left:0}),scrollTo:o=>{track.target=o.left}};
+const slides=Array.from({length:4},(_,i)=>({getBoundingClientRect:()=>({left:i*300-track.scrollLeft}),dispatchEvent:()=>{}}));
+const prev={},next={},count={},data={fitness:true},rm={matches:false};
+vm.runInNewContext(block,{track,slides,prev,next,count,data,rm,CustomEvent:function(){},setTimeout:()=>1,clearTimeout:()=>{},Math});
+listeners.pointerdown();track.scrollLeft=300;listeners.scroll();next.onclick();assert.equal(track.target,600,'swipe then next');
+track.scrollLeft=600;listeners.scroll();prev.onclick();assert.equal(track.target,300,'previous from selected target');
+next.onclick();next.onclick();assert.equal(track.target,900,'rapid repeated navigation preserves target');
+listeners.wheel();track.scrollLeft=0;listeners.scroll();next.onclick();assert.equal(track.target,300,'wheel resets programmatic state');
+console.log('4/4 carousel state tests PASS');
