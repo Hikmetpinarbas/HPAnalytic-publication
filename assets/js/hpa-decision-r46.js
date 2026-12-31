@@ -186,12 +186,13 @@
    let requested=0,timer,programmatic=false;
    const offset=i=>slides[i].getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft;
    const current=()=>slides.reduce((b,_,i)=>Math.abs(offset(i)-track.scrollLeft)<Math.abs(offset(b)-track.scrollLeft)?i:b,0);
-   let last=0;function sync(){const i=current();if(i!==last){last=i;slides[i].dispatchEvent(new CustomEvent('hpa:chart-slide',{bubbles:true}))}count.textContent=(i+1)+' / '+slides.length+' · '+(i===0?'Saha görevi':i===1?'Hedef takım':i===3&&data.duelProfiles?'Mücadele profilleri':data.fitness?'Takımın fiziksel referansı':'Profil akranları');prev.disabled=i===0;next.disabled=i===slides.length-1;}
+   let last=0;function sync(){const i=current();if(i!==last){last=i;slides[i].dispatchEvent(new CustomEvent('hpa:chart-slide',{bubbles:true}))}count.textContent=(i+1)+' / '+slides.length+' · '+(slides[i].querySelector?.('h3')?.textContent?.trim()||'Grafik');prev.disabled=i===0;next.disabled=i===slides.length-1;}
    function go(i){clearTimeout(timer);programmatic=true;requested=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:offset(requested),behavior:rm.matches?'instant':'smooth'});sync()}
    prev.onclick=()=>go(requested-1);next.onclick=()=>go(requested+1);
    for(const type of ['pointerdown','touchstart','wheel','focusin'])track.addEventListener(type,()=>{programmatic=false;requested=current()},{passive:true});
-   track.addEventListener('scroll',()=>{if(!programmatic)requested=current();sync();clearTimeout(timer);timer=setTimeout(()=>{requested=current();programmatic=false;sync()},150)},{passive:true});
-   track.addEventListener('keydown',e=>{if(e.target!==track)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(requested+(e.key==='ArrowLeft'?-1:1))}});
+   const onScroll=()=>{if(!programmatic)requested=current();sync();clearTimeout(timer);timer=setTimeout(()=>{requested=current();programmatic=false;sync()},150)};
+   track.addEventListener('scroll',()=>{const scheduler=globalThis.__AG_SCHEDULER__;if(scheduler?.scheduleOnce)scheduler.scheduleOnce(track,onScroll,{allowReducedMotion:true});else onScroll()},{passive:true});
+   track.addEventListener('keydown',e=>{if(e.target!==track)return;if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();go(e.key==='Home'?0:e.key==='End'?slides.length-1:requested+(e.key==='ArrowLeft'?-1:1))}});
    roleRender();compareRender();contextRender();sync();
    let lastWidth=plotWidth(compare);
    if('ResizeObserver' in window){const observer=new ResizeObserver(()=>{const width=plotWidth(compare);if(width===lastWidth)return;lastWidth=width;compareRender(true);contextRender();go(requested)});observer.observe(track)}

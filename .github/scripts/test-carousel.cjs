@@ -10,4 +10,6 @@ listeners.pointerdown();track.scrollLeft=300;listeners.scroll();next.onclick();a
 track.scrollLeft=600;listeners.scroll();prev.onclick();assert.equal(track.target,300,'previous from selected target');
 next.onclick();next.onclick();assert.equal(track.target,900,'rapid repeated navigation preserves target');
 listeners.wheel();track.scrollLeft=0;listeners.scroll();next.onclick();assert.equal(track.target,300,'wheel resets programmatic state');
-console.log('4/4 carousel state tests PASS');
+let prevented=false;listeners.keydown({target:track,key:'End',preventDefault:()=>prevented=true});assert(prevented);assert.equal(track.target,900,'End reaches last slide');
+listeners.keydown({target:track,key:'Home',preventDefault:()=>{}});assert.equal(track.target,0,'Home returns to first slide');
+console.log('6/6 carousel state tests PASS');
