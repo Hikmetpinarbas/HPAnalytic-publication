@@ -24,15 +24,15 @@ async function boot(root){
  function pitch(){
   svg.selectAll('*').remove();
   const defs=svg.append('defs'),g=defs.append('linearGradient').attr('id','sp-grass').attr('x2','0').attr('y2','1');
-  g.append('stop').attr('stop-color','#234a33');g.append('stop').attr('offset','1').attr('stop-color','#102a1c');
+  g.append('stop').attr('stop-color','#14151a');g.append('stop').attr('offset','1').attr('stop-color','#0f0f13');
   const base=svg.append('g').attr('aria-hidden','true');
   base.append('rect').attr('width',105).attr('height',68).attr('fill','url(#sp-grass)');
-  base.selectAll('rect.stripe').data(d3.range(7)).join('rect').attr('x',i=>i*15).attr('width',15).attr('height',68).attr('fill',(i)=>i%2?'#000':'#b4ff39').attr('opacity',i=>i%2?.09:.055);
+  base.selectAll('rect.stripe').data(d3.range(7)).join('rect').attr('x',i=>i*15).attr('width',15).attr('height',68).attr('fill',(i)=>i%2?'#0a0a0c':'#1b1b21').attr('opacity',i=>i%2?.09:.055);
   const l=base.append('g').attr('class','hpa-sp-lines');
   l.append('rect').attr('x',.2).attr('y',.2).attr('width',104.6).attr('height',67.6);
   l.append('path').attr('d','M52.5 0V68 M0 13.84H16.5V54.16H0 M105 13.84H88.5V54.16H105 M0 24.84H5.5V43.16H0 M105 24.84H99.5V43.16H105 M16.5 26.69 A9.15 9.15 0 0 1 16.5 41.31 M88.5 26.69 A9.15 9.15 0 0 0 88.5 41.31');
   l.append('circle').attr('cx',52.5).attr('cy',34).attr('r',9.15);
-  for(const x of [11,52.5,94])l.append('circle').attr('cx',x).attr('cy',34).attr('r',.23).attr('fill','#e0ebd9');
+  for(const x of [11,52.5,94])l.append('circle').attr('cx',x).attr('cy',34).attr('r',.23).attr('fill','#f4f2ec');
   return svg.append('g').attr('class','sp-layer');
  }
  const fmtRow=(r)=>r.desc;
@@ -54,11 +54,11 @@ async function boot(root){
  function ripple(e){pulseRipple(field,e,!paused)}
  function shake(){shakeLocal(svg.node(),!paused)}
  function radialPitch(){
-  svg.selectAll('*').remove();svg.append('rect').attr('width',105).attr('height',68).attr('rx',2).attr('fill','#101814');
-  const g=svg.append('g').attr('fill','none').attr('stroke','#73877b').attr('stroke-opacity',.35);
+  svg.selectAll('*').remove();svg.append('rect').attr('width',105).attr('height',68).attr('rx',2).attr('fill','#14151a');
+  const g=svg.append('g').attr('fill','none').attr('stroke','#8a8a93').attr('stroke-opacity',.35);
   for(const r of [6,12,18,24,30])g.append('circle').attr('cx',52.5).attr('cy',34).attr('r',r).attr('stroke-width',.15).attr('stroke-dasharray','1 1.4');
   g.append('path').attr('d','M18 34H87 M52.5 2V66').attr('stroke-width',.12);
-  const labels=svg.append('g').attr('fill','#a5a5ae').attr('font-size',1.8).attr('text-anchor','middle');
+  const labels=svg.append('g').attr('fill','#8a8a93').attr('font-size',1.8).attr('text-anchor','middle');
   labels.append('text').attr('x',52.5).attr('y',3).text('Sol');labels.append('text').attr('x',52.5).attr('y',67).text('Sağ');
   labels.append('text').attr('x',88).attr('y',33).text('İleri');labels.append('text').attr('x',17).attr('y',33).text('Geri');
   return svg.append('g').attr('class','sp-layer');
@@ -83,7 +83,7 @@ async function boot(root){
    const pos=(n)=>radial?[52.5+(n.x-origin.x)*factor,34+(n.y-origin.y)*factor]:[n.x,n.y];
    const es=radial?ns.map((_,i)=>[focusPlayer,i]).filter(e=>e[0]!==e[1]):data.edges[team];
    const hull=radial?null:computeBlockMetrics(ns,[],Object.fromEntries(ns.map(n=>[n.name,n]))).hull;
-   if(hull)layer.append('path').attr('d','M'+hull.map(p=>p.join(',')).join('L')+'Z').attr('fill','#b4ff39').attr('opacity',.06).attr('stroke','#b4ff39').attr('stroke-width',.2);
+   if(hull)layer.append('path').attr('d','M'+hull.map(p=>p.join(',')).join('L')+'Z').attr('fill','#f4f2ec').attr('fill-opacity',.035).attr('stroke','#b4ff39').attr('stroke-opacity',.55).attr('stroke-width',.2);
    const lines=layer.append('g').selectAll('line').data(es).join('line').attr('class','hpa-sp-edge').attr('x1',e=>pos(ns[e[0]])[0]).attr('y1',e=>pos(ns[e[0]])[1]).attr('x2',e=>pos(ns[e[1]])[0]).attr('y2',e=>pos(ns[e[1]])[1]);
    rows=ns.map((n,i)=>({...n,label:n.name,desc:n.name+' · '+fmt(n.n)+' pas denemesi · '+fmt(n.accurate)+' isabetli · '+es.filter(e=>e.includes(i)).length+' yakın komşu'}));
    const m=layer.append('g').selectAll('g').data(rows).join('g').attr('class','hpa-sp-node').attr('transform',r=>'translate('+pos(r)[0]+' '+pos(r)[1]+')');
@@ -92,7 +92,7 @@ async function boot(root){
   }else{
    rows=Array.from({length:15},(_,i)=>{const z=Math.floor(i/5),c=i%5,v=data.zones.find(x=>x.team===team&&x.zone===z&&x.corridor===c)||{passes:0,accurate:0};
     const corridor=['Sol çizgi','Sol iç koridor','Merkez','Sağ iç koridor','Sağ çizgi'][c];return {zone:z,corridor:c,label:(z+1)+'. Bölge · '+corridor,desc:(z+1)+'. Bölge · '+corridor+' · '+fmt(v.passes||0)+' pas · '+fmt(v.accurate||0)+' isabetli · '+fmt(v.progressive||0)+' ilerletici',n:v.passes||0}});
-   const density=data.density.filter(x=>x.team===team),radius=d3.scaleSqrt().domain([0,Math.max(1,...density.map(x=>x.passes))]).range([.15,1.85]),color=d3.scaleLinear().domain([0,.5,1]).range(['#547a61','#b4ff39','#ff6b35']).clamp(true);
+   const density=data.density.filter(x=>x.team===team),radius=d3.scaleSqrt().domain([0,Math.max(1,...density.map(x=>x.passes))]).range([.15,1.85]),color=d3.scaleLinear().domain([0,.5,1]).range(['#8a8a93','#b4ff39','#ff6b35']).clamp(true);
    layer.append('g').attr('aria-hidden','true').selectAll('circle').data(density).join('circle').attr('class','sp-density-dot')
     .attr('cx',d=>d.x).attr('cy',d=>d.y).attr('r',d=>radius(d.passes)).attr('fill',d=>color((d.progressive||0)/Math.max(1,d.passes)));
    const m=layer.append('g').selectAll('rect').data(rows).join('rect').attr('class','hpa-sp-zone').attr('x',r=>r.zone*35).attr('y',r=>r.corridor*68/5).attr('width',35).attr('height',68/5).attr('fill','transparent');

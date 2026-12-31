@@ -6,7 +6,7 @@ from matplotlib.patches import Wedge
 from mplsoccer import Pitch
 r=Path(__file__).resolve().parents[1];d=json.loads((r/'assets/data/spatial-r68.json').read_text());t=json.loads((r/'assets/data/t1-r68.json').read_text());tm='Galatasaray' if 'Galatasaray' in d['teams'] else d['teams'][0]
 out=r/'og/r68';out.mkdir(parents=True,exist_ok=True)
-bg='#0a0a0c';lime='#b4ff39';orange='#ff6b35';ink='#f4f2ec';mut='#a5a5ae'
+bg='#0a0a0c';lime='#b4ff39';orange='#ff6b35';ink='#f4f2ec';mut='#8a8a93'
 def canvas(title,sub):
  fig=plt.figure(figsize=(12,6.3),dpi=100,facecolor=bg)
  fig.text(.06,.94,'HPANALYTIC  /  SAHA DENEYİMİ',color=lime,fontsize=11,weight='bold')
@@ -15,12 +15,14 @@ def canvas(title,sub):
  fig.text(.06,.035,'SportsBase  ·  Galatasaray – FC Barcelona  ·  13.10.2026',color=mut,fontsize=9)
  return fig
 def save(fig,n):
+ if n not in ('pas','alan'):
+  plt.close(fig);return
  fig.savefig(out/(n+'-link.jpg'),dpi=100,facecolor=bg,pil_kwargs={'quality':92})
  fig.savefig(r/'graphics/r68'/(n+'-fallback.svg'),facecolor=bg,format='svg')
  plt.close(fig)
  f=r/'graphics/r68'/(n+'-fallback.svg')
  f.write_text('\n'.join(line.rstrip() for line in f.read_text().splitlines())+'\n')
-pitch=Pitch(pitch_type='uefa',pitch_color='#183826',line_color='#e0ebd9',linewidth=1.5,stripe=True,stripe_color='#1d402c')
+pitch=Pitch(pitch_type='uefa',pitch_color='#0f0f13',line_color='#8a8a93',linewidth=1.5,stripe=True,stripe_color='#14151a')
 fig=canvas('Pas Ağı','Oyuncu pas başlangıçlarının konumsal yakınlığı')
 ax=fig.add_axes([.07,.09,.86,.66]);pitch.draw(ax=ax);ns=d['nodes'][tm]
 for a,b in d['edges'][tm]:ax.plot([ns[a]['x'],ns[b]['x']],[68-ns[a]['y'],68-ns[b]['y']],color=lime,lw=.9,alpha=.55,ls='--',zorder=3)
