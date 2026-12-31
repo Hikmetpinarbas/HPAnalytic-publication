@@ -5,3 +5,6 @@
 .hpa-r34-motion{--hpa-r34-focus:0}
 .hpa-axis-figure.hpa-r34-motion,.hpa-count-figure.hpa-r34-motion{border-color:color-mix(in srgb,#2A2A33,#B4FF39 calc(var(--hpa-r34-focus)*12%))}
 @media(prefers-reduced-motion:reduce){.hpa-atmosphere-cover picture::after{display:none;transition:none}}
+
+/* Decision panels share the editorial focus without moving or dimming data. */
+.hpa-decision.hpa-r34-motion{border-color:color-mix(in srgb,#2A2A33,#B4FF39 calc(var(--hpa-r34-focus)*24%))}

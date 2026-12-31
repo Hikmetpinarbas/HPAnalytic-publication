@@ -7,7 +7,7 @@ function boot(){
  g.registerPlugin(st);
  const triggers=[],cleanup=[],pauseLights=[];
  const life=new AbortController();
- const figures=[...document.querySelectorAll('.hpa-axis-figure,.hpa-count-figure,.hpa-atmosphere-cover')];
+ const figures=[...document.querySelectorAll('.hpa-axis-figure,.hpa-count-figure,.hpa-atmosphere-cover,.hpa-decision')];
  for(const el of figures){
   el.classList.add('hpa-r34-motion');
   const focus=()=>{if(rm.matches||document.hidden)return;g.to(el,{'--hpa-r34-focus':1,duration:.38,ease:'power2.out',overwrite:true})};

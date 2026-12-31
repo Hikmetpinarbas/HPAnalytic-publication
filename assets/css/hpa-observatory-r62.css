@@ -1,0 +1,50 @@
+/* HPA r62 — observatory atmosphere for the hero pitch.
+   Additive only: two non-interactive pseudo-element layers on #hpa-saha-mount.
+   Driven by --obs-x / --obs-y / --obs-i written by hpa-observatory-r62.js.
+   Without JS the custom-property defaults give a calm, static centre glow. */
+#hpa-saha-mount {
+  --obs-x: 50%;
+  --obs-y: 50%;
+  --obs-i: 0.18;
+  position: relative;
+  isolation: isolate;
+}
+#hpa-saha-mount::before,
+#hpa-saha-mount::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+/* light: soft lime bloom behind the pitch, never above readable content */
+#hpa-saha-mount::before {
+  z-index: -1;
+  background:
+    radial-gradient(34% 42% at var(--obs-x) var(--obs-y),
+      rgba(180, 255, 57, calc(0.10 + var(--obs-i) * 0.16)) 0%,
+      rgba(180, 255, 57, 0) 100%),
+    radial-gradient(70% 90% at 50% 112%, rgba(20, 21, 26, 0.9) 0%, rgba(20, 21, 26, 0) 70%);
+}
+/* depth: edge vignette that opens around the focused zone */
+#hpa-saha-mount::after {
+  z-index: 2;
+  opacity: calc(0.25 + var(--obs-i) * 0.6);
+  background: radial-gradient(46% 58% at var(--obs-x) var(--obs-y),
+    rgba(7, 8, 12, 0) 0%, rgba(7, 8, 12, 0.34) 100%);
+}
+/* a selected zone gets one crisp lime edge so selection reads without motion */
+#hpa-saha-mount .hpai-cell.is-pinned.is-active rect,
+#hpa-saha-mount .hpai-cell:focus-visible rect {
+  filter: drop-shadow(0 0 6px rgba(180, 255, 57, 0.45));
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hpa-saha-mount .hpai-cell rect { transition: filter 0.28s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hpa-saha-mount .hpai-cell rect { transition: none; }
+}
+@media print {
+  #hpa-saha-mount::before,
+  #hpa-saha-mount::after { display: none; }
+}

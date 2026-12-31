@@ -26,7 +26,7 @@
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){gl.deleteProgram(prog);gl.deleteShader(a);gl.deleteShader(b);return false;}
  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  res={a,b,buf,prog,p:gl.getAttribLocation(prog,'p'),u:gl.getUniformLocation(prog,'u_light')};return true;}
- function fallback(){stage.dataset.hpaLight='fallback';}
+ function fallback(){stage.dataset.hpaLight='fallback';if(canvas){canvas.hidden=true;canvas.style.display='none';}}
  function ensure(){if(canvas)return !!res&&!lost;canvas=document.createElement('canvas');canvas.className='hpa-editorial-light';canvas.setAttribute('aria-hidden','true');stage.prepend(canvas);
  try{gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,premultipliedAlpha:false,powerPreference:'low-power'});}catch{}
  if(!gl){canvas.remove();fallback();return false;}
@@ -38,17 +38,18 @@
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
  gl.viewport(0,0,w,h);gl.useProgram(res.prog);gl.bindBuffer(gl.ARRAY_BUFFER,res.buf);gl.enableVertexAttribArray(res.p);gl.vertexAttribPointer(res.p,2,gl.FLOAT,false,0,0);
  gl.uniform2f(res.u,pointer[0],pointer[1]);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
- stage.dataset.hpaLight='active';}
+ canvas.hidden=false;canvas.style.removeProperty('display');stage.dataset.hpaLight='active';}
  function schedule(){if(!disposed&&visible&&!document.hidden&&!rm.matches)sch.scheduleOnce(id,draw);}
  function setPointer(e){if(!visible||rm.matches)return;const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,1-(e.clientY-r.top)/r.height));pointer=[.55+x*.35,.57+y*.35];schedule();}
  const ac=new AbortController(),o={passive:true,signal:ac.signal};
  stage.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')setPointer(e);},o);
  stage.addEventListener('pointerdown',setPointer,o);
  stage.addEventListener('pointerleave',()=>{pointer=[.76,.83];schedule();},o);
- const io=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)schedule();},{threshold:.01}):null;
+ const io=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)schedule();else fallback();},{threshold:.01}):null;
  if(io)io.observe(stage);else {visible=true;schedule();}
  const ro=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;ro?.observe(stage);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueMicrotask(schedule);},o);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)fallback();else queueMicrotask(schedule);},o);
  rm.addEventListener('change',()=>{if(rm.matches)fallback();else schedule();},o);
- window.addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;ac.abort();io?.disconnect();ro?.disconnect();free();canvas?.remove();},{once:true});
+ window.addEventListener('pageshow',e=>{if(e.persisted)schedule();},o);
+ window.addEventListener('pagehide',e=>{fallback();if(e.persisted)return;disposed=true;ac.abort();io?.disconnect();ro?.disconnect();free();canvas?.remove();},{signal:ac.signal});
 })();

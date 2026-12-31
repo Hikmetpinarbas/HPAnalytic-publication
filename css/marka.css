@@ -123,3 +123,14 @@
 .site-header .logo-name svg{filter:drop-shadow(0 0 3px #39ff1426)}
 #hpa-h04 .site-header .logo{min-width:0;flex:0 1 auto}
 #hpa-h04 .site-header .logo-name{width:clamp(130px,48vw,290px)}
+/* Preserve the complete mark for readers who request reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark, .logo-mark .pitch-goals, .logo-mark .pitch-lines,
+  .logo-mark .pitch-dots, .site-header > .logo-live {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  .site-header > .logo-live { background: #B4FF39; box-shadow: none; }
+}

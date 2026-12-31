@@ -61,3 +61,6 @@
 .hpa-decision .decision-mark:focus-visible .dp-halo{opacity:1;stroke:#B4FF39;stroke-width:2}
 .hpa-decision .decision-ticker{overscroll-behavior-x:contain;scroll-snap-type:x proximity}
 .hpa-decision .decision-ticker button{scroll-snap-align:start;white-space:nowrap}
+
+/* Direct labels follow the selected mark without obscuring the underlying plot. */
+.dp-direct-label{font:600 11px "Hanken Grotesk",system-ui,sans-serif;fill:#B4FF39;stroke:#0A0A0C;stroke-width:3;stroke-linejoin:round;paint-order:stroke fill;pointer-events:none}

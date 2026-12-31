@@ -6,6 +6,15 @@
  const E=(tag,cl,txt)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt!==undefined)e.textContent=txt;return e};
  const S=(tag,a={},txt)=>{const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;return e};
  const fmt=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:2});
+ // Selected data is labelled directly on the plot; the live readout remains the accessible equivalent.
+ function directLabel(svg,p,cx,cy,width){
+  let label=svg.querySelector('.dp-direct-label');
+  if(!label){label=S('text',{class:'dp-direct-label','aria-hidden':'true','pointer-events':'none'});svg.append(label)}
+  const value=p.name+' · '+fmt(p.x);label.textContent=value;
+  let len=0;try{len=label.getComputedTextLength()}catch{};if(!len)len=value.length*6.5;
+  const x=Math.max(4,Math.min(width-len-4,cx>width*.55?cx-len-10:cx+10));
+  label.setAttribute('x',x);label.setAttribute('y',Math.max(28,Math.min(240,cy-15)));
+ }
  function boot(){
   for(const root of document.querySelectorAll('[data-decision-r46]')){
    if(root.dataset.ready)continue;
@@ -99,7 +108,7 @@
     }
    }
    function compareRender(keep=false){
-    compare.replaceChildren();const base=data.candidates[ci],c=view?{...base,x:base.aerialX,y:base.aerialY,minutes:data.duelProfiles?.find(p=>p.name===base.name)?.minutes??base.minutes}:base,ts=data.targets.map(p=>view?{...p,x:p.aerialX,y:p.aerialY}:p).filter(p=>Number.isFinite(p.x)&&(data.oneDimensional||Number.isFinite(p.y)));
+    compare.replaceChildren();const base=data.candidates[ci],c=view?{...base,x:base.aerialX,y:base.aerialY,minutes:base.minutes}:base,ts=data.targets.map(p=>view?{...p,x:p.aerialX,y:p.aerialY}:p).filter(p=>Number.isFinite(p.x)&&(data.oneDimensional||Number.isFinite(p.y)));
     if(!Number.isFinite(c.x)||(!data.oneDimensional&&!Number.isFinite(c.y))||!ts.length){compare.append(E('p','decision-note','Karşılaştırma için yeterli ortak ölçüm yok.'));return}
     ti=Math.min(ti,ts.length-1);if(!keep)pinned=null;hover=null;
     if(data.candidates.length>1)options(compare,'Aday',data.candidates.map(p=>p.name),ci,i=>{ci=i;ri=0;rj=0;compareRender();roleRender()});
@@ -126,7 +135,8 @@
      const active=hover??pinned??(ti+1);
      marks.forEach((g,i)=>{g.setAttribute('aria-pressed',String(pinned===i));g.classList.toggle('is-active',i===active);if(window.gsap&&!rm.matches)window.gsap.to(g,{opacity:i===0||i===active?1:.45,duration:.16,overwrite:true});else g.style.opacity=i===0||i===active?1:.45});
      btns.forEach((b,i)=>{b.dataset.active=String(i===active);b.setAttribute('aria-pressed',String(pinned===i))});
-     out.textContent=read(all[active]);
+     const selected=all[active];if(selected)directLabel(svg,selected,x(selected.x),data.oneDimensional?75+active*55:y(selected.y),pw);
+     out.textContent=read(selected);
     }
     all.forEach((p,i)=>{
      const cx=x(p.x),cy=data.oneDimensional?75+i*55:y(p.y),g=S('g',{class:'decision-mark',tabindex:0,role:'button','aria-label':read(p)});
@@ -135,9 +145,9 @@
      const bind=el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=i;paint()}});el.addEventListener('pointerleave',()=>{hover=null;paint()});el.addEventListener('focus',()=>{hover=i;paint()});el.addEventListener('blur',()=>{hover=null;paint()});const toggle=()=>{pinned=pinned===i?null:i;hover=null;paint();reveal(buttons,btns[i])};el.addEventListener('click',toggle);if(el===g)el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}else if(e.key==='Escape'){pinned=hover=null;paint()}})};
      bind(g);marks.push(g);svg.append(g);const b=E('button','',p.name);b.type='button';bind(b);btns.push(b);buttons.append(b);
     });
-    compare.append(svg,buttons,out,E('p','decision-note',view&&data.duelProfileScope?data.duelProfileScope:data.scope));paint();
+    compare.append(svg,buttons,out,E('p','decision-note',data.scope));paint();
    }
-   const context=slides[2]?.querySelector('.decision-body');
+   const context=slides[2]?.querySelector('.decision-body:not([data-r59-chart-body])');
    function contextRender(){if(context)context.replaceChildren();const pw=context?plotWidth(context):440,left=49,right=pw-22,xSteps=pw<300?3:4;
    if(context&&data.peerComparison){
     const pc=data.peerComparison,points=[pc.target,...pc.peers].filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));
@@ -149,7 +159,7 @@
     for(let i=0;i<=xSteps;i++){const a=maxX*i/xSteps;svg.append(S('line',{x1:x(a),x2:x(a),y1:32,y2:246,class:'dp-divider'}));txt(x(a),264,fmt(a),'middle')}for(let i=0;i<=4;i++){const b=maxY*i/4;svg.append(S('line',{x1:left,x2:right,y1:y(b),y2:y(b),class:'dp-divider'}));txt(left-7,y(b)+4,fmt(b),'end')}
     txt(left,17,pc.yLabel);txt(right,296,pc.xLabel,'end');
     let active=0;const marks=[],buttons=[];
-    function paint(){marks.forEach((g,i)=>g.classList.toggle('is-active',i===active));buttons.forEach((b,i)=>b.dataset.active=String(i===active));const p=points[active];if(p)out.textContent=p.name+' · '+pc.xLabel+': '+fmt(p.x)+' · '+pc.yLabel+': '+fmt(p.y)+' · '+fmt(p.minutes)+' dk'}
+    function paint(){marks.forEach((g,i)=>g.classList.toggle('is-active',i===active));buttons.forEach((b,i)=>b.dataset.active=String(i===active));const p=points[active];if(p){directLabel(svg,p,x(p.x),y(p.y),pw);out.textContent=p.name+' · '+pc.xLabel+': '+fmt(p.x)+' · '+pc.yLabel+': '+fmt(p.y)+' · '+fmt(p.minutes)+' dk'}}
     points.forEach((p,i)=>{const g=S('g',{class:'decision-mark',tabindex:0,role:'button','aria-label':p.name}),cx=x(p.x),cy=y(p.y);
      g.append(S('circle',{cx,cy,r:22,fill:'transparent'}),S('circle',{cx,cy,r:11,class:'dp-halo'}),S('circle',{cx,cy,r:5,class:i===0?'dp-candidate':'dp-target'}));
      const b=E('button','',p.name);b.type='button';
@@ -186,12 +196,13 @@
    let requested=0,timer,programmatic=false;
    const offset=i=>slides[i].getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft;
    const current=()=>slides.reduce((b,_,i)=>Math.abs(offset(i)-track.scrollLeft)<Math.abs(offset(b)-track.scrollLeft)?i:b,0);
-   let last=0;function sync(){const i=current();if(i!==last){last=i;slides[i].dispatchEvent(new CustomEvent('hpa:chart-slide',{bubbles:true}))}count.textContent=(i+1)+' / '+slides.length+' · '+(i===0?'Saha görevi':i===1?'Hedef takım':i===3&&data.duelProfiles?'Mücadele profilleri':data.fitness?'Takımın fiziksel referansı':'Profil akranları');prev.disabled=i===0;next.disabled=i===slides.length-1;}
+   let last=0;function sync(){const i=current();if(i!==last){last=i;slides[i].dispatchEvent(new CustomEvent('hpa:chart-slide',{bubbles:true}))}count.textContent=(i+1)+' / '+slides.length+' · '+(slides[i].querySelector?.('h3')?.textContent?.trim()||'Grafik');prev.disabled=i===0;next.disabled=i===slides.length-1;}
    function go(i){clearTimeout(timer);programmatic=true;requested=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:offset(requested),behavior:rm.matches?'instant':'smooth'});sync()}
    prev.onclick=()=>go(requested-1);next.onclick=()=>go(requested+1);
    for(const type of ['pointerdown','touchstart','wheel','focusin'])track.addEventListener(type,()=>{programmatic=false;requested=current()},{passive:true});
-   track.addEventListener('scroll',()=>{if(!programmatic)requested=current();sync();clearTimeout(timer);timer=setTimeout(()=>{requested=current();programmatic=false;sync()},150)},{passive:true});
-   track.addEventListener('keydown',e=>{if(e.target!==track)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(requested+(e.key==='ArrowLeft'?-1:1))}});
+   const onScroll=()=>{if(!programmatic)requested=current();sync();clearTimeout(timer);timer=setTimeout(()=>{requested=current();programmatic=false;sync()},150)};
+   track.addEventListener('scroll',()=>{const scheduler=globalThis.__AG_SCHEDULER__;if(scheduler?.scheduleOnce)scheduler.scheduleOnce(track,onScroll,{allowReducedMotion:true});else onScroll()},{passive:true});
+   track.addEventListener('keydown',e=>{if(e.target!==track)return;if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();go(e.key==='Home'?0:e.key==='End'?slides.length-1:requested+(e.key==='ArrowLeft'?-1:1))}});
    roleRender();compareRender();contextRender();sync();
    let lastWidth=plotWidth(compare);
    if('ResizeObserver' in window){const observer=new ResizeObserver(()=>{const width=plotWidth(compare);if(width===lastWidth)return;lastWidth=width;compareRender(true);contextRender();go(requested)});observer.observe(track)}

@@ -145,7 +145,7 @@
 .hpa-editorial-r21 .kr-data-ticker .kr-ticker-overview{color:#F4F2EC;padding-left:0}
 .hpa-editorial-r21 .kr-data-ticker .kr-ticker-item[data-active=true]{color:#B4FF39;background:#14151A}
 .hpa-editorial-r21 .kr-ticker-item:focus-visible{outline:2px solid #B4FF39;outline-offset:-2px}
-.hpa-editorial-r21 .kr-reader-status{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0!important}
+.hpa-editorial-r21 .kr-reader-status{position:absolute!important;left:0!important;right:auto!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0!important}
 .hpa-editorial-r21 .kr-figure figcaption{font-size:11.5px!important;margin:7px 0 0!important}
 .hpa-editorial-r21 .kr-figure.hpa-peer .peer-live:not([hidden]){display:flex!important;flex-direction:column}
 .hpa-editorial-r21 .kr-figure.hpa-peer .peer-tabs{order:0;gap:14px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}

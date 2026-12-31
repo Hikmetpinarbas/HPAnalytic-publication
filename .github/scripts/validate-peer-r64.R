@@ -1,0 +1,6 @@
+args <- commandArgs(trailingOnly=TRUE)
+if (length(args)!=2) stop("input.csv output.csv")
+d <- read.csv(args[1])
+stopifnot(nrow(d)>=3, all(is.finite(d$x)), all(is.finite(d$y)))
+v <- c(mean(d$x),mean(d$y),var(d$x),var(d$y),cov(d$x,d$y))
+write.table(v,args[2],row.names=FALSE,col.names=FALSE,sep=",",quote=FALSE)

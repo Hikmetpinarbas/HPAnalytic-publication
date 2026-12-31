@@ -1,0 +1,12 @@
+/* Home composition: one pitch, one narrative column, ticker attached to pitch. */
+.hpa-home-hint{display:none}
+@media(min-width:901px){
+ #saha .hpai-wrap{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.85fr)!important;grid-template-rows:auto auto 1fr!important;column-gap:clamp(24px,4vw,64px)!important;align-items:start!important}
+ #saha .hpai-kicker{grid-area:1/1;margin-top:clamp(24px,5vw,80px)!important}
+ #saha h1{grid-area:2/1;font-size:clamp(42px,4.8vw,72px)!important;line-height:.98!important;max-width:10ch!important}
+ #saha .hpa-home-hint{display:block;grid-area:3/1;max-width:25ch;margin:18px 0 0;color:#A8A8B1;font:400 17px/1.55 'Hanken Grotesk',system-ui,sans-serif}
+ #saha #hpa-saha-mount{grid-column:2!important;grid-row:1/span 3!important;width:100%!important;min-width:0!important}
+ #hpa-saha-mount .hpai-canvas,#hpa-saha-mount .hpai-svg{width:100%!important;max-width:none!important}
+ #hpa-saha-mount .hpai-svg{height:auto!important;aspect-ratio:111/74!important}
+ #hpa-saha-mount .hpai-canvas{height:auto!important;aspect-ratio:111/74!important}
+}

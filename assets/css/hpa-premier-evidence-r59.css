@@ -1,0 +1,5 @@
+.pe-evidence{margin:-.35rem 0 1.15rem;color:#A8A8B1;font:500 .85rem/1.5 "Hanken Grotesk",system-ui,sans-serif;max-width:66ch}
+.pe-evidence summary{cursor:pointer;display:list-item;min-height:36px;padding:7px 0;color:#B5B5BF}
+.pe-evidence summary:hover,.pe-evidence summary:focus-visible{color:#B4FF39}
+.pe-evidence summary:focus-visible{outline:2px solid #B4FF39;outline-offset:3px}
+.pe-evidence p{font:inherit;margin:0 0 .65rem!important;color:#A8A8B1}
