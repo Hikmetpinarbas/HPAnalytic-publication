@@ -1,0 +1,28 @@
+{
+  "mplsoccer": {
+    "url": "https://github.com/andrewRowlinson/mplsoccer",
+    "license": "MIT",
+    "use": "Actual PyPizza static fallback renderer; source: render-story-pizza-r65.py",
+    "example": "https://mplsoccer.readthedocs.io/en/latest/gallery/pizza_plots/plot_pizza_dark_theme.html"
+  },
+  "Harsh Krishna / Ryo Nakagawara": {
+    "url": "https://abhiamishra.github.io/ggshakeR/articles/Guide_to_PizzaPlots.html",
+    "license": "MIT (ggshakeR)",
+    "use": "Dark pizza and comparison design reference; independent interactive SVG implementation, not an R runtime dependency"
+  },
+  "Edd Webster": {
+    "url": "https://github.com/eddwebster/football_analytics",
+    "license": "not verified",
+    "use": "Research and discovery reference only; no code copied"
+  },
+  "Ben Griffis": {
+    "url": "https://github.com/griffisben/Soccer-Analyses",
+    "license": "MIT",
+    "use": "Existing role/cohort comparison pipeline; preserve actual source sample boundaries"
+  },
+  "Ryo Nakagawara independent": {
+    "url": "https://github.com/Ryo-N7/soccer_ggplots",
+    "license": "AGPL-3.0",
+    "use": "Reference only; no code copied"
+  }
+}

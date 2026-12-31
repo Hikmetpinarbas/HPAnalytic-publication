@@ -1,0 +1,62 @@
+{
+  "oskol": {
+    "file": "/assets/origin-r65/oskol.webp",
+    "author": "Evgeniy Rodionov",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "license_label": "BY/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D1%80%D1%8B%D0%B9_%D0%9E%D1%81%D0%BA%D0%BE%D0%BB_%28%D0%92%D0%B8%D0%B4_%D1%81_%D1%81%D0%B0%D0%BC%D0%BE%D0%B3%D0%BE_%D0%B2%D1%8B%D1%81%D0%BE%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%29_-_panoramio.jpg",
+    "label": "Stary Oskol · şehir görünümü",
+    "sha256": "443746c6059bc8c54bdb0c1eb6311aede44b13eef18bdf2dee9cf4721d2a9750",
+    "changes": "Boyutlandırıldı ve WebP biçimine dönüştürüldü."
+  },
+  "cska": {
+    "file": "/assets/origin-r65/cska.webp",
+    "author": "Mos.ru",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "license_label": "BY/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arena_CSKA.jpg",
+    "label": "Moskova · CSKA stadı",
+    "sha256": "3d10691e8b2e8f192f691ec59a40b87e7ac55e0439956f46a9b2b6f999505d06",
+    "changes": "Boyutlandırıldı ve WebP biçimine dönüştürüldü."
+  },
+  "geneva": {
+    "file": "/assets/origin-r65/geneva.webp",
+    "author": "OisinM",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "license_label": "BY/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stade_de_Geneve.jpg",
+    "label": "Cenevre · Stade de Genève",
+    "sha256": "71de6e627be755794bac2b00fa0dea8ef41b44aef1f0049fbd7f23aa6e67cc0e",
+    "changes": "Boyutlandırıldı ve WebP biçimine dönüştürüldü."
+  },
+  "montfermeil": {
+    "file": "/assets/origin-r65/montfermeil.webp",
+    "author": "ville de Montfermeil",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "license_label": "BY-SA/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Montfermeil.jpg",
+    "label": "Montfermeil · şehir görünümü",
+    "sha256": "4c7f8fe11a200d839a418a9a531b7e29ae8d9fc94ecf2f2b732919fb09c368a5",
+    "changes": "Boyutlandırıldı ve WebP biçimine dönüştürüldü."
+  },
+  "kuip": {
+    "file": "/assets/origin-r65/kuip.webp",
+    "author": "Steven Lek",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "license_label": "BY-SA/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:De_Kuip_Feijenoord_stadion.jpg",
+    "label": "Rotterdam · De Kuip",
+    "sha256": "b12dd55d6505bdc7dbb866e7e258bfe5bc7f21a4ed3a64bfddd7ec9c72baa590",
+    "changes": "Boyutlandırıldı ve WebP biçimine dönüştürüldü."
+  },
+  "pristina": {
+    "file": "/assets/origin-r65/pristina.webp",
+    "author": "Vincent Vega",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "license_label": "BY/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VokrriStadiumKosovo.jpg",
+    "label": "Priştine · Fadil Vokrri Stadı",
+    "sha256": "dfe7f20eb67f0dce81743af1dac66b90cea48b740efe2c6e833962a9e03a7c2d",
+    "changes": "Boyutlandırıldı ve WebP biçimine dönüştürüldü."
+  }
+}

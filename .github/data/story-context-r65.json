@@ -1,0 +1,36 @@
+{
+  "kislyak": {
+    "intro": "Stary Oskol’da küçük Matvey’le top oynayanlardan biri büyükannesiydi. Beş yaşında babası onu futbol okuluna götürdü. Kendinden iki yaş büyüklerle çalıştı; dokuzunda bir turnuvanın ardından Moskova’daki Çertanovo’ya gitti. Hücumda başladığı yol, saha büyüdükçe orta sahanın daha gerisine uzandı.",
+    "bridge": "Bugün Galatasaray için konuşulan Kislyak’ta asıl mesele, o yolculuğun sahadaki karşılığı: Topu nerede alıyor, bir sonraki pasla takımı nereye taşıyor?",
+    "images": [
+      "oskol",
+      "cska"
+    ],
+    "source": "https://pfc-cska.com/ru/novosti/pressa/20347-babushke-prikhodilos-igrat-so-mnoy-v-futbol-intervyu-matveya-kislyaka/"
+  },
+  "boteli": {
+    "intro": "Cenevre’de Servette altyapısında yetişen Winsley Boteli, on altı yaşında Almanya’ya gitti. Mönchengladbach’tan Sion’a uzanan yol, bugün Galatasaray için konuştuğumuz bir ceza sahası oyuncusunu karşımıza çıkarıyor.",
+    "bridge": "Onu Osimhen’in yerine koymakla Galatasaray’a yeni bir hücum seçeneği kazandırmak aynı şey değil. Önce bu iki işin nerede ayrıldığına bakalım.",
+    "images": [
+      "geneva"
+    ],
+    "source": "https://www.fcsion.ch/fr/news/winsley-boteli-prete-au-fc-sion-pour-deux-saisons-4118"
+  },
+  "hadj-moussa": {
+    "intro": "Paris’te babası ve ablasıyla parkta futbol oynayan Anis Hadj Moussa, bir röportajında montlarından kale yaptıklarını anlatıyor. Ailesiyle Cezayir’e gittiğinde babasının öğrettiği çalımı sahada deniyordu. Montfermeil ve Lens altyapılarından Belçika’ya, oradan Feyenoord’a uzanan yolun başında bu oyun sevgisi var.",
+    "bridge": "Bugün sağ çizgiden içeri yöneldiğinde rakibi üzerine çekebilen bir kanat. Beşiktaş için soru, çalımı geçince açılan alanı kimin kullanacağı.",
+    "images": [
+      "montfermeil",
+      "kuip"
+    ],
+    "source": "https://sofoot.coparena.com/articles/entretien-anis-hadj-moussa"
+  },
+  "besiktas-stoper": {
+    "intro": "Dört stoper, dört ayrı futbol yolu. Belgrad’da doğan Milenković Partizan’dan çıktı; Rrahmani futbola Kosova’da başladı. Curitiba’da yetişen Léo Pereira ilk yıllarında sol bek oynadı. Melun doğumlu Solet ise Laval’dan Lyon’a uzanan yolda merkeze yerleşti.",
+    "bridge": "Beşiktaş’ın seçeceği isim yalnızca bu geçmişle değil, savunmada hangi işi üstleneceğiyle anlam kazanır. Ceza sahasını korumakla kazanılan topu oyuna sokmak arasındaki farkı dört adayda ayrı ayrı okuyalım.",
+    "images": [
+      "pristina"
+    ],
+    "source": "https://sscnapoli.it/en/news/auguri-a-rrahmani-3"
+  }
+}
