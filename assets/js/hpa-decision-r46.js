@@ -99,13 +99,13 @@
     }
    }
    function compareRender(keep=false){
-    compare.replaceChildren();const base=data.candidates[ci],c=view?{...base,x:base.aerialX,y:base.aerialY}:base,ts=data.targets.map(p=>view?{...p,x:p.aerialX,y:p.aerialY}:p).filter(p=>Number.isFinite(p.x)&&(data.oneDimensional||Number.isFinite(p.y)));
+    compare.replaceChildren();const base=data.candidates[ci],c=view?{...base,x:base.aerialX,y:base.aerialY,minutes:data.duelProfiles?.find(p=>p.name===base.name)?.minutes??base.minutes}:base,ts=data.targets.map(p=>view?{...p,x:p.aerialX,y:p.aerialY}:p).filter(p=>Number.isFinite(p.x)&&(data.oneDimensional||Number.isFinite(p.y)));
     if(!Number.isFinite(c.x)||(!data.oneDimensional&&!Number.isFinite(c.y))||!ts.length){compare.append(E('p','decision-note','Karşılaştırma için yeterli ortak ölçüm yok.'));return}
     ti=Math.min(ti,ts.length-1);if(!keep)pinned=null;hover=null;
     if(data.candidates.length>1)options(compare,'Aday',data.candidates.map(p=>p.name),ci,i=>{ci=i;ri=0;rj=0;compareRender();roleRender()});
     if(ts.length>1)options(compare,'Hedef takım oyuncusu',ts.map(p=>p.name),ti,i=>{ti=i;compareRender()});
     if(data.alt){
-     options(compare,'Karşılaştırma',['Pas ve savunma','Hava mücadelesi'],view,i=>{view=i;compareRender()});
+     options(compare,'Karşılaştırma',['Pas ve savunma','Hava mücadelesi · ayrı kesit'],view,i=>{view=i;compareRender()});
     }
     const xl=view?data.alt.xLabel:data.xLabel,yl=view?data.alt.yLabel:data.yLabel;
     const t=ts[ti],all=[c,...ts],pw=plotWidth(compare),right=pw-22,left=49,svg=S('svg',{...viewAttrs(pw),class:'decision-plot',role:'group','aria-label':data.title});
@@ -135,7 +135,7 @@
      const bind=el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=i;paint()}});el.addEventListener('pointerleave',()=>{hover=null;paint()});el.addEventListener('focus',()=>{hover=i;paint()});el.addEventListener('blur',()=>{hover=null;paint()});const toggle=()=>{pinned=pinned===i?null:i;hover=null;paint();reveal(buttons,btns[i])};el.addEventListener('click',toggle);if(el===g)el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}else if(e.key==='Escape'){pinned=hover=null;paint()}})};
      bind(g);marks.push(g);svg.append(g);const b=E('button','',p.name);b.type='button';bind(b);btns.push(b);buttons.append(b);
     });
-    compare.append(svg,buttons,out,E('p','decision-note',data.scope));paint();
+    compare.append(svg,buttons,out,E('p','decision-note',view&&data.duelProfileScope?data.duelProfileScope:data.scope));paint();
    }
    const context=slides[2]?.querySelector('.decision-body');
    function contextRender(){if(context)context.replaceChildren();const pw=context?plotWidth(context):440,left=49,right=pw-22,xSteps=pw<300?3:4;
@@ -186,7 +186,7 @@
    let requested=0,timer;
    const offset=i=>slides[i].getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft;
    const current=()=>slides.reduce((b,_,i)=>Math.abs(offset(i)-track.scrollLeft)<Math.abs(offset(b)-track.scrollLeft)?i:b,0);
-   let last=0;function sync(){const i=current();if(i!==last){last=i;slides[i].dispatchEvent(new CustomEvent('hpa:chart-slide',{bubbles:true}))}count.textContent=(i+1)+' / '+slides.length+' · '+(i===0?'Saha görevi':i===1?'Hedef takım':data.fitness?'Takımın fiziksel referansı':'Profil akranları');prev.disabled=i===0;next.disabled=i===slides.length-1;}
+   let last=0;function sync(){const i=current();if(i!==last){last=i;slides[i].dispatchEvent(new CustomEvent('hpa:chart-slide',{bubbles:true}))}count.textContent=(i+1)+' / '+slides.length+' · '+(i===0?'Saha görevi':i===1?'Hedef takım':i===3&&data.duelProfiles?'Mücadele profilleri':data.fitness?'Takımın fiziksel referansı':'Profil akranları');prev.disabled=i===0;next.disabled=i===slides.length-1;}
    function go(i){requested=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:offset(requested),behavior:rm.matches?'instant':'smooth'});sync()}
    prev.onclick=()=>go(requested-1);next.onclick=()=>go(requested+1);
    track.addEventListener('scroll',()=>{sync();clearTimeout(timer);timer=setTimeout(()=>{requested=current();sync()},150)},{passive:true});

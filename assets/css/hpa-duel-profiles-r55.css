@@ -1,0 +1,15 @@
+/* Matched scale, compact small multiples; horizontal touch scrolling on narrow screens. */
+[data-hpa-duel-profiles]{min-width:0}
+.duel-scope,.duel-detail{font:500 .76rem/1.5 'Hanken Grotesk',sans-serif;color:#a5a5ad;margin:.5rem 0}
+.duel-track{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;scroll-snap-type:x mandatory;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#2a2a33 transparent}
+.duel-card{scroll-snap-align:start;min-width:0;border:1px solid #2a2a33;background:radial-gradient(ellipse at 30% 0%,#1b1b21,#0a0a0c 75%);color:#f4f2ec;padding:12px;border-radius:10px;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.duel-card.is-active,.duel-card:focus-visible{border-color:#b4ff39;outline:none}
+.duel-card svg{display:block;width:min(100%,176px);height:auto;margin:0 auto}
+.duel-name{font:600 1rem/1.2 'Hanken Grotesk',sans-serif}
+.duel-ring-track{stroke:#2a2a33}.duel-ring-air{stroke:#b4ff39}.duel-ring-def{stroke:#f4f2ec}
+.duel-initials{fill:#f4f2ec;font:600 20px 'Hanken Grotesk',sans-serif}.duel-min{fill:#a5a5ad;font:10px 'JetBrains Mono',monospace}
+.duel-key{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 .68rem/1.5 'JetBrains Mono',monospace}.duel-key-air{color:#b4ff39}.duel-key-def{color:#f4f2ec}
+.duel-nav{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}.duel-nav button{min-width:36px;min-height:36px;border:1px solid #2a2a33;color:#f4f2ec;background:#14151a;border-radius:50%;cursor:pointer;font-size:1.3rem}.duel-nav button:disabled{opacity:.35;cursor:default}
+.duel-detail{color:#f4f2ec;border-left:2px solid #b4ff39;padding-left:10px}
+@media(max-width:700px){.duel-track{display:flex}.duel-card{flex:0 0 76%}.duel-card svg{width:min(100%,160px)}}
+@media(prefers-reduced-motion:reduce){.duel-card{transition:none}}
