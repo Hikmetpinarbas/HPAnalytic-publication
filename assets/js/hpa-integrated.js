@@ -563,7 +563,7 @@
       const matches=ROLE_EXAMPLES.filter(e=>e.roles.some(r=>roles.includes(r)));
       const ordered=i!=null&&matches.length?matches:ROLE_EXAMPLES;
       const ul=ordered.map(e=>roleExampleCard(e,matches.includes(e))).join('');
-      cap.textContent=i==null?'BÖLGENİN EFENDİLERİ':'BÖLGENİN EFENDİLERİ · '+CHAN[i%5].n.toUpperCase();
+      cap.textContent=i==null||!matches.length?'BÖLGENİN EFENDİLERİ · FUTBOL TARİHİ':'BÖLGENİN EFENDİLERİ · '+THIRDS[(i/5)|0].n.toLocaleUpperCase('tr-TR')+' · '+CHAN[i%5].n.toLocaleUpperCase('tr-TR');
       tickerSource.innerHTML='Nitel rol örnekleri; konum ölçümü değildir. '+ROLE_EXAMPLES.map(x=>`<a href="${esc(x.source)}" rel="noopener noreferrer" target="_blank">${esc(x.name)} · ${esc(x.sourceLabel)}</a>`).join(' · ');
       view.classList.toggle('is-static',RM.matches||i!=null);
       view.dataset.selected=String(i!=null);

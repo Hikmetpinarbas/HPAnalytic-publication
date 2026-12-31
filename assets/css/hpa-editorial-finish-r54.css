@@ -1,0 +1,10 @@
+
+/* One quiet signal for editorial features, never a live-score indicator. */
+.hpa-premier-signal{display:flex;align-items:center;gap:.65rem;margin:0 0 1rem;color:#b4ff39;font:600 .72rem/1.4 'JetBrains Mono',monospace;letter-spacing:.13em}
+.hpa-premier-signal span{width:.55rem;height:.55rem;border-radius:50%;background:#b4ff39;box-shadow:0 0 12px #b4ff3955;animation:hpa-editorial-pulse 2.8s ease-in-out infinite}
+.hpa-premier-signal i{width:1.2rem;height:1px;background:#ff6b35}
+@keyframes hpa-editorial-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.82)}}
+@media(prefers-reduced-motion:reduce){.hpa-premier-signal span{animation:none}}
+.hpa-readership{font:500 .8rem/1.5 'Hanken Grotesk',sans-serif;color:#a5a5ad;margin:.7rem 0}
+.hpa-premier-signal span{position:relative;margin-right:.45rem}
+.hpa-premier-signal span::after{content:"";position:absolute;left:calc(100% + 3px);top:2px;width:5px;height:5px;border-radius:50%;background:#ff6b35;box-shadow:0 0 9px #ff6b3555}

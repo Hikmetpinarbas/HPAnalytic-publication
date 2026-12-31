@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const root = document.querySelector('#hpa-saha-mount');
-  if (!root) return;
+  if (!root || !root.dataset.hpaEvidenceMatch) return;
   const SHA = '12133deb92d14dce5a73c289270d95d1e7b4f2fcfc4d7333b52ada88b6deea5f';
   let current = null, sequence = 0, request;
   const el = (tag, cls, text) => {
@@ -39,7 +39,7 @@
       request = fetch('/graphics/zone-match-aggregate.json', { credentials: 'same-origin' })
         .then(r => { if (!r.ok) throw Error('zone data'); return r.json(); })
         .then(d => {
-          if (d.schema !== 'hpa.zone.observed.v1' || d.source_sha256 !== SHA ||
+          if (d.schema !== 'hpa.zone.observed.v1' || d.source_sha256 !== SHA || root.dataset.hpaEvidenceMatch !== SHA ||
               !Array.isArray(d.zones) || d.zones.length !== 15 ||
               d.zones.some((z, i) => z.id !== i || !Number.isFinite(z.area_m2) || z.area_m2 <= 0 ||
                 !Array.isArray(z.teams) || z.teams.length !== 2 || z.teams.some(t =>
