@@ -1,0 +1,802 @@
+/* HPAnalytic Sahanın Dili — taktik atlas katmanı (yalnız CSS)
+   Kapsam: #kapak .kapak-saha .hpa-atlas* ve #kapak .kapak-saha svg.saha .hpa-atlas*
+   Mevcut kapak, h1, .sahne, perspektif, saha çizgileri, figcaption, logo ve 6 sn giriş animasyonu bu dosyada hedeflenmez.
+   Bilgi öğretim / taktik şemasıdır; gerçek oyuncu takibi değildir. Seçim kesin ölçüm değil, açıklamadır. */
+
+/* ------------------------------------------------------------------ */
+/* 1. Kapsamlı tasarım değişkenleri (yalnız figure üzerinde)          */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha {
+  --hpa-atlas-ink-0: #0A0A0C;
+  --hpa-atlas-ink-1: #0F0F13;
+  --hpa-atlas-ink-2: #14151A;
+  --hpa-atlas-line: rgba(255, 255, 255, 0.10);
+  --hpa-atlas-line-strong: rgba(255, 255, 255, 0.22);
+  --hpa-atlas-text: rgba(244, 242, 236, 0.94);
+  --hpa-atlas-text-soft: rgba(244, 242, 236, 0.68);
+  --hpa-atlas-text-mute: rgba(244, 242, 236, 0.46);
+  --hpa-atlas-lime: #B4FF39;
+  --hpa-atlas-lime-soft: rgba(180, 255, 57, 0.10);
+  --hpa-atlas-lime-line: rgba(180, 255, 57, 0.55);
+  --hpa-atlas-orange: #FF6B35;
+  --hpa-atlas-orange-soft: rgba(255, 107, 53, 0.10);
+  --hpa-atlas-gold: #F4F2EC;
+  --hpa-atlas-serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --hpa-atlas-sans: "Hanken Grotesk", "Hanken", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --hpa-atlas-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --hpa-atlas-hit: 44px;
+  --hpa-atlas-radius: 2px;
+  --hpa-atlas-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --hpa-atlas-dur: 420ms;
+  --hpa-atlas-ticker-dur: 68s;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. SVG katmanları — gerçek 0..105 × 0..68 koordinatları             */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha svg.saha .hpa-atlas-layers {
+  pointer-events: none;
+}
+
+/* Gölge: maskeyi JS çizer; CSS yalnız yumuşak karartmayı yönetir */
+#kapak .kapak-saha svg.saha .hpa-atlas-shade {
+  fill: var(--hpa-atlas-ink-0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--hpa-atlas-dur) var(--hpa-atlas-ease);
+}
+
+#kapak .kapak-saha:is(.hpa-atlas-active, [data-atlas-active]:not([data-atlas-active="false"]):not([data-atlas-active=""])) svg.saha .hpa-atlas-shade {
+  opacity: 0.52;
+}
+
+/* Statik, sessiz sınırlar (koridor / üçlü / hücre kılavuzları) */
+#kapak .kapak-saha svg.saha .hpa-atlas-guides,
+#kapak .kapak-saha svg.saha .hpa-atlas-guides * {
+  fill: none;
+  pointer-events: none;
+}
+
+#kapak .kapak-saha svg.saha .hpa-atlas-guides :is(line, rect, path, circle, polyline) {
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+}
+
+#kapak .kapak-saha svg.saha .hpa-atlas-guides {
+  opacity: 0.55;
+  transition: opacity var(--hpa-atlas-dur) var(--hpa-atlas-ease);
+}
+
+#kapak .kapak-saha:is(.hpa-atlas-active, [data-atlas-active]:not([data-atlas-active="false"]):not([data-atlas-active=""])) svg.saha .hpa-atlas-guides {
+  opacity: 0.32;
+}
+
+/* Tek ışık: ince kenar + çok hafif dolgu; nefes yalnız aktifken */
+#kapak .kapak-saha svg.saha .hpa-atlas-highlight {
+  fill: var(--hpa-atlas-lime);
+  fill-opacity: 0;
+  stroke: var(--hpa-atlas-lime);
+  stroke-opacity: 0;
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition:
+    fill-opacity var(--hpa-atlas-dur) var(--hpa-atlas-ease),
+    stroke-opacity var(--hpa-atlas-dur) var(--hpa-atlas-ease),
+    x var(--hpa-atlas-dur) var(--hpa-atlas-ease),
+    y var(--hpa-atlas-dur) var(--hpa-atlas-ease),
+    width var(--hpa-atlas-dur) var(--hpa-atlas-ease),
+    height var(--hpa-atlas-dur) var(--hpa-atlas-ease),
+    cx var(--hpa-atlas-dur) var(--hpa-atlas-ease),
+    cy var(--hpa-atlas-dur) var(--hpa-atlas-ease),
+    r var(--hpa-atlas-dur) var(--hpa-atlas-ease);
+}
+
+#kapak .kapak-saha:is(.hpa-atlas-active, [data-atlas-active]:not([data-atlas-active="false"]):not([data-atlas-active=""])) svg.saha .hpa-atlas-highlight,
+#kapak .kapak-saha svg.saha .hpa-atlas-highlight:is(.is-active, .is-pinned, .is-preview) {
+  fill-opacity: 0.07;
+  stroke-opacity: 0.9;
+}
+
+/* Önizleme (hover) geçicidir: kesik kenar; sabitlenen seçim düz kenar */
+#kapak .kapak-saha svg.saha .hpa-atlas-highlight.is-preview,
+#kapak .kapak-saha[data-atlas-state="preview"] svg.saha .hpa-atlas-highlight {
+  stroke-dasharray: 3 3;
+  stroke-opacity: 0.7;
+  fill-opacity: 0.045;
+}
+
+#kapak .kapak-saha svg.saha .hpa-atlas-highlight[hidden],
+#kapak .kapak-saha svg.saha .hpa-atlas-highlight.is-hidden {
+  display: none;
+}
+
+/* Seçilebilir hedefler: görünmez dolgu, kenar yalnız hover/focus/aktif */
+#kapak .kapak-saha svg.saha .hpa-atlas-targets {
+  pointer-events: auto;
+}
+
+#kapak .kapak-saha svg.saha .hpa-atlas-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: all;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: stroke var(--hpa-atlas-dur) var(--hpa-atlas-ease), fill var(--hpa-atlas-dur) var(--hpa-atlas-ease);
+}
+
+#kapak .kapak-saha svg.saha .hpa-atlas-hit[hidden],
+#kapak .kapak-saha svg.saha .hpa-atlas-hit[aria-hidden="true"],
+#kapak .kapak-saha svg.saha .hpa-atlas-hit.is-hidden {
+  display: none;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #kapak .kapak-saha svg.saha .hpa-atlas-hit:hover {
+    stroke: rgba(255, 255, 255, 0.42);
+    stroke-dasharray: 3 3;
+  }
+}
+
+#kapak .kapak-saha svg.saha .hpa-atlas-hit:focus-visible {
+  stroke: var(--hpa-atlas-lime);
+  stroke-width: 2px;
+  stroke-dasharray: 4 3;
+  fill: rgba(180, 255, 57, 0.05);
+}
+
+#kapak .kapak-saha svg.saha .hpa-atlas-hit:is(.is-active, .is-pinned, [aria-pressed="true"], [aria-current="true"]) {
+  stroke: var(--hpa-atlas-lime-line);
+  stroke-dasharray: none;
+}
+
+/* Resmî çember bölgelerinde fiziksel dokunma alanı resmî yarıçapı aşabilir:
+   bu fark detay metninde açıklanır, burada yalnızca görünmez kalır. */
+#kapak .kapak-saha svg.saha circle.hpa-atlas-hit:not(:focus-visible):not(.is-active):not(.is-pinned):not([aria-pressed="true"]) {
+  stroke: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Atlas bölümü — figcaption'dan sonra, sakin editoryal blok        */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha .hpa-atlas {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--hpa-atlas-line);
+  color: var(--hpa-atlas-text);
+  font-family: var(--hpa-atlas-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#kapak .kapak-saha .hpa-atlas *,
+#kapak .kapak-saha .hpa-atlas *::before,
+#kapak .kapak-saha .hpa-atlas *::after {
+  box-sizing: border-box;
+}
+
+#kapak .kapak-saha .hpa-atlas[hidden] {
+  display: none;
+}
+
+/* Başlık satırı */
+#kapak .kapak-saha .hpa-atlas-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+#kapak .kapak-saha .hpa-atlas-kicker {
+  margin: 0;
+  font-family: var(--hpa-atlas-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hpa-atlas-lime);
+}
+
+#kapak .kapak-saha .hpa-atlas-hint {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--hpa-atlas-text-mute);
+}
+
+/* Mod düğmeleri */
+#kapak .kapak-saha .hpa-atlas-modes {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 2px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+#kapak .kapak-saha .hpa-atlas-modes::-webkit-scrollbar {
+  display: none;
+}
+
+#kapak .kapak-saha .hpa-atlas-mode,
+#kapak .kapak-saha .hpa-atlas-reset,
+#kapak .kapak-saha .hpa-atlas-pause {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hpa-atlas-hit);
+  min-width: var(--hpa-atlas-hit);
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--hpa-atlas-line-strong);
+  border-radius: var(--hpa-atlas-radius);
+  background: transparent;
+  color: var(--hpa-atlas-text-soft);
+  font-family: var(--hpa-atlas-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 200ms var(--hpa-atlas-ease),
+    border-color 200ms var(--hpa-atlas-ease),
+    background-color 200ms var(--hpa-atlas-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #kapak .kapak-saha .hpa-atlas-mode:hover,
+  #kapak .kapak-saha .hpa-atlas-reset:hover,
+  #kapak .kapak-saha .hpa-atlas-pause:hover {
+    color: var(--hpa-atlas-text);
+    border-color: rgba(255, 255, 255, 0.38);
+  }
+}
+
+#kapak .kapak-saha .hpa-atlas-mode[aria-pressed="true"] {
+  color: var(--hpa-atlas-lime);
+  border-color: var(--hpa-atlas-lime-line);
+  background-color: var(--hpa-atlas-lime-soft);
+}
+
+#kapak .kapak-saha .hpa-atlas-mode:disabled,
+#kapak .kapak-saha .hpa-atlas-reset:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Klavye odağı: tüm kontroller için tek, net dil */
+#kapak .kapak-saha .hpa-atlas :is(button, select, a):focus-visible {
+  outline: 2px solid var(--hpa-atlas-lime);
+  outline-offset: 2px;
+}
+
+#kapak .kapak-saha .hpa-atlas :is(button, select, a):focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Bölge seçimi */
+#kapak .kapak-saha .hpa-atlas-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label label"
+    "select reset";
+  gap: 6px 8px;
+  align-items: center;
+}
+
+#kapak .kapak-saha .hpa-atlas-label {
+  grid-area: label;
+  font-family: var(--hpa-atlas-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hpa-atlas-text-mute);
+}
+
+#kapak .kapak-saha .hpa-atlas-select {
+  grid-area: select;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--hpa-atlas-hit);
+  margin: 0;
+  padding: 0 40px 0 12px;
+  border: 1px solid var(--hpa-atlas-line-strong);
+  border-radius: var(--hpa-atlas-radius);
+  background-color: var(--hpa-atlas-ink-1);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--hpa-atlas-text-soft) 50%),
+    linear-gradient(135deg, var(--hpa-atlas-text-soft) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 50%,
+    calc(100% - 15px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--hpa-atlas-text);
+  font-family: var(--hpa-atlas-sans);
+  font-size: 16px; /* iOS yakınlaştırmasını önler */
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+#kapak .kapak-saha .hpa-atlas-select option,
+#kapak .kapak-saha .hpa-atlas-select optgroup {
+  background: var(--hpa-atlas-ink-2);
+  color: var(--hpa-atlas-text);
+}
+
+#kapak .kapak-saha .hpa-atlas-reset {
+  grid-area: reset;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Detay — anlamlı alan, kart duvarı değil                          */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha .hpa-atlas-detail {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 0 4px;
+  border-top: 1px solid var(--hpa-atlas-line);
+}
+
+#kapak .kapak-saha .hpa-atlas-detail[hidden],
+#kapak .kapak-saha .hpa-atlas-detail.is-empty {
+  display: none;
+}
+
+#kapak .kapak-saha .hpa-atlas-detail > :empty {
+  display: none;
+}
+
+#kapak .kapak-saha .hpa-atlas-title {
+  margin: 0;
+  font-family: var(--hpa-atlas-serif);
+  font-size: clamp(24px, 6.4vw, 34px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  color: var(--hpa-atlas-text);
+  text-wrap: balance;
+}
+
+#kapak .kapak-saha .hpa-atlas-definition {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--hpa-atlas-text);
+  text-wrap: pretty;
+}
+
+#kapak .kapak-saha .hpa-atlas-importance {
+  margin: 0;
+  max-width: 62ch;
+  padding-left: 12px;
+  border-left: 1px solid var(--hpa-atlas-lime-line);
+  font-family: var(--hpa-atlas-serif);
+  font-size: 16.5px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--hpa-atlas-text-soft);
+  text-wrap: pretty;
+}
+
+/* Roller: satır içi, nokta ayraçlı; rozet duvarı yok */
+#kapak .kapak-saha .hpa-atlas-roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 0;
+  margin: 0;
+  font-family: var(--hpa-atlas-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--hpa-atlas-gold);
+}
+
+#kapak .kapak-saha .hpa-atlas-roles :is(ul, ol) {
+  display: contents;
+  list-style: none;
+}
+
+#kapak .kapak-saha .hpa-atlas-roles :is(li, span) {
+  margin: 0;
+  padding: 0;
+}
+
+#kapak .kapak-saha .hpa-atlas-roles :is(li, span) + :is(li, span)::before {
+  content: "·";
+  padding: 0 8px;
+  color: var(--hpa-atlas-text-mute);
+}
+
+#kapak .kapak-saha .hpa-atlas-examples {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--hpa-atlas-text-soft);
+}
+
+#kapak .kapak-saha .hpa-atlas-examples :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+#kapak .kapak-saha .hpa-atlas-examples li {
+  position: relative;
+  padding-left: 14px;
+}
+
+#kapak .kapak-saha .hpa-atlas-examples li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 1px;
+  background: var(--hpa-atlas-text-mute);
+}
+
+#kapak .kapak-saha .hpa-atlas-examples p {
+  margin: 0;
+}
+
+/* Uyarı: turuncu yalnız risk / karşı kanıt sinyali */
+#kapak .kapak-saha .hpa-atlas-caveat {
+  margin: 0;
+  max-width: 62ch;
+  padding: 8px 10px 8px 12px;
+  border-left: 1px solid var(--hpa-atlas-orange);
+  background: linear-gradient(90deg, var(--hpa-atlas-orange-soft), transparent 70%);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--hpa-atlas-text-soft);
+}
+
+/* Kaynaklar: gerçek bağlantılar, nötr altın/beyaz */
+#kapak .kapak-saha .hpa-atlas-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  font-family: var(--hpa-atlas-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--hpa-atlas-text-mute);
+}
+
+#kapak .kapak-saha .hpa-atlas-sources :is(ul, ol) {
+  display: contents;
+  list-style: none;
+}
+
+#kapak .kapak-saha .hpa-atlas-sources li {
+  margin: 0;
+  padding: 0;
+}
+
+#kapak .kapak-saha .hpa-atlas-sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hpa-atlas-hit);
+  color: var(--hpa-atlas-gold);
+  text-decoration: underline;
+  text-decoration-color: rgba(216, 201, 163, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: color 200ms var(--hpa-atlas-ease), text-decoration-color 200ms var(--hpa-atlas-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #kapak .kapak-saha .hpa-atlas-sources a:hover {
+    color: var(--hpa-atlas-text);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Ticker — altta akar, durdurulabilir                              */
+/* ------------------------------------------------------------------ */
+@keyframes hpa-atlas-ticker-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-100%, 0, 0); }
+}
+
+@keyframes hpa-atlas-highlight-breathe {
+  0%, 100% { stroke-opacity: 0.9; }
+  50%      { stroke-opacity: 0.55; }
+}
+
+#kapak .kapak-saha .hpa-atlas-ticker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hpa-atlas-line);
+  border-bottom: 1px solid var(--hpa-atlas-line);
+}
+
+#kapak .kapak-saha .hpa-atlas-pause {
+  border-top: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0;
+  padding: 0 12px 0 0;
+  min-width: 88px;
+  justify-content: flex-start;
+  color: var(--hpa-atlas-text-mute);
+}
+
+#kapak .kapak-saha .hpa-atlas-pause[aria-pressed="true"] {
+  color: var(--hpa-atlas-lime);
+}
+
+#kapak .kapak-saha .hpa-atlas-track {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  width: max-content;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 40px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 40px), transparent 100%);
+}
+
+#kapak .kapak-saha .hpa-atlas-ticker-text {
+  flex: 0 0 auto;
+  display: inline-block;
+  padding: 13px 3em 13px 0;
+  font-family: var(--hpa-atlas-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 18px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--hpa-atlas-text-soft);
+  animation: hpa-atlas-ticker-scroll var(--hpa-atlas-ticker-dur) linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+/* Duraklatma: düğme, sınıf, hover, klavye odağı, çevrimdışı */
+#kapak .kapak-saha .hpa-atlas.is-paused .hpa-atlas-ticker-text,
+#kapak .kapak-saha .hpa-atlas-ticker.is-paused .hpa-atlas-ticker-text,
+#kapak .kapak-saha .hpa-atlas-ticker:hover .hpa-atlas-ticker-text,
+#kapak .kapak-saha .hpa-atlas-ticker:focus-within .hpa-atlas-ticker-text,
+#kapak .kapak-saha .hpa-atlas-ticker:has(.hpa-atlas-pause[aria-pressed="true"]) .hpa-atlas-ticker-text,
+#kapak .kapak-saha:is(.is-offline, [data-offline]) .hpa-atlas-ticker-text,
+#kapak .kapak-saha .hpa-atlas:is(.is-offline, [data-offline]) .hpa-atlas-ticker-text {
+  animation-play-state: paused;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Aktif seçimde ışığın nefesi — yalnız hareket tercihi varsa       */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  #kapak .kapak-saha svg.saha .hpa-atlas-highlight:is(.is-active, .is-pinned),
+  #kapak .kapak-saha[data-atlas-state="pinned"] svg.saha .hpa-atlas-highlight {
+    animation: hpa-atlas-highlight-breathe 3.6s ease-in-out infinite;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. 1024+ masaüstü: editoryal iki sütun                              */
+/* ------------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  #kapak .kapak-saha .hpa-atlas {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+    grid-template-areas:
+      "head    detail"
+      "modes   detail"
+      "controls detail"
+      ".       detail"
+      "ticker  ticker";
+    grid-template-rows: auto auto auto 1fr auto;
+    column-gap: clamp(28px, 3.6vw, 56px);
+    row-gap: 14px;
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-head     { grid-area: head; flex-direction: column; align-items: flex-start; gap: 6px; }
+  #kapak .kapak-saha .hpa-atlas-modes    { grid-area: modes; flex-wrap: wrap; overflow: visible; }
+  #kapak .kapak-saha .hpa-atlas-controls { grid-area: controls; }
+  #kapak .kapak-saha .hpa-atlas-ticker   { grid-area: ticker; }
+
+  #kapak .kapak-saha .hpa-atlas-detail {
+    grid-area: detail;
+    align-content: start;
+    padding: 0 0 0 clamp(20px, 2.4vw, 36px);
+    border-top: 0;
+    border-left: 1px solid var(--hpa-atlas-line);
+  }
+
+  #kapak .kapak-saha .hpa-atlas-title {
+    font-size: clamp(30px, 2.6vw, 42px);
+  }
+
+  #kapak .kapak-saha .hpa-atlas-definition {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1440px) {
+  #kapak .kapak-saha .hpa-atlas {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. Küçük ekran (≈390): sade                                          */
+/* ------------------------------------------------------------------ */
+@media (max-width: 479px) {
+  #kapak .kapak-saha .hpa-atlas {
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    font-size: 14.5px;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-hint {
+    font-size: 12.5px;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-mode {
+    padding: 0 12px;
+    font-size: 10.5px;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-importance {
+    font-size: 15.5px;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-pause {
+    min-width: 76px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. Hareket azaltma: akış yok, geçiş yok, statik okunabilir metin    */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  #kapak .kapak-saha svg.saha .hpa-atlas-shade,
+  #kapak .kapak-saha svg.saha .hpa-atlas-guides,
+  #kapak .kapak-saha svg.saha .hpa-atlas-highlight,
+  #kapak .kapak-saha svg.saha .hpa-atlas-hit,
+  #kapak .kapak-saha .hpa-atlas :is(button, select, a) {
+    transition: none;
+    animation: none;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-track {
+    -webkit-mask-image: none;
+            mask-image: none;
+    width: auto;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-ticker-text {
+    animation: none;
+    transform: none;
+    will-change: auto;
+    white-space: normal;
+    padding-right: 0;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-ticker-text[aria-hidden="true"] {
+    display: none;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-pause {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 10. Yüksek karşıtlık / zorunlu renkler                              */
+/* ------------------------------------------------------------------ */
+@media (forced-colors: active) {
+  #kapak .kapak-saha svg.saha .hpa-atlas-shade {
+    display: none;
+  }
+
+  #kapak .kapak-saha svg.saha .hpa-atlas-highlight {
+    stroke: Highlight;
+    fill: none;
+  }
+
+  #kapak .kapak-saha svg.saha .hpa-atlas-hit:focus-visible,
+  #kapak .kapak-saha svg.saha .hpa-atlas-hit:is(.is-active, .is-pinned, [aria-pressed="true"]) {
+    stroke: Highlight;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-mode[aria-pressed="true"],
+  #kapak .kapak-saha .hpa-atlas-pause[aria-pressed="true"] {
+    border-color: Highlight;
+    color: Highlight;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-caveat,
+  #kapak .kapak-saha .hpa-atlas-importance {
+    border-left-color: CanvasText;
+    background: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 11. Baskı                                                           */
+/* ------------------------------------------------------------------ */
+@media print {
+  #kapak .kapak-saha .hpa-atlas-ticker,
+  #kapak .kapak-saha .hpa-atlas-modes,
+  #kapak .kapak-saha .hpa-atlas-controls,
+  #kapak .kapak-saha svg.saha .hpa-atlas-shade,
+  #kapak .kapak-saha svg.saha .hpa-atlas-targets {
+    display: none;
+  }
+
+  #kapak .kapak-saha .hpa-atlas {
+    color: #000;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-sources a::after {
+    content: " (" attr(href) ")";
+  }
+}
+
+/* Integration fit; existing art preserved */
+#kapak .kapak-saha .hpa-atlas{min-width:0;max-width:100%;}
+#kapak .kapak-saha .hpa-atlas-roles,#kapak .kapak-saha .hpa-atlas-sources{display:block;}
+#kapak .kapak-saha .hpa-atlas-subhead{margin:0 0 4px;font:500 10px var(--hpa-atlas-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hpa-atlas-text-soft);}
+#kapak .kapak-saha .hpa-atlas-roles-text{margin:0;line-height:1.5;overflow-wrap:anywhere;}
+#kapak .kapak-saha .hpa-atlas-sources-list{display:flex;flex-wrap:wrap;gap:0 12px;list-style:none;padding:0;margin:0;}
+#kapak .kapak-saha .hpa-atlas-examples-note{font-size:11px;color:var(--hpa-atlas-text-soft);}
+#kapak .kapak-saha .hpa-atlas-ticker[data-paused="true"] .hpa-atlas-ticker-text{animation-play-state:paused;}
+
+/* Interactive precision: keep original ambient motion until engagement, then freeze only underlying pitch motion. */
+#kapak .kapak-saha[data-hpa-atlas-init="1"]{transform:none;}
+#kapak .kapak-saha[data-hpa-atlas-init="1"]:is(:hover,:focus-within,[data-atlas-engaged="true"]) .sahne{animation-play-state:paused!important;}
+@media(min-width:1000px){#kapak .kapak-saha[data-hpa-atlas-init="1"]{align-self:start;}}
+
+/* Figure bleeding edge is reserved for the pitch, not the editorial copy. */
+#kapak .kapak-saha .hpa-atlas{padding-inline:var(--kenar,16px);}
+@media(min-width:1000px){#kapak .kapak-saha .hpa-atlas{padding-inline:0 var(--kenar,36px);}#kapak:has(.hpa-atlas) .kapak-metin{align-self:start;padding-top:clamp(64px,9.5vw,165px);}}

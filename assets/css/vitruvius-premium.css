@@ -1,0 +1,248 @@
+/* Vitruvius Premium evolution layer (2026-12-22)
+   Improves mobile composition, typography, data-lab/sponsor presentation,
+   discovery cards, and accessibility without altering brand identity or core scenes. */
+:root{
+  --vp-lime:#39ff14; --vp-lime-soft:#B4FF39; --vp-orange:#FF6B35;
+  --vp-ink:#F4F2EC; --vp-muted:#8A8A93; --vp-line:#2A2D2A; --vp-line-strong:#2A2A33;
+  --vp-bg:#0A0A0C; --vp-bg-elev:#101214;
+  --vp-serif:'Newsreader',Georgia,serif;
+  --vp-sans:'Hanken Grotesk',system-ui,sans-serif;
+  --vp-mono:'JetBrains Mono',ui-monospace,monospace;
+  --vp-max:1180px;
+  --vp-pad:clamp(16px,4vw,48px);
+  --vp-section-y:clamp(40px,6vw,88px);
+}
+/* --- global rhythm / mobile composition --- */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+main{max-width:var(--vp-max)}
+/* make the loose nav at bottom feel intentional on all screens */
+nav[aria-label="Bilimsel çalışmalar"]{
+  max-width:var(--vp-max)!important;
+  margin:0 auto!important;
+  padding:18px var(--vp-pad)!important;
+  gap:10px 20px!important;
+  border-top:1px solid var(--vp-line);
+  border-bottom:1px solid var(--vp-line);
+}
+nav[aria-label="Bilimsel çalışmalar"] a{
+  color:#F4F2EC!important;
+  font:11px/1.4 var(--vp-mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-decoration:none;
+  padding:10px 0;
+  min-height:44px;
+  display:inline-flex;align-items:center;
+}
+nav[aria-label="Bilimsel çalışmalar"] a:hover,
+nav[aria-label="Bilimsel çalışmalar"] a:focus-visible{color:var(--vp-lime)!important}
+
+/* --- premium sections --- */
+.vp-section{
+  max-width:var(--vp-max);
+  margin:0 auto;
+  padding:var(--vp-section-y) var(--vp-pad);
+  border-top:1px solid var(--vp-line);
+  content-visibility:auto;
+  contain-intrinsic-size:1px 600px;
+}
+.vp-kicker{
+  display:flex;align-items:center;gap:12px;
+  font:500 10px/1.4 var(--vp-mono);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--vp-orange);
+  margin:0 0 16px;
+}
+.vp-kicker::before{content:"";width:24px;height:1px;background:currentColor;flex:none}
+.vp-title{
+  font:400 clamp(28px,4.8vw,56px)/1.08 var(--vp-serif);
+  letter-spacing:-.03em;color:var(--vp-ink);
+  margin:0 0 14px;
+  text-wrap:balance;
+}
+.vp-lede{
+  font:400 clamp(15px,1.7vw,18px)/1.7 var(--vp-sans);
+  color:#8A8A93;max-width:62ch;margin:0 0 28px;
+}
+.vp-lede strong{color:var(--vp-ink);font-weight:500}
+
+/* --- discovery / article cards --- */
+.vp-rail{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.vp-card{
+  display:flex;flex-direction:column;gap:10px;
+  min-width:0;
+  padding:20px 20px 18px;
+  background:linear-gradient(180deg,#101214 0%,#0C0D0F 100%);
+  border:1px solid var(--vp-line);
+  border-radius:4px;
+  color:inherit;text-decoration:none;
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+  position:relative;
+}
+.vp-card::after{
+  content:"";position:absolute;left:0;top:0;height:2px;width:100%;
+  background:linear-gradient(90deg,var(--vp-lime),var(--vp-orange));
+  transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+}
+.vp-card:hover,.vp-card:focus-visible{
+  transform:translateY(-3px);
+  border-color:var(--vp-line-strong);
+  background:#141618;
+}
+.vp-card:hover::after,.vp-card:focus-visible::after{transform:scaleX(1)}
+.vp-card__tag{
+  font:500 10px/1.2 var(--vp-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--vp-lime-soft);
+}
+.vp-card__tag.is-orange{color:var(--vp-orange)}
+.vp-card__title{
+  font:400 clamp(20px,2.2vw,28px)/1.18 var(--vp-serif);
+  color:var(--vp-ink);margin:0;text-wrap:balance;
+}
+.vp-card__text{
+  font:400 14px/1.65 var(--vp-sans);color:#8A8A93;margin:0;
+}
+.vp-card__meta{
+  margin-top:auto;padding-top:10px;
+  font:500 10px/1.4 var(--vp-mono);letter-spacing:.1em;text-transform:uppercase;color:#8A8A93;
+  display:flex;justify-content:space-between;gap:10px;
+}
+.vp-card__meta .vp-arrow{color:var(--vp-lime-soft)}
+
+/* --- Data Lab teaser --- */
+.vp-datalab{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start;
+}
+.vp-panel{
+  background:var(--vp-bg-elev);border:1px solid var(--vp-line);border-radius:4px;padding:22px;
+}
+.vp-panel__label{
+  font:500 10px/1.4 var(--vp-mono);letter-spacing:.16em;text-transform:uppercase;color:#8A8A93;margin:0 0 16px;
+}
+.vp-metrics{
+  list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+.vp-metric{
+  padding:14px 14px 12px;border:1px solid #232623;border-radius:3px;background:#0B0D0F;min-width:0;
+}
+.vp-metric__name{
+  display:block;font:600 13px/1.2 var(--vp-mono);color:var(--vp-lime-soft);letter-spacing:.02em;margin-bottom:6px;
+}
+.vp-metric__def{
+  display:block;font:400 12px/1.55 var(--vp-sans);color:#8A8A93;
+}
+.vp-metric__scale{
+  display:block;margin-top:8px;font:500 9px/1.4 var(--vp-mono);letter-spacing:.08em;color:#8A8A93;text-transform:uppercase;
+}
+.vp-data-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.vp-btn{
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:12px 18px;
+  font:700 11px/1 var(--vp-mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  border-radius:2px;transition:background .2s,color .2s,border-color .2s,gap .25s ease;
+}
+.vp-btn--primary{background:var(--vp-lime-soft);color:#0A0A0C}
+.vp-btn--primary:hover,.vp-btn--primary:focus-visible{background:#B4FF39;gap:14px}
+.vp-btn--ghost{border:1px solid var(--vp-line-strong);color:var(--vp-ink);background:transparent}
+.vp-btn--ghost:hover,.vp-btn--ghost:focus-visible{border-color:var(--vp-lime-soft);color:var(--vp-lime-soft)}
+.vp-note{
+  margin-top:16px;font:400 12px/1.7 var(--vp-sans);color:#8A8A93;max-width:62ch;
+}
+.vp-note code{font-family:var(--vp-mono);font-size:11px;color:#C8CCC8}
+
+/* --- sponsor --- */
+.vp-sponsor-box{
+  display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;
+  padding:22px 24px;
+  border:1px dashed #2A2A33;border-radius:4px;
+  background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(244,242,236,.012) 10px 11px);
+}
+.vp-sponsor-label{
+  font:500 10px/1.4 var(--vp-mono);letter-spacing:.2em;text-transform:uppercase;color:#8A8A93;margin:0 0 8px;
+}
+.vp-sponsor-title{
+  font:400 24px/1.2 var(--vp-serif);color:var(--vp-ink);margin:0 0 8px;
+}
+.vp-sponsor-text{
+  font:400 14px/1.65 var(--vp-sans);color:#8A8A93;margin:0;max-width:56ch;
+}
+.vp-sponsor-slot{
+  flex:0 0 auto;width:min(320px,100%);min-height:96px;
+  border:1px solid #2D302D;border-radius:2px;
+  display:grid;place-items:center;padding:16px;
+  font:500 10px/1.6 var(--vp-mono);letter-spacing:.14em;text-transform:uppercase;color:#7F847F;text-align:center;
+}
+.vp-sponsor-slot span{display:block;color:#5F645F;margin-top:6px;letter-spacing:.08em}
+
+/* --- footer / misc polish --- */
+.hpa-acknowledgement{max-width:var(--vp-max)!important;margin:0 auto!important;padding:40px var(--vp-pad)!important;border-top:1px solid var(--vp-line)!important}
+.hpa-acknowledgement p{max-width:70ch;line-height:1.75;color:#C2C5C0}
+.hpa-acknowledgement strong{color:var(--vp-ink)}
+.fm-foot{max-width:var(--vp-max);margin:0 auto;padding:18px var(--vp-pad) 28px}
+
+/* --- focus visibility --- */
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--vp-lime-soft)!important;
+  outline-offset:3px;
+}
+#nav-gate:focus-visible,#fm-close:focus-visible,#film-skip:focus-visible{
+  outline:2px solid var(--vp-lime)!important;outline-offset:3px;
+}
+
+/* --- touch targets --- */
+.vp-card,.vp-btn,nav[aria-label="Bilimsel çalışmalar"] a,.fx-archive a,.vit-rail a,.hpa-feed-track a{min-height:44px}
+.fx-archive a{display:inline-flex;align-items:center}
+
+/* --- existing section tweaks --- */
+.fx-section,.vit-section{max-width:var(--vp-max);margin-left:auto;margin-right:auto;padding-left:var(--vp-pad);padding-right:var(--vp-pad)}
+.fx-section h2,.vit-section h2{text-wrap:balance}
+.vit-section p{line-height:1.7}
+.vit-rail{scroll-snap-type:x proximity}
+.vit-rail > *{scroll-snap-align:start}
+.hpa-feed{max-width:var(--vp-max);margin-left:auto;margin-right:auto;padding-left:var(--vp-pad);padding-right:var(--vp-pad)}
+
+/* --- mobile --- */
+@media (max-width:900px){
+  .vp-datalab{grid-template-columns:1fr;gap:18px}
+  .vp-rail{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:640px){
+  .vp-section{padding:36px 16px}
+  .vp-title{font-size:clamp(28px,8.5vw,40px)}
+  .vp-lede{font-size:15px;line-height:1.75;margin-bottom:22px}
+  .vp-metrics{grid-template-columns:1fr}
+  .vp-metric{padding:12px}
+  .vp-card{padding:18px 16px}
+  .vp-card__title{font-size:22px}
+  .vp-sponsor-box{padding:18px 16px}
+  .vp-sponsor-slot{width:100%;min-height:84px}
+  .vp-data-actions{flex-direction:column;align-items:stretch}
+  .vp-btn{justify-content:center}
+  nav[aria-label="Bilimsel çalışmalar"]{padding:14px 16px!important;gap:4px 16px!important}
+  nav[aria-label="Bilimsel çalışmalar"] a{font-size:10px;min-height:44px}
+  .hpa-acknowledgement{padding:32px 16px!important}
+  .hpa-acknowledgement h2{font-size:clamp(28px,8vw,40px)!important;line-height:1.1}
+  /* keep hero readable on small phones */
+  .intro-kicker span:last-child{display:none}
+  .intro-bottom{flex-wrap:wrap}
+  .intro-link{min-height:44px;align-items:center}
+}
+@media (max-width:390px){
+  .vp-section{padding:30px 14px}
+  .motto .intro-grid h1{font-size:31px}
+  .intro-method{grid-template-columns:1fr}
+  .vp-card__title{font-size:20px}
+}
+@media (min-width:641px) and (max-width:1024px){
+  .vp-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vp-rail > :last-child{grid-column:span 2}
+}
+
+/* --- reduced motion --- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .vp-card,.vp-btn,.vp-card::after{transition:none!important}
+  .vp-card:hover,.vp-card:focus-visible{transform:none}
+}

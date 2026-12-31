@@ -1,0 +1,63 @@
+/* One compact decision surface; chart movement stays inside its track. */
+.hpa-decision{margin:clamp(22px,4vw,40px) 0;border:1px solid #2A2A33;background:#0A0A0C;color:#F4F2EC;min-width:0}
+.decision-track,.decision-pair-track{display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#2A2A33 transparent;touch-action:pan-x pan-y}
+.decision-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;padding:clamp(14px,3vw,26px);box-sizing:border-box;background:radial-gradient(ellipse at 12% 0%,#1B1B21 0%,#0F0F13 30%,#0A0A0C 75%)}
+.hpa-decision h3,.hpa-decision h4{font-family:'Newsreader',Georgia,serif;font-weight:400;line-height:1.1;color:#F4F2EC}
+.hpa-decision h3{font-size:clamp(23px,3.6vw,36px);margin:0 0 10px}
+.decision-select{display:inline-grid;gap:3px;margin:0 10px 12px 0;max-width:100%;font:12px/1.3 'Hanken Grotesk',system-ui,sans-serif;color:#B5B5BF}
+.decision-select select{font:500 14px 'Hanken Grotesk',system-ui,sans-serif;background:#14151A;color:#F4F2EC;border:1px solid #2A2A33;border-radius:4px;padding:8px 26px 8px 9px;min-height:44px;max-width:100%}
+.decision-role-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 15px 'Hanken Grotesk',system-ui,sans-serif}
+.decision-role-head span,.decision-note{color:#B5B5BF;font:12px/1.45 'Hanken Grotesk',system-ui,sans-serif}
+.decision-body>svg{display:block;width:100%;height:auto;max-height:380px;margin:9px auto}
+.dp-field{fill:#14151A}.dp-zone{fill:#B4FF39;fill-opacity:.14;stroke:#B4FF39;stroke-opacity:.6;stroke-width:.55}
+.dp-outline,.dp-line{fill:none;stroke:#7F8188;stroke-width:.6}.dp-divider{stroke:#34343D;stroke-width:1;fill:none}
+.dp-label{font:500 12px 'Hanken Grotesk',system-ui,sans-serif;fill:#B5B5BF}
+.dp-formation-other{fill:#A5A5AE;stroke:#0A0A0C;stroke-width:.7}.dp-formation-player{fill:#B4FF39;stroke:#0A0A0C;stroke-width:1}
+.decision-context{font:13px/1.55 'Hanken Grotesk',system-ui,sans-serif;color:#D6D4CE;margin:10px 0 0}
+.decision-context a{color:#B4FF39}
+.decision-plot .dp-divider{stroke-width:.8}.dp-candidate{fill:#B4FF39;stroke:#0A0A0C;stroke-width:1.4}.dp-target{fill:#F4F2EC;stroke:#0A0A0C;stroke-width:1.4}
+.dp-halo{fill:none;stroke:#B4FF39;stroke-width:1.2;opacity:0}.decision-mark{cursor:pointer;outline:none}.decision-mark.is-active .dp-halo,.decision-mark:focus-visible .dp-halo{opacity:1}
+.decision-ticker{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px 0}
+.decision-ticker button,.decision-peers span{flex:none;min-height:44px;background:transparent;border:0;border-bottom:1px solid #2A2A33;color:#B5B5BF;font:500 13px 'Hanken Grotesk',system-ui,sans-serif;padding:6px;cursor:pointer}
+.decision-ticker button[data-active=true]{color:#B4FF39;border-color:#B4FF39}
+.decision-readout{font:500 13px/1.5 'Hanken Grotesk',system-ui,sans-serif;color:#F4F2EC;min-height:2.6em;margin:5px 0}
+.decision-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #2A2A33;padding:7px 12px}
+.decision-controls button{width:44px;height:44px;border:0;background:transparent;color:#F4F2EC;font-size:22px;cursor:pointer}
+.decision-controls button:disabled{opacity:.3}.decision-count{font:500 12px 'Hanken Grotesk',system-ui,sans-serif;color:#B5B5BF}
+.hpa-decision :focus-visible,.decision-pair :focus-visible{outline:2px solid #B4FF39;outline-offset:2px}
+.decision-pair{margin:clamp(20px,4vw,36px) 0;min-width:0}
+.decision-pair-track{gap:12px;align-items:stretch}
+.decision-pair-track>.kr-figure{flex:0 0 calc((100% - 12px)/2);min-width:0;margin:0!important;padding:12px;scroll-snap-align:start}
+.decision-pair .kr-figure h3{font-size:clamp(19px,2.8vw,27px)}
+.decision-pair .kr-donor-plot{width:100%}.decision-pair .kr-head p{font-size:12px!important}
+.decision-peers{display:grid;gap:8px}.decision-peers span{cursor:default;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:700px){.decision-pair-track>.kr-figure{flex-basis:88%;scroll-snap-align:start}.decision-pair-track{padding-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.decision-track,.decision-pair-track{scroll-behavior:auto!important}}
+
+/* R51: HTML labels stay at reading size; field strokes scale in SVG units. */
+.dp-role-pitch{container-type:inline-size;margin:14px 0 8px;min-width:0;max-width:100%}
+.dp-r51-bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 7px}
+.dp-r51-band{padding:5px 2px 6px;text-align:center;border-bottom:1px solid #33363a;color:#A5A5AE;min-width:0}
+.dp-r51-band strong,.dp-r51-band small{display:block;line-height:1.3;white-space:nowrap}
+.dp-r51-band strong{font:600 clamp(11px,3cqw,14px)/1.3 'Hanken Grotesk',system-ui,sans-serif}
+.dp-r51-band small{font:400 clamp(9px,2.5cqw,11px)/1.3 'JetBrains Mono',monospace;margin-top:2px}
+.dp-r51-band.is-active{color:#B4FF39;border-color:#B4FF39}
+.dp-role-pitch .dp-pitch-svg{display:block;width:100%;height:auto;max-height:none;margin:0;overflow:visible}
+.dp-r51-stripe{fill:#e1ffdd;opacity:.025}
+.dp-r51-region{fill:#B4FF39;fill-opacity:.045}
+.dp-r51-corridor{fill:#B4FF39;fill-opacity:.16;stroke:#B4FF39;stroke-opacity:.43;stroke-width:.25}
+.dp-r51-line{fill:none;stroke:#B5C1B1;stroke-opacity:.56;stroke-width:.32;stroke-linecap:round;stroke-linejoin:round}
+.dp-r51-divider{stroke:#B5C1B1;stroke-opacity:.19;stroke-width:.25;stroke-dasharray:1.2 1.2}
+.dp-r51-spot{fill:#B5C1B1;fill-opacity:.55}
+.dp-r51-other{fill:#ADB6AD;fill-opacity:.65;stroke:#101511;stroke-width:.35}
+.dp-r51-focus-ring{fill:#B4FF39;fill-opacity:.13;stroke:#B4FF39;stroke-opacity:.65;stroke-width:.3}
+.dp-r51-focus{fill:#B4FF39;stroke:#0A0A0C;stroke-width:.45}
+.dp-r51-foot{display:flex;justify-content:space-between;gap:8px;margin-top:5px;color:#A5A5AE;font:500 11px/1.4 'Hanken Grotesk',system-ui,sans-serif}
+
+/* R52: actual CSS-sized plot, readable 12px labels, no rectangular SVG focus. */
+.hpa-decision .decision-plot{width:100%;height:auto;max-height:none;overflow:visible}
+.hpa-decision .decision-plot .dp-label{font-size:12px}
+.hpa-decision svg .decision-mark:focus-visible{outline:none}
+.hpa-decision .decision-mark:focus-visible .dp-halo{opacity:1;stroke:#B4FF39;stroke-width:2}
+.hpa-decision .decision-ticker{overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.hpa-decision .decision-ticker button{scroll-snap-align:start;white-space:nowrap}

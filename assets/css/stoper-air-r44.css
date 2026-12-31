@@ -1,0 +1,12 @@
+.stoper-air{min-width:0}
+.stoper-air-svg{display:block;width:100%;height:auto;max-height:420px;overflow:visible}
+.stoper-air-svg text{font:12px 'JetBrains Mono',monospace;fill:#A5A5AE}
+.stoper-air-point{cursor:pointer;outline:none}
+.stoper-air-dot{fill:#8A8A93;stroke:#F4F2EC;stroke-width:1}
+.stoper-air-point.active .stoper-air-dot,.stoper-air-point:focus-visible .stoper-air-dot{fill:#B4FF39;stroke:#B4FF39;stroke-width:2}
+.stoper-air-choices{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.stoper-air-choices button{flex:none;min-height:40px;padding:6px 12px;border:1px solid #2A2A33;background:#0F0F13;color:#F4F2EC;font:14px 'Hanken Grotesk',sans-serif;cursor:pointer}
+.stoper-air-choices button[aria-pressed=true]{border-color:#B4FF39;color:#B4FF39}
+.stoper-air-read{min-height:2.8em;color:#A5A5AE;font-size:13px;padding-top:8px}
+.stoper-air :focus-visible{outline:2px solid #B4FF39;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.stoper-air *{transition:none!important;animation:none!important}}

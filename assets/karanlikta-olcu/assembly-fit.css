@@ -1,0 +1,19 @@
+/* Narrow responsive corrections to existing approved shell. No new art. */
+.durum .sayfa{flex-wrap:nowrap;min-height:25px;padding-block:.24rem;gap:.5rem}
+.durum .mono{font-size:.65rem;letter-spacing:.025em;white-space:nowrap}
+.bas .sayfa{flex-wrap:nowrap;gap:.5rem;min-height:var(--bas-y)}
+.bas .marka{min-width:0;flex:0 1 auto}
+.bas-not{white-space:nowrap;flex:none;min-height:44px;padding-inline:.65rem}
+@media(min-width:1000px){
+ .kapak-metin{grid-column:1/6;min-width:0}
+ .kapak-saha{grid-column:6/13}
+ .kapak h1{font-size:clamp(3.4rem,6.2vw,7rem);line-height:.94;overflow-wrap:normal;word-break:normal}
+}
+@media(max-width:999px){
+ .bas .sayfa{min-height:60px}
+ body:has(nav.alt) .tetik{display:none}
+}
+@media(max-width:390px){
+ .bas .sayfa{gap:.35rem}
+ .bas-not{padding-inline:.5rem;font-size:.65rem}
+}

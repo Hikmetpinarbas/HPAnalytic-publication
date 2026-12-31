@@ -1,0 +1,125 @@
+.logo-mark {
+      display:inline-flex!important;
+      align-items:center;
+      justify-content:center;
+      width:30px!important;
+      height:21px!important;
+      background:transparent!important;
+      box-shadow:none!important;
+      border:none!important;
+      animation:pitchBreathe 6s cubic-bezier(.4,0,.2,1) infinite;
+    }
+.logo-mark::before,.logo-mark::after {
+      content:none!important;
+      display:none!important;
+    }
+.logo-mark svg {
+      display:block;
+      width:100%;
+      height:100%;
+      overflow:visible;
+    }
+.pitch-dots {
+      animation:phaseDots 6s cubic-bezier(.4,0,.2,1) infinite;
+      transform-origin:16px 11px;
+    }
+.pitch-lines {
+      animation:phaseLines 6s cubic-bezier(.4,0,.2,1) infinite;
+    }
+.pitch-goals {
+      animation:phaseGoals 6s cubic-bezier(.4,0,.2,1) infinite;
+    }
+@keyframes phaseDots {
+      0%,5% {opacity:.2}
+      10%,30% {opacity:1;filter:drop-shadow(0 0 5px #FF6B35)}
+      35%,100% {opacity:.15;filter:none}
+    }
+@keyframes phaseLines {
+      0%,33% {opacity:.15}
+      38%,63% {opacity:1;filter:drop-shadow(0 0 2px #B4FF39)}
+      68%,100% {opacity:.15;filter:none}
+    }
+@keyframes phaseGoals {
+      0%,66% {opacity:.15}
+      71%,96% {opacity:1;filter:drop-shadow(0 0 4px #B4FF39)}
+      100% {opacity:.15;filter:none}
+    }
+@keyframes pitchBreathe {
+      0%,100% {transform:scale(.96)}
+      50% {transform:scale(1.02)}
+    }
+.logo-name .logo-hp {color:var(--neon)!important}
+.logo-name .logo-a {color:var(--orange)!important}
+.logo-name .logo-rest {color:var(--ink)!important}
+.logo-y {
+      font-size:1.5em!important;
+      font-weight:800!important;
+      color:#E8A0BF!important;
+      text-shadow:0 0 12px rgba(232,160,191,.5)!important;
+      -webkit-text-stroke:.3px #E8A0BF!important;
+    }
+.site-header > .logo-live {
+      display:inline-block;
+      width:8px;
+      height:8px;
+      border-radius:1px;
+      margin-left:12px;
+      animation:hpaLiveToggle 2.4s ease-in-out infinite;
+    }
+@keyframes hpaLiveToggle {
+      0%,45% {
+        background:#B4FF39;
+        box-shadow:0 0 8px #B4FF39,0 0 16px rgba(180,255,57,.5);
+      }
+      55%,100% {
+        background:#FF6B35;
+        box-shadow:0 0 8px #FF6B35,0 0 16px rgba(255,107,53,.5);
+      }
+    }
+[data-hpa-component="H04"] .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+      flex-shrink: 0;
+      justify-self: start;
+    }
+[data-hpa-component="H04"] .logo:focus-visible,
+    [data-hpa-component="H04"] .index-btn:focus-visible,
+    [data-hpa-component="H04"] .h04-close:focus-visible,
+    [data-hpa-component="H04"] .h04-search-input:focus-visible,
+    [data-hpa-component="H04"] .h04-nav-link:focus-visible,
+    [data-hpa-component="H04"] .h04-quick-link:focus-visible,
+    [data-hpa-component="H04"] .h04-filter:focus-visible {
+      outline: 2px solid var(--h04-focus);
+      outline-offset: 3px;
+    }
+[data-hpa-component="H04"] .logo-name {
+      display: inline-flex;
+      align-items: baseline;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+@media (max-width: 390px) {[data-hpa-component="H04"] .logo-name { font-size: 12px; letter-spacing: .18em; }}
+.logo-live{flex-shrink:0}
+.site-header .logo-name{display:flex;align-items:center;width:clamp(150px,48vw,245px);flex:none}
+.site-header .logo-name svg{width:100%;height:auto;display:block;overflow:visible}
+.site-header .logo{gap:12px}
+.site-header .logo-mark{flex:none}
+.site-header .logo-name{width:clamp(156px,44vw,230px)}
+.site-header .logo{gap:10px}
+.site-header .logo-name{width:clamp(172px,49vw,258px)}
+.site-header .logo-name svg{display:block;width:100%;height:auto}
+.site-header .logo{gap:11px}
+.site-header .logo-name{width:clamp(185px,52vw,290px);filter:drop-shadow(0 0 5px #39ff1433)}
+.site-header .logo-name svg{display:block;width:100%;height:auto}
+.site-header .logo{gap:12px}
+.site-header .logo-name{filter:none}
+.site-header .logo-name svg{filter:drop-shadow(0 0 3px #39ff1426)}
+#hpa-h04 .site-header .logo{min-width:0;flex:0 1 auto}
+#hpa-h04 .site-header .logo-name{width:clamp(130px,48vw,290px)}

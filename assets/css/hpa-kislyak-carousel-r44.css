@@ -1,0 +1,11 @@
+/* Two different questions, one in-place gallery; no chart cloning. */
+.hpa-evidence-pair:has(.kr-evidence-carousel){grid-template-columns:minmax(0,1fr)!important}
+.kr-evidence-carousel{width:100%;min-width:0;max-width:100%;margin:0;grid-column:1/-1}
+.kr-evidence-track{display:flex;align-items:stretch;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#2A2A33 transparent;touch-action:pan-x pan-y}
+.kr-evidence-track>figure{flex:0 0 100%;min-width:0;max-width:100%;margin:0!important;scroll-snap-align:start}
+.kr-evidence-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.kr-evidence-controls button{min-width:44px;min-height:44px;border:1px solid #2A2A33;background:#14151A;color:#F4F2EC;font:24px/1 system-ui;cursor:pointer}
+.kr-evidence-controls button:disabled{opacity:.4;cursor:default}
+.kr-evidence-count{font:12px/1.4 'JetBrains Mono',monospace;color:#A5A5AE}
+.kr-evidence-track:focus-visible,.kr-evidence-controls button:focus-visible{outline:2px solid #B4FF39;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.kr-evidence-track{scroll-behavior:auto!important}}

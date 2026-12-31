@@ -1,0 +1,98 @@
+/* One-scene homepage donor. Readable before interaction; no independent scheduler. */
+/* Reintroduce the existing pitch's non-data optical atmosphere without changing the geometry. */
+#hpa-main #saha .hpai-svg:not([data-art-focus="true"]) .hpai-deco>rect[fill="url(#hpai-key)"]{opacity:1}
+#hpa-main #saha .hpai-svg:not([data-art-focus="true"]) .hpai-deco>rect[fill="url(#hpai-vig)"]{opacity:.62}
+#hpa-main #saha .hpai-svg:not([data-art-focus="true"]) .hpai-line{stroke-opacity:.77}
+#hpa-main #saha .hpai-svg:not([data-art-focus="true"]) .hpai-cells .hpai-cell rect{stroke-opacity:.48}
+#hpa-main #saha .hpai-canvas:has(.hpai-svg:not([data-art-focus="true"]))::after{
+ content:"";position:absolute;inset:4% 3% 4%;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse at 30% 22%,#F4F2EC13,transparent 62%);
+ mix-blend-mode:screen;opacity:.7;
+}
+#hpa-main #saha .hpai-canvas:has(.hpai-svg:not([data-art-focus="true"])) .hpai-info{
+ border-left-color:#B4FF39!important;box-shadow:-7px 0 22px -14px #B4FF39;
+}
+#hpa-main #saha .hpai-svg:not([data-art-focus="true"]) .hpai-cell:hover rect{stroke:#B4FF39}
+@media(prefers-reduced-motion:no-preference){
+ #hpa-main #saha .hpai-canvas:has(.hpai-svg:not([data-art-focus="true"]))::after{animation:hpa-home-arrival 2.2s cubic-bezier(.22,.72,.2,1) 1 both}
+ @keyframes hpa-home-arrival{0%{opacity:.12;transform:translateX(-7%)}47%{opacity:1;transform:translateX(3%)}100%{opacity:.7;transform:none}}
+}
+/* The approved cover includes its own title and graphic; the accessible heading stays in HTML. */
+#hpa-main #hpf-rail .hpf-approved-cover{aspect-ratio:1200/630;overflow:hidden}
+#hpa-main #hpf-rail .hpf-approved-cover picture{display:block;width:100%;height:100%}
+#hpa-main #hpf-rail .hpf-approved-cover img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:none;transform:none}
+#hpa-main #hpf-rail .hpf-approved-cover::before,#hpa-main #hpf-rail .hpf-approved-cover::after{display:none}
+#hpa-main .hpf-cover-title{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important}
+#hpa-main #kesif{margin-block:clamp(16px,2.1vw,30px) 0;padding-block:16px}
+#hpa-main #hpf-rail [data-hpf-slide="0"] .hpf-copy{justify-content:center}
+#hpa-main #hpf-rail [data-hpf-slide="0"] .hpf-premier-credit{font-size:11px;line-height:1.4;margin-top:8px}
+#hpa-main #hpf-rail [data-hpf-slide="0"] .hpf-copy p:not(.hpf-kicker){color:#B0B0B6}
+#hpa-main .hpf-discovery-feature{box-sizing:border-box;width:min(100%,1280px);margin:24px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(12px,4vw,58px);align-items:center;border-bottom:1px solid #2A2A33;padding:8px 0 22px;isolation:isolate}
+#hpa-main .hpf-discovery-copy{min-width:0;padding:clamp(10px,3vw,32px) 0}
+#hpa-main .hpf-discovery-copy h2{color:#F4F2EC;font:400 clamp(30px,4vw,55px)/1.02 Newsreader,Georgia,serif;letter-spacing:-.035em;margin:8px 0}
+#hpa-main .hpf-discovery-deck{font:400 17px/1.35 "Hanken Grotesk",sans-serif;color:#F4F2EC;margin:10px 0}
+#hpa-main .hpf-discovery-source{font:400 11px/1.45 "JetBrains Mono",monospace;color:#8A8A93;margin:8px 0}
+#hpa-main .hpf-discovery-more{display:flex;align-items:center;gap:8px;min-height:44px;color:#B0B0B6;font:500 13px "Hanken Grotesk",sans-serif;text-decoration:none}
+#hpa-main .hpf-discovery-more:hover,#hpa-main .hpf-discovery-more:focus-visible{color:#B4FF39}
+#hpa-main .hpf-discovery-plate{display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 22% 16%,#14151A,#0A0A0C 72%);border:1px solid #2A2A33;min-width:0;transition:border-color .2s,background .2s;min-height:44px}
+#hpa-main .hpf-discovery-plate img{display:block;width:100%;max-width:320px;height:auto;object-fit:contain;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+#hpa-main .hpf-discovery-corner{position:absolute;inset:7px 7px auto auto;width:15px;height:15px;border-top:1px solid #B4FF39;border-right:1px solid #B4FF39;opacity:.7;pointer-events:none}
+#hpa-main .hpf-discovery-plate:hover,#hpa-main .hpf-discovery-plate:focus-visible{border-color:#B4FF39}
+#hpa-main .hpf-discovery-plate:hover img{transform:scale(1.012)}
+#hpa-main .hpf-directory{margin-block:12px 4px}
+#hpa-main .hpf-origin{margin-block:4px 18px}
+body:has(#hpa-main) .hp-footer__inner{padding-block:18px 12px;gap:12px}
+body:has(#hpa-main) .hp-footer__focus{padding:0}
+body:has(#hpa-main) .hp-footer__closing{font-size:clamp(25px,4.5vw,44px);line-height:1.04}
+body:has(#hpa-main) .hp-footer__nav{padding-top:6px;gap:12px}
+body:has(#hpa-main) .hp-footer__bar{padding-top:8px}
+body:has(#hpa-main) .hp-footer__source{padding-bottom:6px}
+@media(max-width:979px){#hpa-main .hpf-discovery-feature{width:calc(100% - 48px);margin-top:14px}}
+@media(max-width:760px){
+ #hpa-main #hpf-rail .hpf-approved-cover{aspect-ratio:780/976}
+ #hpa-main #hpf-rail [data-hpf-slide="0"] .hpf-copy{padding:10px 12px}
+ #hpa-main .hpf-discovery-feature{grid-template-columns:minmax(0,1fr) minmax(0,.87fr);gap:12px;padding-block:4px 12px}
+ #hpa-main .hpf-discovery-copy h2{font-size:clamp(24px,7.5vw,34px)}
+ #hpa-main .hpf-discovery-copy .hpf-kicker{font-size:9px}
+ #hpa-main .hpf-discovery-deck{font-size:13px;margin:5px 0}
+ #hpa-main .hpf-discovery-source{font-size:9px}
+ #hpa-main .hpf-discovery-copy{padding:0}
+ body:has(#hpa-main) .hp-footer__nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(#hpa-main) .hp-footer__bar{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){#hpa-main #saha .hpai-canvas::after,#hpa-main .hpf-discovery-plate,#hpa-main .hpf-discovery-plate img{animation:none!important;transition:none!important;transform:none!important}}
+/* The chart is a real discoverable visual, not a tiny decorative thumbnail. */
+#hpa-main .hpf-discovery-plate{justify-self:center;width:min(100%,400px)}
+#hpa-main .hpf-discovery-plate img{max-width:none}
+@media(max-width:760px){
+ #hpa-main .hpf-discovery-feature{grid-template-columns:minmax(0,1fr);gap:8px}
+ #hpa-main .hpf-discovery-plate{width:min(100%,280px)}
+ #hpa-main .hpf-discovery-copy .hpf-open,#hpa-main .hpf-discovery-copy .hpf-discovery-more{display:inline-flex;margin-right:10px;vertical-align:middle}
+ #hpa-main .hpf-discovery-copy h2{font-size:clamp(28px,8.3vw,37px)}
+}
+@media(max-width:360px){
+ #hpa-main #kesif .hpf-head{gap:6px}
+ #hpa-main #kesif .hpf-head h2{font-size:clamp(28px,9.4vw,34px)}
+ #hpa-main #kesif .hpf-text-link{flex:0 0 auto;white-space:nowrap;font-size:12px}
+}
+
+/* R42 cover fit: the artwork, not the carousel breakpoint, owns its ratio.
+   All four social covers are 1200×630; only Kislyak has a portrait source. */
+#hpa-h04 #hpa-main #hpf-rail .hpf-slide .hpf-art {
+  box-sizing:border-box; width:100%; height:auto; min-width:0; min-height:0;
+  max-height:none; aspect-ratio:1200 / 630; align-self:center; overflow:hidden;
+}
+#hpa-h04 #hpa-main #hpf-rail .hpf-slide .hpf-art picture {
+  display:block; width:100%; height:100%;
+}
+#hpa-h04 #hpa-main #hpf-rail .hpf-slide .hpf-art img {
+  display:block; width:100%; height:100%; max-width:100%; max-height:none;
+  object-fit:contain; object-position:center; transform:none; filter:none;
+}
+#hpa-h04 #hpa-main #hpf-rail .hpf-slide .hpf-art::before,
+#hpa-h04 #hpa-main #hpf-rail .hpf-slide .hpf-art::after {display:none}
+@media(max-width:760px) {
+  #hpa-h04 #hpa-main #hpf-rail [data-hpf-slide="0"] .hpf-approved-cover {
+    aspect-ratio:780 / 976;
+  }
+}

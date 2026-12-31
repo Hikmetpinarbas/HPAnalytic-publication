@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#0A0A0C">
+<title>Alan Laboratuvarı | HPAnalytic</title>
+<link rel="icon" href="/assets/brand/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/hpa-lab-spatial-r39.css">
+<link rel="stylesheet" href="/assets/css/hpa-navigation-r38.css">
+<script defer src="/js/sv-vendor/gsap.min.js"></script>
+<script defer src="/assets/vendor/ScrollTrigger.hpa.min.js"></script>
+<script defer src="/assets/vendor/lenis.min.js"></script>
+<script defer src="/assets/js/hpa-motion-bridge-r36.js"></script>
+<script defer src="/assets/js/hpa-site-motion-r23.js"></script>
+<script defer src="/assets/js/hpa-navigation-r38.js"></script>
+<script defer src="/assets/js/hpa-lab-spatial-r39.js"></script>
+<link rel="stylesheet" href="/assets/css/hpa-command-r42.css"><script defer src="/assets/js/hpa-zone-viewport-r42.js"></script>
+<link rel="stylesheet" href="/assets/css/hpa-r52-type-motion.css"></head><body>
+<header class="lab-header"><a href="/index.html" class="lab-brand">HP<span>Analytic</span></a><a href="/arama.html">Ara</a></header>
+<main id="lab-main">
+<p class="lab-eyebrow">TAKTİK LABORATUVARI / ALAN</p>
+<h1>Oyun nerede değişiyor?</h1>
+<p class="lab-intro">Sahayı seç, iki takımın o bölgede kaydedilen eylemlerini karşılaştır.</p>
+<section class="lab-scene" aria-label="Etkileşimli alan analizi">
+<div class="lab-toolbar"><h2 id="lab-match">Alan verisi</h2><div class="lab-switch" role="group" aria-label="Eylem türü">
+<button type="button" data-metric="pass" aria-pressed="true">Pas</button>
+<button type="button" data-metric="duel" aria-pressed="false">Mücadele</button>
+<button type="button" data-metric="balance" aria-pressed="false">Kazanım / kayıp</button>
+</div></div>
+<div class="lab-view-tools"><p class="lab-direction">HÜCUM YÖNÜ <span aria-hidden="true">→</span></p>
+<button type="button" id="lab-zoom" aria-pressed="false" disabled>Bölgeyi yakınlaştır</button></div>
+<div class="lab-pitch-wrap"><svg id="lab-pitch" viewBox="0 0 105 68" role="group" aria-label="Saha bölgeleri"></svg></div>
+<div class="lab-legend"><span>● Takım 1</span><span>● Takım 2</span><span>Renk: daha çok eylem · Ton: m² başına yoğunluk</span></div>
+<p id="lab-status" role="status">Alan verisi yükleniyor…</p>
+<section id="lab-detail" aria-live="polite" aria-atomic="true" hidden></section>
+</section>
+<p class="lab-credit" id="lab-credit"></p>
+</main>
+</body></html>

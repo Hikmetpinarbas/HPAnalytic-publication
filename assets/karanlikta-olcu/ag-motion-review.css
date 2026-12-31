@@ -1,0 +1,75 @@
+html,body{overflow-x:clip}
+.kapak{overflow:clip}
+.kapak-izgara>*,.salon-bas>*,.galeri>*,.sonar-duzen>*,.sira>*,.masa>*,.kunye>*,.yasa,.modul li{min-width:0}
+.kapak h1{font-size:clamp(2.45rem,13.5vw,10.75rem);overflow-wrap:break-word}
+.rozet{max-width:100%;white-space:normal;line-height:1.35}
+.masa-bos{padding:var(--m-55);text-align:center}
+.kapak-not{grid-template-columns:auto minmax(0,1fr)}
+.masa-not div{grid-template-columns:minmax(5.2rem,7.5rem) minmax(0,1fr);gap:.75rem}
+.masa-not dd,.kunye dd{overflow-wrap:anywhere}
+.bas .sayfa,.katplani-alt{flex-wrap:wrap}
+.bas{transition:background-color .36s var(--egri),border-color .36s var(--egri)}
+html.hpa-scrolled .bas{background:rgba(10,10,12,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:var(--hat-2)}
+.rehber a[aria-current="true"]{color:var(--buz)}
+.rehber a[aria-current="true"] span{color:var(--kanit)}
+.sema a[aria-current="true"] rect{fill:rgba(180,255,57,.07);stroke:rgba(180,255,57,.45);stroke-width:.45}
+.sema a[aria-current="true"] text{fill:var(--buz)}
+html.hpa-js .ilerleme{background:linear-gradient(90deg,var(--notr) 0%,var(--buz) 96%,var(--kanit) 100%)}
+@supports not (animation-timeline:scroll()){html.hpa-js .ilerleme{opacity:var(--hpa-so,0);transform:scaleX(var(--hpa-scroll,0));transition:opacity .24s var(--egri)}}
+.cerceve::after,.masa-levha::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(62% 58% at var(--mx,14%) var(--my,0%),rgba(244,242,236,.09),rgba(244,242,236,.02) 45%,transparent 74%);transition:opacity .45s var(--egri)}
+.eser a:hover .cerceve::after,.eser a:focus-visible .cerceve::after,.figur a:hover .cerceve::after,.figur a:focus-visible .cerceve::after,.masa-levha:hover::after,.masa-levha:focus-within::after{opacity:1}
+.cerceve{transition:border-color .45s var(--egri)}
+.eser a:hover .cerceve,.eser a:focus-visible .cerceve,.figur a:hover .cerceve,.figur a:focus-visible .cerceve{border-color:var(--hat-2)}
+.eser::before{transition:background .45s var(--egri)}
+.eser:hover::before,.eser:focus-within::before{background:linear-gradient(rgba(244,242,236,0),rgba(244,242,236,.42))}
+.cerceve img{translate:0 calc(var(--hpa-py,0)*5px)}
+.yasa{transition:border-color .4s var(--egri)}
+.yasa:hover,.yasa:focus-within{border-top-color:var(--hat-2)}
+.yasa svg{transition:transform .5s var(--egri)}
+.yasa:hover svg,.yasa:focus-within svg{transform:translateY(-2px)}
+.yan-not p{transition:color .36s var(--egri),border-color .36s var(--egri)}
+.sira:hover .yan-not p,.sira:focus-within .yan-not p{color:rgba(244,242,236,.78);border-color:var(--notr)}
+.alinti{transition:border-color .7s var(--egri)}
+.alinti.hpa-in{border-color:var(--hat-2)}
+.modul li{transition:border-color .3s var(--egri),background-color .3s var(--egri);outline-offset:-1px}
+.modul li:hover,.modul li:focus-visible{border-bottom-color:var(--hat-2);background:rgba(244,242,236,.018)}
+.modul li:hover .deger,.modul li:focus-visible .deger{color:var(--buz)}
+.modul li .hat span{transition:background-color .3s var(--egri)}
+.modul li:hover .hat span,.modul li:focus-visible .hat span{background:var(--buz)}
+.modul li:hover .hat span::after,.modul li:focus-visible .hat span::after{background:var(--kanit)}
+.siniflar .rozet{transition:border-color .28s var(--egri),color .28s var(--egri)}
+.siniflar .rozet:hover{border-color:var(--buz);color:var(--buz)}
+.sonar{position:relative;outline-offset:6px}
+.sonar figcaption{position:relative}
+.sonar[data-hpa-sector] figcaption::after{content:attr(data-hpa-sector);position:absolute;right:0;top:-1.45rem;font-family:var(--f-olcum);font-size:.5625rem;letter-spacing:.1em;color:var(--notr);text-transform:uppercase;pointer-events:none}
+.hpa-sonar-w{fill:rgba(244,242,236,.07);stroke:rgba(244,242,236,.5);stroke-width:.38;stroke-dasharray:1.4 1.1;opacity:0;transform-origin:0 0;transition:opacity .22s var(--egri)}
+.sonar-sira[data-hpa-sec] .hpa-sonar-w{opacity:1;transform:rotate(calc(var(--hpa-sec,0)*30deg))}
+.hpa-sonar-r{stroke:rgba(244,242,236,.24);stroke-width:.32;stroke-dasharray:2 2;transform-origin:0 0}
+.hpa-lab-x{stroke:rgba(138,138,147,.38);stroke-width:.2;stroke-dasharray:1.2 1.2;opacity:0;transition:opacity .28s var(--egri)}
+.masa-levha.hpa-aim .hpa-lab-x{opacity:1}
+@keyframes hpa-sahne{0%{transform:translate3d(0,0,0) rotateY(0deg)}50%{transform:translate3d(0,-3px,0) rotateY(1.5deg)}100%{transform:translate3d(0,2px,0) rotateY(-1.1deg)}}
+@keyframes hpa-isik{0%{opacity:.74;transform:scaleX(1)}100%{opacity:1;transform:scaleX(1.05)}}
+@keyframes hpa-nabiz{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.62;transform:scale(1.22)}}
+@keyframes hpa-tara{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:no-preference){
+.kapak-saha{transform:translate3d(calc(var(--hpa-lx,0)*-6px),calc(var(--hpa-p,0)*18px),0)}
+.kapak-isik::after{transform-origin:0 50%;animation:hpa-isik 14s ease-in-out infinite alternate}
+.sahne{animation:hpa-sahne 16s ease-in-out 6s infinite alternate}
+.saha .buradasin{animation:aydinlat .32s var(--egri) 4.2s both,hpa-nabiz 4.8s ease-in-out 6s infinite}
+.hpa-sonar-r{animation:hpa-tara 24s linear infinite}
+.sonar-sira[data-hpa-sec] .hpa-sonar-r{animation-play-state:paused;opacity:.14}
+@supports not (animation-timeline:view()){
+.kapak-isik{opacity:calc(1 - var(--hpa-p,0)*.75);transform:translate3d(calc(var(--hpa-p,0)*-8%),0,0)}
+html.hpa-js .yerles{opacity:0;transform:translate3d(0,14px,0);transition:opacity .64s var(--egri) var(--hpa-d,0ms),transform .64s var(--egri) var(--hpa-d,0ms)}
+html.hpa-js .yerles.hpa-in{opacity:1;transform:none}
+html.hpa-js .modul .hat span{transform:scaleX(0);transition:transform .7s var(--egri) var(--hpa-d,0ms),background-color .3s var(--egri)}
+html.hpa-js .modul.hpa-in .hat span{transform:scaleX(1)}
+}
+}
+.hpa-off,.hpa-off *,.hpa-off *::before,.hpa-off *::after,html.hpa-idle *,html.hpa-idle *::before,html.hpa-idle *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+.kapak-saha,.kapak-isik,.cerceve img{transform:none!important;translate:none!important}
+.hpa-sonar-r{display:none}
+html.hpa-js .yerles{opacity:1!important;transform:none!important}
+html.hpa-js .modul .hat span{transform:scaleX(1)!important}
+}

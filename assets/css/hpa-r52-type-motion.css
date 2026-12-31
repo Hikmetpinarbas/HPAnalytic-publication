@@ -1,0 +1,15 @@
+/* R52 scope: existing editorial content, not any brand/logo control. */
+:root{--hpa-r52-editorial:Newsreader,Georgia,serif;--hpa-r52-ui:"Hanken Grotesk",system-ui,sans-serif;--hpa-r52-data:"JetBrains Mono",ui-monospace,monospace}
+@font-face{font-family:Newsreader;src:url('/yazitipi/Newsreader.woff2') format('woff2');font-weight:300 600;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url('/yazitipi/HankenGrotesk.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url('/yazitipi/JetBrainsMono.woff2') format('woff2');font-weight:400 600;font-display:swap}
+main{font-family:var(--hpa-r52-ui)}
+main :is(h1,h2,h3,.hpf-cover-title){font-family:var(--hpa-r52-editorial)}
+main :is(.prose,.v-prose,.hpa-prose,.ze-team,.hpa-decision){font-family:var(--hpa-r52-ui)}
+main :is(.olcu,.mono,.hpai-kicker,.ze-ring-caption,.hpa-r50-zone-strip,.hpa-evidence-meta,.kr-key,.hpai-direction){font-family:var(--hpa-r52-data);font-variant-numeric:tabular-nums}
+main :is(.prose,.v-prose,.hpa-prose)>p{max-inline-size:68ch;overflow-wrap:break-word;line-height:1.7}
+@media(max-width:600px){main :is(.prose,.v-prose,.hpa-prose)>p{font-size:clamp(16px,4.3vw,18px)}}
+@media(prefers-reduced-motion:reduce){main :is(.hpa-r34-motion,.synthesis-reveal,.hpa-r23-heading){animation:none!important;transition:none!important}.hpa-r34-motion{--hpa-r34-focus:0!important}}
+
+/* Home: keep the unselected field unobscured. */
+#saha .hpai-info[hidden]{display:none!important}

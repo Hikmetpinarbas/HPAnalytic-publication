@@ -1,0 +1,44 @@
+
+#kislyak-gs-radar{display:block;background:#0A0A0C;color:#F4F2EC;border:1px solid #2A2A33;padding:clamp(14px,3vw,24px);margin:0;min-width:0;font:15px/1.5 'Hanken Grotesk',system-ui,sans-serif}
+#kislyak-gs-radar h3{font:400 clamp(24px,4vw,36px)/1.12 'Newsreader',Georgia,serif;margin:0}
+#kislyak-gs-radar p{color:#B5B5BF;margin:.5em 0}
+#kislyak-gs-radar .figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.65fr);gap:16px;align-items:center}
+#kislyak-gs-radar svg{width:100%;height:auto;display:block;overflow:visible}
+#kislyak-gs-radar .choice,#kislyak-gs-radar .metric{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+#kislyak-gs-radar button{font:500 13px/1.25 'Hanken Grotesk',system-ui,sans-serif;color:#D6D4CE;background:#14151A;border:1px solid #2A2A33;padding:7px 10px;min-height:40px;cursor:pointer}
+#kislyak-gs-radar button[aria-pressed=true]{border-color:#B4FF39;color:#B4FF39}
+#kislyak-gs-radar :focus-visible{outline:2px solid #B4FF39;outline-offset:2px}
+#kislyak-gs-radar .ring{fill:none;stroke:#2A2A33;stroke-width:1}
+#kislyak-gs-radar .axis{stroke:#42434A;stroke-width:1}
+#kislyak-gs-radar .txt{fill:#F4F2EC;font:11px 'Hanken Grotesk',system-ui,sans-serif}
+#kislyak-gs-radar .max{fill:#A5A5AE;font:9px 'JetBrains Mono',monospace}
+#kislyak-gs-radar .k{fill:#B4FF3920;stroke:#B4FF39;stroke-width:2}
+#kislyak-gs-radar .peer{fill:#F4F2EC13;stroke:#F4F2EC;stroke-width:1.8;stroke-dasharray:4 2}
+#kislyak-gs-radar .kdot{fill:#B4FF39}
+#kislyak-gs-radar .peerdot{fill:#F4F2EC}
+#kislyak-gs-radar .hit{fill:transparent;cursor:pointer}
+#kislyak-gs-radar .hi{stroke:#FF6B35;stroke-width:3}
+#kislyak-gs-radar .readout{min-height:92px;border-left:2px solid #B4FF39;padding-left:12px}
+#kislyak-gs-radar .accent{color:#B4FF39}
+#kislyak-gs-radar .r50-note{font-size:12px;color:#A5A5AE}
+#kislyak-gs-radar .hyp{color:#FF6B35}
+@media(max-width:700px){#kislyak-gs-radar .figure{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){#kislyak-gs-radar *{scroll-behavior:auto!important;transition:none!important}}
+
+#kislyak-gs-radar{container-type:inline-size}
+.hpa-r50-pair> .hpa-r50-radar,.hpa-r50-pair> .kr-figure{flex:0 0 100%;min-width:0;scroll-snap-align:start;box-sizing:border-box}
+@container (max-width:520px){#kislyak-gs-radar .figure{grid-template-columns:1fr;gap:4px}}
+/* R52: single compact ticker + readout below real nodes. No giant metric grid. */
+#kislyak-gs-radar.hpa-r50-radar .figure{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+#kislyak-gs-radar.hpa-r50-radar svg{width:100%;max-width:420px;margin:0 auto;overflow:visible;touch-action:pan-y}
+#kislyak-gs-radar.hpa-r50-radar .txt{font-size:11px}
+#kislyak-gs-radar.hpa-r50-radar .choice,#kislyak-gs-radar.hpa-r50-radar .metric{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scroll-snap-type:x proximity;gap:5px;margin:5px 0 0;min-width:0}
+#kislyak-gs-radar.hpa-r50-radar .choice button,#kislyak-gs-radar.hpa-r50-radar .metric button{flex:none;min-height:44px;white-space:nowrap;border:0;border-bottom:1px solid #2A2A33;background:transparent;padding:5px 8px;scroll-snap-align:start;font-size:12px}
+#kislyak-gs-radar.hpa-r50-radar .choice button[aria-pressed=true],#kislyak-gs-radar.hpa-r50-radar .metric button[data-active=true]{border-color:#B4FF39;color:#B4FF39}
+#kislyak-gs-radar.hpa-r50-radar .r52-node{pointer-events:all;cursor:pointer;stroke:#0A0A0C;stroke-width:1}
+#kislyak-gs-radar.hpa-r50-radar .r52-node.hi{stroke:#B4FF39;stroke-width:2.5}
+#kislyak-gs-radar.hpa-r50-radar .hit.hi,#kislyak-gs-radar.hpa-r50-radar .hit:focus-visible{outline:none;stroke:#B4FF39;stroke-width:1;stroke-opacity:.6}
+#kislyak-gs-radar.hpa-r50-radar .readout{min-height:0;margin:4px 0 0;padding:7px 10px;border-left:1px solid #B4FF39;font:500 13px/1.45 'Hanken Grotesk',system-ui,sans-serif}
+#kislyak-gs-radar.hpa-r50-radar .r52-metric-name{color:#B5B5BF;font-size:11px;margin-bottom:4px}
+#kislyak-gs-radar.hpa-r50-radar .r52-value{display:flex;justify-content:space-between;align-items:baseline;gap:5px;color:#F4F2EC}
+#kislyak-gs-radar.hpa-r50-radar .r52-value.is-candidate strong{color:#B4FF39}

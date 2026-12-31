@@ -1,0 +1,84 @@
+/* SANAT — son sanat yönü yükseltme katmanı. ana.css'in üstüne biner; yalnız 9 token + türevleri.
+   Amaç: tek dil, müze/monografi; dekoratif gürültü yok. Renk cümbüşü yok. */
+
+/* 1 — Editoryal ölçü ve ritim. Başlık optik sıkılığı, ölçülü satır boşluğu. */
+:root{--olcu-bos:clamp(56px,8vw,128px)}
+.giris{letter-spacing:-.005em}
+main>section{position:relative}
+/* Bölümler arası tek ince çizgi: kutu değil, sayfa ritmi (Gestalt: süreklilik). */
+main>section+section::before{content:"";position:absolute;left:var(--g);right:var(--g);top:0;height:1px;background:linear-gradient(90deg,var(--cizgi),transparent 60%)}
+main>section.kapak+section::before,main>section.bas+section::before{display:none}
+
+/* 2 — Kapak: tek güçlü tez + sessiz imza geometrisi. SaaS/skor-portalı değil. */
+.kapak{position:relative}
+.kapak h1{max-width:16ch}
+.kapak .giris{color:var(--metin);opacity:.86}
+/* imza: kapağın sağ-üstünde çok hafif, veri gibi görünmeyen ölçü çizgileri (yalnız tasarım katmanı). */
+.kapak::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:
+  linear-gradient(var(--cizgi) 1px,transparent 1px) 0 0/100% clamp(48px,7vh,96px),
+  linear-gradient(90deg,var(--cizgi) 1px,transparent 1px) 100% 0/clamp(48px,7vw,96px) 100%;
+ -webkit-mask:radial-gradient(130% 90% at 88% 8%,#000,transparent 60%);mask:radial-gradient(130% 90% at 88% 8%,#000,transparent 60%);opacity:.5}
+@media(prefers-reduced-motion:reduce){.kapak::before{background:none}}
+
+/* 3 — Eser künyesi / başlık okunurluğu; küçük boyda imza korunur (16/24/32). */
+h2{letter-spacing:-.018em}
+.etiket b{letter-spacing:.01em}
+
+/* 4 — LEJANT: her grafik ailesinin görünen künyesi. Birim/ölçek, renk, işaret, yön, N, kaynak, eksik.
+   Seçim yalnız renk değil: biçim + çerçeve + etiket birlikte (.secili). */
+.lejant{display:grid;gap:9px;margin-top:14px;padding-top:14px;border-top:1px solid var(--ince);font:400 13px/1.45 var(--govde);color:var(--soluk)}
+.lejant .anahtar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.lejant .im{display:inline-flex;align-items:center;gap:7px;color:var(--soluk)}
+.lejant .im i{width:14px;height:14px;flex:none;display:inline-block}
+.lejant .im.t1 i{background:var(--lime)}
+.lejant .im.t2 i{background:var(--turuncu)}
+.lejant .im.secili i{box-shadow:0 0 0 2px var(--metin);opacity:1}
+.lejant .im.sonmus i{opacity:.35}
+.lejant .im.sonuc i{background:none;border:1.5px solid var(--metin);border-radius:50%}
+.lejant .yon,.lejant .eksik{font-family:var(--olcu);font-size:11px;letter-spacing:.02em}
+.lejant .eksik{color:var(--turuncu)}
+.lejant dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}
+.lejant dt{color:var(--metin);font:500 11px/1.4 var(--olcu);letter-spacing:.03em;text-transform:uppercase}
+.lejant dd{margin:0}.lejant dd.olcu{font-family:var(--olcu)}
+.lejant b{color:var(--metin);font-weight:600}
+
+/* 5 — DESTEK: baştan tanımlı premium modül. Etiketli, ekranı kapatmaz, sahte marka yok. */
+.destek{padding:22px var(--g);border-top:1px solid var(--ince);display:grid;gap:12px}
+.destek .ust-etiket{font:500 11px/1 var(--olcu);letter-spacing:.14em;text-transform:uppercase;color:var(--soluk)}
+.destek .seritalan{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;min-height:44px}
+.destek .yer{display:inline-flex;align-items:center;min-height:44px;color:var(--soluk);font-size:14px}
+.destek .bos{border:1px dashed var(--cizgi);padding:14px 16px;color:var(--soluk);font-size:14px;max-width:54ch}
+.destek .bos a{color:var(--metin)}
+.destek[data-durum="dolu"] .bos{display:none}.destek[data-durum="bos"] .seritalan{display:none}
+
+/* 6 — OKUR: dürüst canlı okur. Veri yoksa "henüz yok"; sahte sayı/ülke yok; kişisel konum yok. */
+.okur{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:400 13px/1.3 var(--govde);color:var(--soluk)}
+.okur .nokta{width:8px;height:8px;border-radius:1px;background:var(--cizgi);flex:none}
+.okur[data-canli="1"] .nokta{background:var(--lime);box-shadow:0 0 8px rgba(180,255,57,.5)}
+.okur[data-canli="demo"] .nokta{background:var(--turuncu)}
+.okur b{color:var(--metin);font-family:var(--olcu);font-weight:500}
+.okur .rozet{font:500 10px/1 var(--olcu);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--cizgi);padding:4px 6px;color:var(--soluk)}
+
+/* 7 — MODÜL KANCALARI: Antigravity / Codex ileride gelince takılır. Şimdi açıkça HOLD, boş slot. */
+[data-modul]{display:grid;gap:10px;margin:22px 0;padding:18px;border:1px dashed var(--cizgi);color:var(--soluk)}
+[data-modul] .modul-bas{display:flex;align-items:center;gap:8px;color:var(--metin);font:600 14px var(--govde)}
+[data-modul] .modul-bas .etiket{margin-left:auto;font:600 10px/1 var(--olcu);letter-spacing:.1em;padding:3px 6px;border:1px solid var(--turuncu);color:var(--turuncu)}
+[data-modul][data-durum="hazir"]{border-style:solid;border-color:var(--ince)}
+[data-modul][data-durum="hazir"] .modul-bas .etiket{border-color:var(--lime);color:var(--lime)}
+[data-modul] .modul-bos{font-size:13px;max-width:52ch}
+
+/* 8 — MARKA A/B: mevcut (korunur) vs aday. Aday yalnız bu adayda; canlıya konmaz. Yeni renk yok. */
+.marka-ab{display:grid;gap:18px;margin-top:20px}
+@media(min-width:1000px){.marka-ab{grid-template-columns:1fr 1fr;gap:28px}}
+.marka-ab .sec{border:1px solid var(--cizgi);padding:22px;display:grid;gap:14px;align-content:start}
+.marka-ab .sec h3{display:flex;align-items:center;gap:10px;font:600 15px var(--govde)}
+.marka-ab .rozet{font:500 10px/1 var(--olcu);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border:1px solid var(--cizgi);color:var(--soluk)}
+.marka-ab .sec[data-rol="mevcut"] .rozet{color:var(--lime);border-color:var(--lime)}
+.marka-ab .sec[data-rol="aday"] .rozet{color:var(--turuncu);border-color:var(--turuncu)}
+.marka-ab .onizleme{min-height:92px;display:flex;align-items:center;gap:14px;background:var(--duvar);padding:18px}
+.marka-ab .neden{color:var(--soluk);font-size:14px;max-width:46ch}
+.imza-aday{display:inline-flex;align-items:center;gap:11px}
+.imza-aday .glif{width:34px;height:24px;flex:none}
+.imza-aday .ad{font:700 15px/1 var(--govde);letter-spacing:.2em;color:var(--metin)}
+.imza-aday .ad em{font-style:normal;color:var(--lime)}

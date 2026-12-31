@@ -1,0 +1,81 @@
+.p-master-article .pe-intro{margin:20px 0 34px;padding:20px 0;border-block:1px solid #2A2A33}.p-master-article .pe-kicker{font:11px "JetBrains Mono",monospace;color:#B4FF39;letter-spacing:.07em}.p-master-article .pe-deck{font:clamp(23px,2.7vw,38px)/1.2 Newsreader,Georgia,serif;max-width:64ch;color:#F4F2EC;margin:20px 0}.p-master-article .pe-identity{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;padding:22px 0;border-block:1px solid #2A2A33}.p-master-article .pe-identity strong{font:500 clamp(25px,5vw,64px)/1 "Hanken Grotesk",sans-serif;color:#B4FF39;letter-spacing:-.045em}.p-master-article .pe-identity span{color:#8A8A93;font:11px/1.7 "JetBrains Mono",monospace}.p-master-article .pe-candidates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #2A2A33}.p-master-article .pe-candidates a{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:92px;padding:14px 10px;border-right:1px solid #2A2A33;color:#F4F2EC;text-decoration:none;overflow-wrap:anywhere}.p-master-article .pe-candidates a:last-child{border-right:0}.p-master-article .pe-candidates small{color:#B4FF39;font:11px "JetBrains Mono",monospace}.p-master-article .pe-candidates strong{font:500 clamp(17px,1.7vw,24px)/1.1 "Hanken Grotesk",sans-serif}.p-master-article .pe-candidates span{color:#8A8A93;font-size:13px}.p-master-article .pe-candidates a:is(:hover,:focus-visible){background:#14151A;color:#B4FF39}.p-master-article .pe-jump{display:inline-flex;min-height:44px;align-items:center;color:#B4FF39;font:12px "JetBrains Mono",monospace;text-decoration:none}.p-master-article .pe-jump:focus-visible,.p-master-article .pe-candidates a:focus-visible{outline:2px solid #B4FF39;outline-offset:-2px}.p-master-article #premier-evidence,.p-master-article [id^="pe-"]{scroll-margin-top:112px}.p-master-article .pe-art{max-width:760px;margin:44px 0 20px}@media(max-width:700px){.p-master-article .pe-intro{margin:16px 0 25px;padding:15px 0}.p-master-article .pe-deck{margin:16px 0}.p-master-article .pe-candidates{grid-template-columns:repeat(2,minmax(0,1fr))}.p-master-article .pe-candidates a{border-bottom:1px solid #2A2A33}.p-master-article .pe-candidates a:nth-child(2n){border-right:0}.p-master-article .pe-candidates a:nth-last-child(-n+2){border-bottom:0}.p-master-article .pe-art{margin:28px 0 12px}}
+.hpa-portrait-cover{margin:0;color:#F4F2EC;font-family:"Hanken Grotesk","FX Hanken",system-ui,sans-serif}
+.hpa-portrait-scene{position:relative;isolation:isolate;overflow:hidden;min-height:330px;aspect-ratio:16/9;background:#0A0A0C}
+.hpa-portrait-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 20%;z-index:-2}
+.hpa-portrait-scene::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0A0A0C 0%,rgba(10,10,12,.95) 16%,rgba(10,10,12,.63) 37%,transparent 70%),linear-gradient(0deg,rgba(10,10,12,.72),transparent 42%)}
+.hpa-portrait-brief{position:absolute;left:clamp(22px,5vw,76px);bottom:clamp(30px,7vw,88px);width:min(43%,33rem)}
+.hpa-portrait-kicker{font:500 .7rem/1.4 "JetBrains Mono","FX Mono",monospace;letter-spacing:.13em;color:#B4FF39;margin:0 0 10px}
+.hpa-portrait-brief h2{font:500 clamp(2.65rem,6vw,6.5rem)/.97 Newsreader,"FX Newsreader",Georgia,serif;margin:0 0 18px;letter-spacing:-.04em}
+.hpa-portrait-brief>p:last-child{font-size:clamp(.95rem,1.7vw,1.3rem);line-height:1.35;margin:0;max-width:25ch}
+.hpa-portrait-cover figcaption{font-size:.7rem;line-height:1.5;color:#8A8A93;padding:10px 0}
+.hpa-portrait-cover figcaption a{color:#F4F2EC;text-underline-offset:3px}
+@media(max-width:600px){.hpa-portrait-scene{min-height:420px;aspect-ratio:4/5}.hpa-portrait-photo{object-position:55% 35%}.hpa-portrait-scene::after{background:linear-gradient(0deg,#0A0A0C 0%,rgba(10,10,12,.92) 21%,rgba(10,10,12,.43) 44%,transparent 72%)}.hpa-portrait-brief{width:calc(100% - 44px);bottom:26px}.hpa-portrait-brief h2{font-size:clamp(2.5rem,11vw,4rem);margin-bottom:12px}.hpa-portrait-kicker{font-size:.65rem}}
+
+.p-master-article .hpa-portrait-cover{margin:24px 0 18px}.p-master-article .hpa-portrait-cover img{border:0}.p-master-article .hpa-portrait-brief h2{color:#F4F2EC}
+/* Claude cover critique, existing two Premier articles only. */
+.p-master-article main .band>.container>.eyebrow{font-size:11px;line-height:1.5;letter-spacing:.045em;color:#8A8A93}
+.p-master-article main .band>.container>.eyebrow .tag-hold{color:#8A8A93}
+.p-master-article main .band>.container>h1{
+ font:400 clamp(38px,5.1vw,72px)/1.01 'Newsreader','FX Newsreader',Georgia,serif;
+ letter-spacing:-.042em;margin:10px 0 18px;max-width:21ch;text-wrap:balance;
+}
+.p-master-article .pe-intro{margin:0 0 28px;padding:14px 0 16px}
+.p-master-article .pe-kicker{font-size:11px;letter-spacing:.10em}
+.p-master-article .pe-deck{
+ font:400 clamp(21px,2.15vw,30px)/1.28 'Newsreader','FX Newsreader',Georgia,serif;
+ margin:10px 0 18px;max-width:52ch;
+}
+.p-master-article .hpa-portrait-cover{margin:12px 0 16px}
+.p-master-article .hpa-portrait-scene{min-height:0;aspect-ratio:16/9}
+.p-master-article .hpa-portrait-photo{filter:saturate(.75) contrast(1.04) brightness(.9);object-position:55% 20%}
+.p-master-article .hpa-portrait-scene::after{
+ background:linear-gradient(90deg,rgba(10,10,12,.32),transparent 42%),linear-gradient(0deg,rgba(10,10,12,.62),transparent 35%);
+}
+.p-master-article .hpa-portrait-brief{left:clamp(16px,2.8vw,40px);bottom:clamp(16px,2.8vw,36px);width:auto;max-width:calc(100% - 32px)}
+.p-master-article .hpa-portrait-kicker{margin:0;font-size:11px;letter-spacing:.12em;color:#F4F2EC}
+.p-master-article .hpa-portrait-cover figcaption{font:400 12px/1.5 'Hanken Grotesk','FX Hanken',sans-serif;color:#8A8A93;padding:8px 0}
+.p-master-article .pe-identity{padding:12px 0}
+.p-master-article .pe-identity strong{font:400 clamp(24px,2.4vw,36px)/1.05 'Newsreader','FX Newsreader',Georgia,serif;color:#F4F2EC;letter-spacing:-.015em}
+.p-master-article .pe-candidates{display:flex;flex-direction:column;border-top:1px solid #2A2A33;border-bottom:0}
+.p-master-article .pe-candidates a{
+ display:grid;grid-template-columns:25px minmax(0,1fr) minmax(0,auto);align-items:center;gap:12px;
+ min-height:48px;padding:8px 0;border:0;border-bottom:1px solid #2A2A33;text-align:left;
+}
+.p-master-article .pe-candidates a strong{font:500 clamp(18px,1.7vw,24px)/1.15 'Hanken Grotesk','FX Hanken',sans-serif;letter-spacing:-.015em}
+.p-master-article .pe-candidates a small{color:#8A8A93;font-size:11px}
+.p-master-article .pe-candidates a span{font:400 13px/1.3 'Hanken Grotesk','FX Hanken',sans-serif;text-align:right;color:#8A8A93}
+.p-master-article .pe-candidates a:is(:hover,:focus-visible){background:transparent;border-bottom-color:#B4FF39;color:#B4FF39}
+.p-master-article .pe-candidates a:is(:hover,:focus-visible) small{color:#B4FF39}
+@media(min-width:800px){
+ .p-master-article .pe-intro--index{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto 1fr auto;gap:0 clamp(36px,5vw,72px);align-items:start}
+ .p-master-article .pe-intro--index .pe-kicker{grid-column:1;grid-row:1}
+ .p-master-article .pe-intro--index .pe-deck{grid-column:1;grid-row:2}
+ .p-master-article .pe-intro--index .pe-candidates{grid-column:2;grid-row:1/4}
+ .p-master-article .pe-intro--index .pe-jump{grid-column:1;grid-row:3;align-self:end}
+}
+@media(max-width:799px){
+ .p-master-article main .band>.container>h1{font-size:clamp(35px,9.6vw,49px);max-width:none;margin-bottom:14px}
+ .p-master-article .pe-intro{padding:12px 0;margin-bottom:18px}
+ .p-master-article .pe-deck{font-size:21px;line-height:1.25;margin:8px 0 12px}
+ .p-master-article .hpa-portrait-scene{aspect-ratio:1/1;min-height:0}
+ .p-master-article .hpa-portrait-photo{object-position:55% 35%}
+ .p-master-article .hpa-portrait-scene::after{background:linear-gradient(0deg,rgba(10,10,12,.60),transparent 32%)}
+ .p-master-article .hpa-portrait-kicker{font-size:10px}
+ .p-master-article .pe-candidates a{grid-template-columns:20px minmax(0,1fr) minmax(0,auto);gap:7px;min-height:46px;padding:9px 0}
+ .p-master-article .pe-candidates a strong{font-size:17px;overflow-wrap:normal}
+ .p-master-article .pe-candidates a span{font-size:12px}
+ .p-master-article .pe-candidates a:nth-last-child(-n+2){border-bottom:1px solid #2A2A33}
+}
+
+/* Actual cascade audit: global anchor rule a[href^="#"]:not(...) has 0,3,1 specificity.
+   Match only existing indexed candidate anchors, not general article or navigation links. */
+.p-master-article .pe-intro--index .pe-candidates>a[href^="#pe-"]{
+ display:grid;justify-content:stretch;align-items:center;min-height:48px;width:100%;
+}
+@media(max-width:799px){
+ .p-master-article .pe-intro--index .pe-candidates>a[href^="#pe-"]{min-height:46px}
+}
+.p-master-article .hpa-portrait-brief>p.hpa-portrait-kicker{
+ font:500 11px/1.3 'JetBrains Mono','FX Mono',monospace;
+ letter-spacing:.09em;max-width:none;white-space:nowrap;margin:0;color:#F4F2EC;
+}

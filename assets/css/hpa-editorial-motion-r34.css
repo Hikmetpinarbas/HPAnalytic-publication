@@ -1,0 +1,7 @@
+/* Editorial light is a surface treatment, not a second animation engine. */
+.hpa-atmosphere-cover picture{position:relative;overflow:hidden;--hpa-r34-x:50%;--hpa-r34-y:42%}
+.hpa-atmosphere-cover picture::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(ellipse at var(--hpa-r34-x) var(--hpa-r34-y),#B4FF3911,transparent 38%)}
+@media(hover:hover) and (pointer:fine){.hpa-atmosphere-cover picture:hover::after{opacity:1}}
+.hpa-r34-motion{--hpa-r34-focus:0}
+.hpa-axis-figure.hpa-r34-motion,.hpa-count-figure.hpa-r34-motion{border-color:color-mix(in srgb,#2A2A33,#B4FF39 calc(var(--hpa-r34-focus)*12%))}
+@media(prefers-reduced-motion:reduce){.hpa-atmosphere-cover picture::after{display:none;transition:none}}

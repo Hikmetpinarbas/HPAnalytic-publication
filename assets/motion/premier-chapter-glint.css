@@ -1,0 +1,11 @@
+/* Private R9 donor: retain exact metrics; move the reading camera, not the numbers. */
+#hpa-kislyak-scrolly .hpa-scrolly-stage{position:relative;isolation:isolate}
+#hpa-kislyak-scrolly .hpa-scrolly-stage::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;background:radial-gradient(ellipse 75% 80% at 14% 0%,rgba(244,242,236,.17),transparent 67%);opacity:var(--hpa-chapter-glint,0)}
+#hpa-kislyak-scrolly .hpa-scrolly-stage h3{transform:translateY(var(--hpa-chapter-rise,0px))}
+#hpa-kislyak-scrolly .hpa-scrolly-step{opacity:1;border-color:#2A2A33}
+#hpa-kislyak-scrolly[data-hpa-chapter-ready] .hpa-scrolly-step:not([data-active=true]){opacity:.8}
+#hpa-kislyak-scrolly .hpa-scrolly-step[data-active=true]{border-left-color:#B4FF39}
+@media(min-width:900px){#hpa-kislyak-scrolly .hpa-scrolly-stage{position:sticky;top:84px}#hpa-kislyak-scrolly .hpa-scrolly-step{min-height:clamp(200px,32vh,290px);display:grid;align-content:center}}
+@media(max-width:899px){#hpa-kislyak-scrolly .hpa-scrolly-stage{position:sticky;top:64px;z-index:2;background:#14151A}#hpa-kislyak-scrolly .hpa-scrolly-step{scroll-margin-top:380px;min-height:210px}}
+@media(max-height:620px){#hpa-kislyak-scrolly .hpa-scrolly-stage{position:relative;top:auto}}
+@media(prefers-reduced-motion:reduce){#hpa-kislyak-scrolly .hpa-scrolly-step{opacity:1!important;transition:none!important}#hpa-kislyak-scrolly .hpa-scrolly-stage::after{opacity:0}#hpa-kislyak-scrolly .hpa-scrolly-stage h3{transform:none}}

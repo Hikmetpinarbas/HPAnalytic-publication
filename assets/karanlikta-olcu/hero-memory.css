@@ -1,0 +1,731 @@
+/* HPA memory refinement */
+/* Scope: append-only override for #kapak .kapak-saha and #kapak:has(.hpa-atlas).
+   Not targeted: h1, .sahne transforms, pitch line marks, logo, splash, figcaption art, other routes.
+   Kept as-is: the active highlight shade equation (.hpa-atlas-shade 0.52) and the breathe pulse.
+   Zoom is set by JS through a bounded SVG viewBox. CSS only clips and frames it and adds no coordinates. */
+
+/* ------------------------------------------------------------------ */
+/* A. Pitch viewport: full available width, no empty margins, no overflow */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha {
+  --hpa-memory-card-w: min(78%, 300px);
+  --hpa-memory-perf: rgba(255, 255, 255, 0.07);
+  min-width: 0;
+  max-width: 100%;
+}
+
+#kapak .kapak-saha svg.saha {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+/* Zoomed: crop the content to the bounded viewBox so it never spills into the copy */
+#kapak .kapak-saha:is(.hpa-atlas-zoomed, [data-atlas-zoom]:not([data-atlas-zoom="false"]):not([data-atlas-zoom=""])) svg.saha {
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  #kapak:has(.hpa-atlas) {
+    overflow-x: clip;
+  }
+
+  #kapak:has(.hpa-atlas) .kapak-saha {
+    overflow-x: clip;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* B. Atlas shell: fewer rows, tighter rhythm                         */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha .hpa-atlas {
+  grid-template-areas:
+    "head"
+    "modes"
+    "zones"
+    "controls"
+    "detail"
+    "memory"
+    "ticker";
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 12px;
+}
+
+#kapak .kapak-saha .hpa-atlas-head     { grid-area: head; }
+#kapak .kapak-saha .hpa-atlas-modes    { grid-area: modes; }
+#kapak .kapak-saha .hpa-atlas-zone-carousel { grid-area: zones; }
+#kapak .kapak-saha .hpa-atlas-controls { grid-area: controls; }
+#kapak .kapak-saha .hpa-atlas-detail   { grid-area: detail; }
+#kapak .kapak-saha .hpa-atlas > .hpa-memory { grid-area: memory; }
+#kapak .kapak-saha .hpa-atlas-ticker   { grid-area: ticker; }
+
+#kapak .kapak-saha .hpa-atlas-hint {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* C. Modes: one row with horizontal snap at every width              */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha .hpa-atlas-modes,
+#kapak .kapak-saha .hpa-atlas-zone-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 0 24px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+          mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+}
+
+#kapak .kapak-saha .hpa-atlas-zone-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+#kapak .kapak-saha .hpa-atlas-mode {
+  scroll-snap-align: start;
+}
+
+/* ------------------------------------------------------------------ */
+/* D. Zone carousel: compact, touch-friendly chips                    */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha .hpa-atlas-zone-carousel[hidden] {
+  display: none;
+}
+
+#kapak .kapak-saha .hpa-atlas-zone-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hpa-atlas-hit);
+  min-width: var(--hpa-atlas-hit);
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--hpa-atlas-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--hpa-atlas-text-mute);
+  font-family: var(--hpa-atlas-sans);
+  font-size: 13.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 200ms var(--hpa-atlas-ease),
+    border-color 200ms var(--hpa-atlas-ease),
+    background-color 200ms var(--hpa-atlas-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #kapak .kapak-saha .hpa-atlas-zone-chip:hover {
+    color: var(--hpa-atlas-text);
+    border-bottom-style: dashed;
+    border-bottom-color: rgba(255, 255, 255, 0.42);
+  }
+}
+
+#kapak .kapak-saha .hpa-atlas-zone-chip:is(.is-preview) {
+  color: var(--hpa-atlas-text);
+  border-bottom-style: dashed;
+  border-bottom-color: var(--hpa-atlas-lime-line);
+}
+
+#kapak .kapak-saha .hpa-atlas-zone-chip:is(.is-active, .is-pinned, [aria-pressed="true"], [aria-current="true"], [aria-selected="true"]) {
+  color: var(--hpa-atlas-lime);
+  border-bottom: 1px solid var(--hpa-atlas-lime);
+  background: linear-gradient(0deg, var(--hpa-atlas-lime-soft), transparent 80%);
+}
+
+#kapak .kapak-saha .hpa-atlas-zone-chip:focus-visible {
+  outline: 2px solid var(--hpa-atlas-lime);
+  outline-offset: -2px;
+}
+
+#kapak .kapak-saha .hpa-atlas-zone-chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ------------------------------------------------------------------ */
+/* E. Controls: select and reset on one row; label visually hidden but readable by screen readers */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha .hpa-atlas-controls {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "select reset";
+  gap: 6px;
+}
+
+#kapak .kapak-saha .hpa-atlas-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ */
+/* F. Detail: title and definition only; the rest lives in the disclosure */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha .hpa-atlas-detail {
+  gap: 8px;
+  padding-top: 10px;
+}
+
+#kapak .kapak-saha .hpa-atlas-title {
+  font-size: clamp(22px, 5.6vw, 30px);
+}
+
+#kapak .kapak-saha .hpa-atlas-definition {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* The JS moves long rows into the disclosure; if a copy is left behind as a direct child, hide it */
+#kapak .kapak-saha .hpa-atlas-detail:has(> details.hpa-atlas-more) > :is(.hpa-atlas-importance, .hpa-atlas-roles, .hpa-atlas-examples, .hpa-atlas-caveat, .hpa-atlas-sources) {
+  display: none;
+}
+
+#kapak .kapak-saha details.hpa-atlas-more {
+  min-width: 0;
+  margin: 0;
+  border-top: 1px solid var(--hpa-atlas-line);
+}
+
+#kapak .kapak-saha details.hpa-atlas-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--hpa-atlas-hit);
+  list-style: none;
+  font-family: var(--hpa-atlas-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hpa-atlas-text-mute);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms var(--hpa-atlas-ease);
+}
+
+#kapak .kapak-saha details.hpa-atlas-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+#kapak .kapak-saha details.hpa-atlas-more > summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  width: 1em;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--hpa-atlas-lime);
+}
+
+#kapak .kapak-saha details.hpa-atlas-more[open] > summary {
+  color: var(--hpa-atlas-text-soft);
+}
+
+#kapak .kapak-saha details.hpa-atlas-more[open] > summary::after {
+  content: "\2212";
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #kapak .kapak-saha details.hpa-atlas-more > summary:hover {
+    color: var(--hpa-atlas-text);
+  }
+}
+
+#kapak .kapak-saha details.hpa-atlas-more > summary:focus-visible {
+  outline: 2px solid var(--hpa-atlas-lime);
+  outline-offset: 2px;
+}
+
+#kapak .kapak-saha details.hpa-atlas-more[open] {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 6px;
+}
+
+#kapak .kapak-saha details.hpa-atlas-more .hpa-atlas-importance {
+  font-size: 15px;
+}
+
+#kapak .kapak-saha details.hpa-atlas-more .hpa-atlas-sources a {
+  min-height: var(--hpa-atlas-hit);
+}
+
+/* ------------------------------------------------------------------ */
+/* G. Ticker: zone definition, masters and formation roles in one flowing line */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha .hpa-atlas-ticker {
+  margin: 0;
+}
+
+#kapak .kapak-saha .hpa-atlas-ticker-text {
+  padding-block: 13px;
+}
+
+#kapak .kapak-saha .hpa-atlas-ticker-text :is(b, strong) {
+  font-weight: 500;
+  color: var(--hpa-atlas-gold);
+}
+
+#kapak .kapak-saha .hpa-atlas-ticker-text :is(em, i) {
+  font-style: normal;
+  color: var(--hpa-atlas-lime);
+}
+
+/* ------------------------------------------------------------------ */
+/* H. Memory filmstrip: historical moments with source links          */
+/* ------------------------------------------------------------------ */
+#kapak .kapak-saha .hpa-memory {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--hpa-atlas-line);
+  color: var(--hpa-atlas-text);
+  font-family: var(--hpa-atlas-sans);
+}
+
+#kapak .kapak-saha .hpa-memory[hidden] {
+  display: none;
+}
+
+#kapak .kapak-saha .hpa-memory-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+#kapak .kapak-saha .hpa-memory-head > :is(h2, h3, h4, p, span):first-child {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--hpa-atlas-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hpa-atlas-lime);
+}
+
+#kapak .kapak-saha .hpa-memory-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+#kapak .kapak-saha :is(.hpa-memory-prev, .hpa-memory-next, .hpa-memory-pause) {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--hpa-atlas-hit);
+  min-height: var(--hpa-atlas-hit);
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--hpa-atlas-radius);
+  background: transparent;
+  color: var(--hpa-atlas-text-soft);
+  font-family: var(--hpa-atlas-mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms var(--hpa-atlas-ease), border-color 200ms var(--hpa-atlas-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #kapak .kapak-saha :is(.hpa-memory-prev, .hpa-memory-next, .hpa-memory-pause):hover {
+    color: var(--hpa-atlas-text);
+    border-color: var(--hpa-atlas-line-strong);
+  }
+}
+
+#kapak .kapak-saha :is(.hpa-memory-prev, .hpa-memory-next, .hpa-memory-pause):focus-visible {
+  outline: 2px solid var(--hpa-atlas-lime);
+  outline-offset: 0;
+}
+
+#kapak .kapak-saha :is(.hpa-memory-prev, .hpa-memory-next):disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+#kapak .kapak-saha .hpa-memory-pause[aria-pressed="true"],
+#kapak .kapak-saha .hpa-memory:is(.is-paused, [data-paused="true"]) .hpa-memory-pause {
+  color: var(--hpa-atlas-lime);
+}
+
+/* Track: one strip of film with mandatory snap */
+#kapak .kapak-saha .hpa-memory-track {
+  display: flex;
+  gap: 1px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 0;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  background: var(--hpa-atlas-line);
+  border-block: 1px solid var(--hpa-atlas-line);
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 36px), transparent 100%);
+          mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 36px), transparent 100%);
+}
+
+#kapak .kapak-saha .hpa-memory-track::-webkit-scrollbar {
+  display: none;
+}
+
+#kapak .kapak-saha .hpa-memory-track:focus-visible {
+  outline: 2px solid var(--hpa-atlas-lime);
+  outline-offset: 2px;
+}
+
+#kapak .kapak-saha .hpa-memory-track > li {
+  display: flex;
+  flex: 0 0 var(--hpa-memory-card-w);
+  margin: 0;
+  padding: 0;
+  scroll-snap-align: start;
+}
+
+#kapak .kapak-saha .hpa-memory-track > .hpa-memory-card {
+  flex: 0 0 var(--hpa-memory-card-w);
+}
+
+#kapak .kapak-saha .hpa-memory-track > li > .hpa-memory-card {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+/* Frame: subtle perforation rows at top and bottom that scroll with the strip */
+#kapak .kapak-saha .hpa-memory-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  min-height: var(--hpa-atlas-hit);
+  padding: 20px 14px 20px;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  background-color: var(--hpa-atlas-ink-1);
+  background-image:
+    repeating-linear-gradient(90deg, var(--hpa-memory-perf) 0 5px, transparent 5px 12px),
+    repeating-linear-gradient(90deg, var(--hpa-memory-perf) 0 5px, transparent 5px 12px);
+  background-size: 100% 3px, 100% 3px;
+  background-position: 3px 7px, 3px calc(100% - 7px);
+  background-repeat: no-repeat;
+  color: var(--hpa-atlas-text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--hpa-atlas-dur) var(--hpa-atlas-ease), background-color 200ms var(--hpa-atlas-ease);
+}
+
+#kapak .kapak-saha .hpa-memory-date {
+  margin: 0;
+  font-family: var(--hpa-atlas-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hpa-atlas-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+#kapak .kapak-saha .hpa-memory-title {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--hpa-atlas-serif);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--hpa-atlas-text);
+  text-wrap: balance;
+}
+
+#kapak .kapak-saha .hpa-memory-text {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--hpa-atlas-text-soft);
+  text-wrap: pretty;
+}
+
+/* External source marker */
+#kapak .kapak-saha a.hpa-memory-card[href] .hpa-memory-date::after {
+  content: "  \2197";
+  color: var(--hpa-atlas-text-mute);
+  letter-spacing: 0;
+}
+
+/* Cinematic focus: dim the other frames while one frame is current */
+#kapak .kapak-saha .hpa-memory-track:has(:is(.is-current, [aria-current="true"])) .hpa-memory-card:not(.is-current):not([aria-current="true"]) {
+  opacity: 0.58;
+}
+
+#kapak .kapak-saha .hpa-memory-card:is(.is-current, [aria-current="true"]) {
+  box-shadow: inset 0 -1px 0 var(--hpa-atlas-lime-line);
+}
+
+#kapak .kapak-saha .hpa-memory-card:is(.is-current, [aria-current="true"]) .hpa-memory-date {
+  color: var(--hpa-atlas-lime);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #kapak .kapak-saha .hpa-memory-track .hpa-memory-card:hover {
+    opacity: 1;
+    background-color: var(--hpa-atlas-ink-2);
+  }
+
+  #kapak .kapak-saha .hpa-memory-card:hover .hpa-memory-title {
+    text-decoration: underline;
+    text-decoration-color: var(--hpa-atlas-lime-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+#kapak .kapak-saha .hpa-memory-card:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--hpa-atlas-lime);
+  outline-offset: -2px;
+}
+
+/* Honest fallback: no direct source, so only a short note */
+#kapak .kapak-saha .hpa-memory-empty {
+  margin: 0;
+  padding: 10px 0 10px 12px;
+  border-left: 1px solid var(--hpa-atlas-line-strong);
+  font-family: var(--hpa-atlas-serif);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--hpa-atlas-text-mute);
+}
+
+#kapak .kapak-saha .hpa-memory-empty[hidden] {
+  display: none;
+}
+
+#kapak .kapak-saha .hpa-memory:has(.hpa-memory-empty:not([hidden])) :is(.hpa-memory-track, .hpa-memory-prev, .hpa-memory-next, .hpa-memory-pause) {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* I. Small screens (about 390px)                                     */
+/* ------------------------------------------------------------------ */
+@media (max-width: 479px) {
+  #kapak .kapak-saha {
+    --hpa-memory-card-w: 82%;
+  }
+
+  #kapak .kapak-saha .hpa-atlas {
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 10px;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-zone-chip {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  #kapak .kapak-saha .hpa-memory-title {
+    font-size: 16px;
+  }
+
+  #kapak .kapak-saha :is(.hpa-memory-prev, .hpa-memory-next, .hpa-memory-pause) {
+    padding: 0 8px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* J. 1024px and up: two editorial columns, no empty filler row       */
+/* ------------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  #kapak .kapak-saha {
+    --hpa-memory-card-w: 260px;
+  }
+
+  #kapak .kapak-saha .hpa-atlas {
+    grid-template-areas:
+      "head     detail"
+      "modes    detail"
+      "zones    detail"
+      "controls detail"
+      "memory   memory"
+      "ticker   ticker";
+    grid-template-rows: auto auto auto 1fr auto auto;
+    row-gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-modes {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-detail {
+    padding-top: 0;
+  }
+
+  #kapak .kapak-saha .hpa-atlas-title {
+    font-size: clamp(26px, 2.2vw, 36px);
+  }
+
+  #kapak .kapak-saha details.hpa-atlas-more {
+    border-top: 1px solid var(--hpa-atlas-line);
+  }
+}
+
+@media (min-width: 1440px) {
+  #kapak .kapak-saha {
+    --hpa-memory-card-w: 280px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* K. Reduced motion: no smooth scroll, no autoplay control, no transitions */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  #kapak .kapak-saha .hpa-memory-track,
+  #kapak .kapak-saha .hpa-atlas-modes,
+  #kapak .kapak-saha .hpa-atlas-zone-carousel {
+    scroll-behavior: auto;
+  }
+
+  #kapak .kapak-saha .hpa-memory-pause {
+    display: none;
+  }
+
+  #kapak .kapak-saha :is(.hpa-memory-card, .hpa-atlas-zone-chip, .hpa-memory-prev, .hpa-memory-next, details.hpa-atlas-more > summary) {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* L. Forced colors                                                   */
+/* ------------------------------------------------------------------ */
+@media (forced-colors: active) {
+  #kapak .kapak-saha .hpa-memory-card {
+    background-image: none;
+    border: 1px solid CanvasText;
+  }
+
+  #kapak .kapak-saha .hpa-memory-card:is(.is-current, [aria-current="true"]),
+  #kapak .kapak-saha .hpa-atlas-zone-chip:is(.is-active, .is-pinned, [aria-pressed="true"], [aria-current="true"], [aria-selected="true"]),
+  #kapak .kapak-saha .hpa-memory-pause[aria-pressed="true"] {
+    border-color: Highlight;
+    color: Highlight;
+  }
+
+  #kapak .kapak-saha .hpa-memory-track,
+  #kapak .kapak-saha .hpa-atlas-modes,
+  #kapak .kapak-saha .hpa-atlas-zone-carousel {
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+
+  #kapak .kapak-saha .hpa-memory-track:has(:is(.is-current, [aria-current="true"])) .hpa-memory-card {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* M. Print                                                           */
+/* ------------------------------------------------------------------ */
+@media print {
+  #kapak .kapak-saha .hpa-memory-actions,
+  #kapak .kapak-saha .hpa-atlas-zone-carousel {
+    display: none;
+  }
+
+  #kapak .kapak-saha .hpa-memory-track {
+    flex-wrap: wrap;
+    overflow: visible;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+
+  #kapak .kapak-saha .hpa-memory-card {
+    opacity: 1;
+    background: none;
+    color: #000;
+  }
+
+  #kapak .kapak-saha details.hpa-atlas-more > :not(summary) {
+    display: block;
+  }
+
+  #kapak .kapak-saha a.hpa-memory-card[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 9px;
+  }
+}
+
+/* DOT measured interaction fit: partial next frame visible and crop only during zoom. */
+@media (min-width:1024px){#kapak .kapak-saha {--hpa-memory-card-w:min(78%,440px);}}
+#kapak .kapak-saha[data-atlas-zoom="true"] svg.saha{overflow:hidden;}
+#kapak .kapak-saha .sahne{padding-inline:0;}
+
+#kapak .kapak-saha[data-atlas-zoom="true"] .sahne{overflow:hidden;isolation:isolate;}
+#kapak .kapak-saha .hpa-memory-text{-webkit-line-clamp:4;}

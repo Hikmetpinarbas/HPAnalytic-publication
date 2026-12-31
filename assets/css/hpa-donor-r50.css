@@ -1,0 +1,13 @@
+/* Original R47 art, restrained editorial accessibility refinement. */
+[data-hpa-art="cloud-editorial-draft"] #saha .hpa-r50-zone-strip{
+  color:#F4F2EC;background:#0A0A0C;border-block:1px solid #2A2A33;
+  padding:8px 12px;font:400 11px/1.5 "JetBrains Mono",monospace;
+  font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere;
+}
+.hpa-r50-zone-strip[hidden]{display:none!important}
+[data-hpa-art="cloud-editorial-draft"] #saha .ze-head h2{font:500 clamp(17px,2.2vw,23px)/1.2 Newsreader,serif;margin:0;max-width:none}
+[data-hpa-art="cloud-editorial-draft"] #saha .hpai-canvas .hpai-info p{font-size:clamp(11px,2.8vw,12px)}
+[data-hpa-art="cloud-editorial-draft"] #saha .hpai-tk-track li button span{font-size:12px;line-height:1.4}
+@media(prefers-reduced-motion:reduce){
+ [data-hpa-art="cloud-editorial-draft"] #saha .hpai-canvas .hpai-info{animation:none!important}
+}

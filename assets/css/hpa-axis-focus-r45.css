@@ -1,0 +1,14 @@
+/* Keep the data in the figure, not a duplicate table or floating page panel. */
+.axis-focus-guide line{stroke:#B4FF39;stroke-width:1;stroke-dasharray:3 4;opacity:.55;vector-effect:non-scaling-stroke}
+.hpa-axis-figure .axis-ticker{gap:8px;scrollbar-width:none}
+.hpa-axis-figure .axis-ticker::-webkit-scrollbar{display:none}
+.hpa-axis-figure .axis-ticker button{background:transparent;border:0;border-bottom:1px solid #2A2A33;border-radius:0;padding:6px 3px;min-height:44px;white-space:nowrap}
+.hpa-axis-figure .axis-ticker button[data-active=true]{color:#B4FF39;border-color:#B4FF39}
+.hpa-axis-figure .axis-readout{margin:8px 0 0;min-height:1.6em;color:#F4F2EC;font:400 13px/1.55 "FX Hanken",system-ui,sans-serif}
+.hpa-axis-figure .axis-node.is-active .axis-halo{opacity:.5;r:10px}
+
+.hpa-axis-figure .axis-ticker button{display:grid;gap:2px;text-align:left;align-content:center}.hpa-axis-figure .axis-ticker button small{font:11px/1.2 "JetBrains Mono",monospace;color:#A5A5AE}.hpa-axis-figure .axis-ticker button[data-active=true] small{color:#B4FF39}
+.hpa-peer .peer-radar-focus{opacity:0}
+.hpa-peer .peer-hit.active .peer-radar-focus,.hpa-peer .peer-hit:focus-visible .peer-radar-focus{opacity:1}
+.hpa-peer[data-peer-mode=radar] .peer-hit{opacity:1!important;cursor:pointer}
+.hpa-peer[data-peer-mode=radar] .peer-hit .peer-radar-hit{fill:transparent!important;stroke:none!important}

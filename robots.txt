@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /arama.html
+Sitemap: https://hpanalytic.com/sitemap.xml

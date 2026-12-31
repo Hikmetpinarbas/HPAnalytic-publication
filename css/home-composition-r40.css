@@ -1,0 +1,50 @@
+/* Home field composition: stage and its ticker form one visual unit. */
+[data-hpa-art="cloud-editorial-draft"] #saha .hpai-wrap {
+  display:grid; grid-template-columns:minmax(0,2.8fr) minmax(220px,1fr);
+  grid-template-rows:auto auto auto auto auto;
+  column-gap:clamp(24px,3.8vw,58px); row-gap:10px;
+  align-items:start; max-width:1280px;
+}
+[data-hpa-art="cloud-editorial-draft"] #saha .hpai-kicker {grid-column:1/-1;grid-row:1}
+[data-hpa-art="cloud-editorial-draft"] #saha h2 {
+  grid-column:1/-1;grid-row:2;max-width:22ch;
+  font-family:'Newsreader',Georgia,serif;font-weight:400;
+  text-wrap:balance;
+}
+[data-hpa-art="cloud-editorial-draft"] #saha .hpai-stage {
+  grid-column:1;grid-row:3;align-self:start;min-width:0;
+  border:1px solid #2A2A33;
+  background:radial-gradient(ellipse at 20% 0%,#14151A,#0A0A0C 75%);
+}
+[data-hpa-art="cloud-editorial-draft"] #saha .hpai-ticker {
+  grid-column:1;grid-row:4;margin:0;padding:10px 0 0;
+  min-width:0;border-top:1px solid #2A2A33;
+}
+[data-hpa-art="cloud-editorial-draft"] #saha .hpai-wrap>.hpai-lede {
+  grid-column:2;grid-row:3;visibility:visible;align-self:start;
+  font:400 16px/1.55 'Hanken Grotesk',system-ui,sans-serif;
+}
+[data-hpa-art="cloud-editorial-draft"] #saha .hpai-info,
+[data-hpa-art="cloud-editorial-draft"] #saha:not(:has(.hpai-cell.is-active)) .hpai-info {
+  grid-column:2;grid-row:4;margin:0;padding:12px 0 0;align-self:start;
+  border-top:1px solid #2A2A33;
+}
+[data-hpa-art="cloud-editorial-draft"] #saha .hpf-film-details {
+  grid-column:1/-1;grid-row:5;margin:12px 0 0;
+}
+[data-hpa-art="cloud-editorial-draft"] #saha .hpai-cell:focus-visible {
+  outline:2px solid #B4FF39;outline-offset:2px;
+}
+@media(max-width:820px) {
+  [data-hpa-art="cloud-editorial-draft"] #saha .hpai-wrap {
+    display:flex;flex-direction:column;gap:8px;
+  }
+  [data-hpa-art="cloud-editorial-draft"] #saha h2 {order:2;max-width:16ch}
+  [data-hpa-art="cloud-editorial-draft"] #saha .hpai-kicker {order:1}
+  [data-hpa-art="cloud-editorial-draft"] #saha .hpai-stage {order:3;width:100%}
+  [data-hpa-art="cloud-editorial-draft"] #saha .hpai-ticker {order:4;width:100%}
+  [data-hpa-art="cloud-editorial-draft"] #saha .hpai-wrap>.hpai-lede {order:5}
+  [data-hpa-art="cloud-editorial-draft"] #saha .hpai-info,
+  [data-hpa-art="cloud-editorial-draft"] #saha:not(:has(.hpai-cell.is-active)) .hpai-info {order:6;width:100%}
+  [data-hpa-art="cloud-editorial-draft"] #saha .hpf-film-details {order:7;width:100%}
+}

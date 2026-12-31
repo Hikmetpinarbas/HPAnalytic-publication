@@ -1,0 +1,8 @@
+/* Visual mutation only during transient hover; permanent selection stays with Claude. */
+#levha[data-sv-lens="READY_TEST_ONLY"] [data-sv-hover="true"]{opacity:1!important;filter:drop-shadow(0 0 1px var(--lime))}
+#levha[data-sv-lens="READY_TEST_ONLY"] .bolgeler [data-sv-zone-hover="true"]{outline:1px solid var(--lime);outline-offset:-2px;background:rgba(180,255,57,.045)}
+#levha[data-sv-lens="READY_TEST_ONLY"] .bolgeler [aria-pressed="true"]{outline:2px solid var(--lime);outline-offset:-2px}
+.sv-graph-tip{position:fixed;padding:8px 10px;max-width:min(260px,calc(100vw - 16px));background:var(--duvar);border:1px solid var(--cizgi);color:var(--metin);font:10px/1.5 var(--olcu);pointer-events:none;z-index:60;overflow-wrap:anywhere;box-shadow:0 10px 26px rgba(10,10,12,.6)}
+.sv-graph-tip[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#levha [data-sv-zone],#levha [data-sv-zone-hover]{transition:none!important}.sv-graph-tip{transition:none!important}}
+

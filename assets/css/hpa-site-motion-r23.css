@@ -1,0 +1,6 @@
+/* Uses existing site palette; no layout movement and no data dimming. */
+.hpa-r23-heading{position:relative;isolation:isolate}
+.hpa-r23-heading::after{content:"";position:absolute;left:0;bottom:-7px;width:min(72px,30%);height:1px;background:#B4FF39;transform-origin:left;transform:scaleX(var(--hpa-r23-focus,0));opacity:.85;pointer-events:none}
+.hpa-r23-centered::after{background:#B4FF39}
+html.lenis.lenis-smooth{scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){.hpa-r23-heading::after{display:none}}

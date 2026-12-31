@@ -1,0 +1,18 @@
+
+/* Editorial titles remain visible, separate from the photo and never clamped. */
+.p-master-article #premier-title:has(+.hpa-atmosphere-cover){
+ position:static!important;width:auto!important;height:auto!important;margin:12px 0 18px!important;
+ padding:0!important;overflow:visible!important;clip-path:none!important;white-space:normal!important;
+ font-family:Newsreader,Georgia,serif;line-height:1.08;text-wrap:balance;overflow-wrap:anywhere
+}
+#hpa-main #hpf-rail .hpf-copy h3.hpf-cover-title{
+ position:static!important;width:auto!important;height:auto!important;overflow:visible!important;
+ clip-path:none!important;white-space:normal!important;margin:0!important;line-height:1.08;overflow-wrap:anywhere
+}
+#hpa-main #hpf-rail .hpf-art{aspect-ratio:1200/630!important;overflow:hidden}
+#hpa-main #hpf-rail .hpf-art picture,#hpa-main #hpf-rail .hpf-art img{display:block;width:100%;height:100%;object-fit:contain!important;transform:none!important}
+@media(max-width:760px){
+ #hpa-main #hpf-rail .hpf-art{aspect-ratio:4/5!important}
+ .p-master-article .hpa-atmosphere-cover picture{aspect-ratio:4/5!important}
+}
+.cover-hold-note{font-size:13px;color:#A5A5AE}

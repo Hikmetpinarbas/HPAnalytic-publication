@@ -1,0 +1,2 @@
+import {triggerNativeOrFallbackShare} from './hpa_web_share.mjs';
+for(const el of document.querySelectorAll('[data-fidias-share]')){const status=el.querySelector('[role=status]');el.querySelector('button').addEventListener('click',async()=>{try{await triggerNativeOrFallbackShare({title:document.title,url:document.querySelector('link[rel=canonical]').href,campaign:'fidias_launch',onFeedback:({status:s})=>status.textContent=s==='copied'?'Bağlantı kopyalandı.':s==='failed'?'Paylaşım başarısız.':''});}catch{status.textContent='Paylaşım başarısız.'}});}

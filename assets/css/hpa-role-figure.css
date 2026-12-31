@@ -1,0 +1,11 @@
+.hpa-count-figure{margin:22px 0;padding:clamp(14px,2.5vw,24px);border:1px solid #2A2A33;border-radius:14px;background:linear-gradient(145deg,#1B1B21,#0A0A0C 72%);color:#F4F2EC}
+.hpa-count-figure h3{font:500 clamp(1.4rem,3vw,2rem)/1.1 "FX Newsreader",Georgia,serif;margin:4px 0 12px}
+.hpa-count-layout{display:grid;grid-template-columns:minmax(130px,220px) minmax(0,1fr);gap:14px;align-items:center}
+.hpa-count-figure svg{display:block;width:100%;max-width:240px;height:auto}.hpa-count-figure svg path{cursor:pointer;transition:opacity .24s}
+.hpa-count-figure svg path:focus{outline:none;stroke:#F4F2EC;stroke-width:1.5}
+.ring-ticker{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.ring-ticker button{flex:none;min-height:44px;border:1px solid #2A2A33;border-radius:8px;background:#14151A;color:#B5B5BF;padding:6px 10px;font:500 12px/1.4 "FX Hanken",system-ui;cursor:pointer}
+.ring-ticker button[aria-pressed=true]{border-color:#B4FF39;color:#B4FF39}
+.ring-readout{font:400 13px/1.5 "FX Hanken",system-ui;color:#B5B5BF;margin:8px 0}
+@media(max-width:450px){.hpa-count-layout{grid-template-columns:1fr}.hpa-count-figure svg{max-width:200px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.hpa-count-figure svg path{transition:none}}
