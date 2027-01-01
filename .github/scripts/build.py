@@ -19,6 +19,13 @@ if atelier.exists():
 for p in dest.rglob('*'):
  if p.is_file() and p.suffix.lower() in ('.py','.r','.cjs','.zip','.md') and not re.search(r'licen[cs]e|notice|copyright',p.name,re.I):
   p.unlink()
+# Public navigation uses reader-facing labels, not internal design names.
+for f in dest.rglob('*.html'):
+ s=f.read_text(encoding='utf-8')
+ s=s.replace('Arama — Vitruvius 050 Dizini','Arama')
+ s=s.replace('/premier-kislyak.html#hpa-kislyak-axis','/premier-kislyak.html#mercek')
+ s=s.replace('Kislyak ve rol akranları: ilerletici pas ve savunma mücadelesi','Kislyak ve rol akranları: progresif pas ve savunma mücadelesi')
+ f.write_text(s,encoding='utf-8')
 if base:
  names=sorted([re.escape(p.name) for p in root.iterdir() if not p.name.startswith('.')],key=len,reverse=True)
  roots='(?:'+'|'.join(names)+')'

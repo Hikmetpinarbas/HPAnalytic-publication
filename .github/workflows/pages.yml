@@ -38,6 +38,7 @@ jobs:
         run: |
           python3 .github/scripts/build.py
           python3 .github/scripts/test-public-clean-r125.py
+          python3 .github/scripts/test-public-editorial-r128.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
