@@ -25,6 +25,7 @@ jobs:
           python3 .github/scripts/quality.py
           node .github/scripts/test-carousel.cjs
           node .github/scripts/test-mercek-r114.cjs
+          node .github/scripts/test-workshop-r116.cjs
       - name: Prepare site
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
