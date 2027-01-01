@@ -1,4 +1,4 @@
-/* Antigravity nav refinement, adapted into existing menu owners only. Review-only. */
+/* HPAnalytic bileşeni */
 /* Native page navigation is immediate. Finite entry fade avoids browser cross-document transition rejection. */
 @keyframes hpa-nav-route-entry{from{opacity:.92}to{opacity:1}}
 @media(prefers-reduced-motion:no-preference){body>main{animation:hpa-nav-route-entry 180ms cubic-bezier(.16,1,.3,1) 1}}

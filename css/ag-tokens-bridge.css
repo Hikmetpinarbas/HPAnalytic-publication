@@ -1,4 +1,4 @@
-/* ANTIGRAVITY_SHELL — Dark-only token bridge, Claude slots, compact header, graph host & motion fallback */
+/* HPAnalytic bileşeni */
 @view-transition { navigation: none; }
 
 :root {
@@ -35,14 +35,14 @@
   --hp-illustrative: var(--hp-mute);
   --hp-hold: var(--hp-orange);
 
-  /* Claude Design Token Slots (read-only defaults; Claude overrides in final art pass) */
-  --claude-surface-tint: rgba(20, 21, 26, 0.72);
-  --claude-grain-opacity: 0.035;
-  --claude-display-tracking: -0.025em;
-  --claude-plate-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
-  --claude-accent-cool: var(--hp-pair-ice);
-  --claude-accent-warm: var(--hp-pair-copper);
-  --claude-kicker-spacing: 0.14em;
+  /* HPAnalytic bileşeni */
+  --hpa-art-surface-tint: rgba(20, 21, 26, 0.72);
+  --hpa-art-grain-opacity: 0.035;
+  --hpa-art-display-tracking: -0.025em;
+  --hpa-art-plate-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  --hpa-art-accent-cool: var(--hp-pair-ice);
+  --hpa-art-accent-warm: var(--hp-pair-copper);
+  --hpa-art-kicker-spacing: 0.14em;
 }
 
 /* Safe-area & compact smart header */

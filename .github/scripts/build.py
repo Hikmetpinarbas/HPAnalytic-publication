@@ -8,6 +8,17 @@ shutil.copytree(root,dest,ignore=shutil.ignore_patterns('.git','.github','_site'
 for p in (dest/'atolye.html',dest/'atolye-arsiv-r115.html'):
  if p.exists():p.unlink()
 if (dest/'atolye').exists():shutil.rmtree(dest/'atolye')
+# Keep production source, scratch and historical material in the repository only.
+for name in ('tools',):
+ p=dest/name
+ if p.exists():shutil.rmtree(p)
+atelier=dest/'assets/atelier-r116'
+if atelier.exists():
+ for p in atelier.iterdir():
+  if p.name!='workshop.css' and p.is_file():p.unlink()
+for p in dest.rglob('*'):
+ if p.is_file() and p.suffix.lower() in ('.py','.r','.cjs','.zip','.md') and not re.search(r'licen[cs]e|notice|copyright',p.name,re.I):
+  p.unlink()
 if base:
  names=sorted([re.escape(p.name) for p in root.iterdir() if not p.name.startswith('.')],key=len,reverse=True)
  roots='(?:'+'|'.join(names)+')'

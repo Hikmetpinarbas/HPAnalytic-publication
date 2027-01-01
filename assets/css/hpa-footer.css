@@ -1,9 +1,4 @@
-/* ============================================================
-   HPAnalytic — Unified Footer (DeepSeek art + Gemini route map + DOT gate)
-   Palette: #0A0A0C #0F0F13 #14151A #1B1B21 #2A2A33
-            #F4F2EC #8A8A93 #B4FF39 #FF6B35
-   Font: Newsreader / Hanken Grotesk / JetBrains Mono
-   ============================================================ */
+/* HPAnalytic bileşeni */
 .hp-footer {
   --hp-bg-0:#0A0A0C; --hp-bg-1:#0F0F13;
   --hp-surface-1:#14151A; --hp-line:#2A2A33;

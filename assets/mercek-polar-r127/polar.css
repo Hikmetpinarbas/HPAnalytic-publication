@@ -1,0 +1,33 @@
+/* HPAnalytic polar and event heatmap palette, R127 */
+.hp-polar,.hp-heat{box-sizing:border-box;width:100%;max-width:640px;margin:18px auto;color:#F4F2EC;min-width:0}
+.hp-polar *,.hp-heat *{box-sizing:border-box}
+.hp-polar-heading{font:400 clamp(16px,2.5vw,22px)/1.2 'Newsreader',Georgia,serif!important;margin:0 0 6px!important;text-align:center}
+.hp-polar-rail,.hp-heat-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;background:#0F0F13;border:1px solid #2A2A33;border-radius:9px}
+.hp-polar-rail::-webkit-scrollbar,.hp-heat-rail::-webkit-scrollbar{display:none}
+.hp-polar-rail:focus-visible,.hp-polar-chart:focus-visible,.hp-heat-rail:focus-visible{outline:2px solid #B4FF39;outline-offset:3px}
+.hp-polar-slide,.hp-heat-card{flex:0 0 100%;min-width:0;scroll-snap-align:start;padding:10px 12px}
+.hp-polar-title,.hp-heat-card h4{font:400 16px/1.25 'Newsreader',Georgia,serif!important;text-align:center;margin:0 0 5px!important}
+.hp-polar-body{display:grid;grid-template-columns:minmax(115px,210px) minmax(0,1fr);gap:10px;align-items:center}
+.hp-polar-chart svg{display:block;width:100%;height:auto}
+.hp-polar-hit{cursor:pointer}
+.hp-polar-dot{transition:r .16s ease,opacity .16s ease}
+.hp-polar-info{min-width:0}
+.hp-polar-legend{display:flex;flex-wrap:wrap;gap:4px 10px}
+.hp-polar-series{font:500 11px/1.35 'Hanken Grotesk',system-ui,sans-serif;color:#F4F2EC;border-left:3px solid var(--series);padding-left:5px}
+.hp-polar-read{font:500 12px/1.45 'JetBrains Mono',monospace;color:#F4F2EC;margin:7px 0!important;overflow-wrap:anywhere}
+.hp-polar-foot,.hp-polar-method,.hp-polar-scope,.hp-heat-legend{font:400 10px/1.45 'JetBrains Mono',monospace!important;color:#A0A0AA;margin:5px 0!important}
+.hp-polar-foot{display:flex;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;align-items:center}
+.hp-polar-credit{color:#A0A0AA}.hp-polar-method summary{cursor:pointer;color:#A0A0AA}
+.hp-polar-method p{margin:3px 0!important;font:400 11px/1.45 'Hanken Grotesk',system-ui,sans-serif;color:#A0A0AA}
+.hp-heat-card svg{display:block;width:100%;height:auto;background:#0A0A0C}
+.hp-heat-card h4{margin-bottom:8px!important}
+@media(max-width:360px){.hp-polar-body{gap:5px;grid-template-columns:minmax(105px,45%) minmax(0,1fr)}.hp-polar-slide{padding:8px}}
+@media(prefers-reduced-motion:reduce){.hp-polar *,.hp-heat *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.hpa-cb-figure>.hp-polar{margin:0;min-width:0}
+.hpa-cb-figure .hp-polar-body{display:block}
+.hpa-cb-figure .hp-polar-chart{max-width:120px;margin:auto}
+.hpa-cb-figure .hp-polar-heading,.hpa-cb-figure .hp-polar-foot,.hpa-cb-figure .hp-polar-method{display:none}
+.hpa-cb-figure .hp-polar-slide{padding:4px}
+.hpa-cb-figure .hp-polar-title{font-size:12px}
+.hp-heat-spot{font:400 10px/1.4 'JetBrains Mono',monospace!important;color:#A0A0AA;margin:4px 0!important}

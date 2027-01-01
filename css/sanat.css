@@ -60,7 +60,7 @@ h2{letter-spacing:-.018em}
 .okur b{color:var(--metin);font-family:var(--olcu);font-weight:500}
 .okur .rozet{font:500 10px/1 var(--olcu);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--cizgi);padding:4px 6px;color:var(--soluk)}
 
-/* 7 — MODÜL KANCALARI: Antigravity / Codex ileride gelince takılır. Şimdi açıkça HOLD, boş slot. */
+/* HPAnalytic bileşeni */
 [data-modul]{display:grid;gap:10px;margin:22px 0;padding:18px;border:1px dashed var(--cizgi);color:var(--soluk)}
 [data-modul] .modul-bas{display:flex;align-items:center;gap:8px;color:var(--metin);font:600 14px var(--govde)}
 [data-modul] .modul-bas .etiket{margin-left:auto;font:600 10px/1 var(--olcu);letter-spacing:.1em;padding:3px 6px;border:1px solid var(--turuncu);color:var(--turuncu)}

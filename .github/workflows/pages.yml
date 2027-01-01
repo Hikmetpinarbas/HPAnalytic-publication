@@ -31,6 +31,7 @@ jobs:
           node .github/scripts/test-premier-r119.cjs
           node .github/scripts/test-mercek-flow-r120.cjs
           node .github/scripts/test-mercek-cb-r126.cjs
+          node .github/scripts/test-polar-r127.cjs
       - name: Prepare site
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
