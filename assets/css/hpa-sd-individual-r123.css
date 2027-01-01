@@ -18,3 +18,5 @@
 @supports (animation-timeline:view()){.hpa-sd-art{animation:hpa-sd-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes hpa-sd-reveal{from{opacity:.65;transform:translate3d(0,5px,0)}to{opacity:1;transform:none}}}
 @media(max-width:520px){.hpa-sd-fig{grid-template-columns:1fr}.hpa-sd-art{width:min(160px,48%);margin:auto}.hpa-sd-rail{grid-auto-columns:62%}}
 @media(prefers-reduced-motion:reduce){.hpa-sd-art{animation:none!important;transform:none!important;opacity:1!important}}
+
+.hpa-sd-pairval{display:block;color:#F4F2EC;font:500 11px/1.4 "JetBrains Mono",monospace;white-space:normal}
