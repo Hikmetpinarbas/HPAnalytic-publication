@@ -233,7 +233,7 @@
       harita: '<path d="M4 6h4M11 6h9M4 12h4M11 12h9M4 18h4M11 18h9"/>',
       kimlik: '<circle cx="12" cy="9" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/>'
     };
-    const items = [['/', 'Ana', 'home'], ['/yazi/index.html', 'Yazılar', 'yazi'], ['/atolye.html', 'Atölye', 'gorsel'],
+    const items = [['/', 'Ana', 'home'], ['/yazi/index.html', 'Yazılar', 'yazi'],
        ['/kimlik.html', 'Kimlik', 'kimlik'], ['/harita.html', 'Harita', 'harita']];
     const p = location.pathname.replace(/index\.html$/, '');
     const nav = document.createElement('nav');
@@ -244,7 +244,7 @@
       // Named direct aliases are proved by the existing editorial/laboratory navigation.
       const aliases = {
         yazi: ['/makale.html', '/premier-kislyak.html', '/premier-besiktas-stoper.html', '/premier-hadj-moussa.html', '/premier-boteli.html'],
-        lab: ['/lab.html', '/atolye.html']
+        lab: ['/lab.html']
       };
       const exact = p === hp;
       const section = (hp !== '/' && hp.endsWith('/') && p.startsWith(hp))

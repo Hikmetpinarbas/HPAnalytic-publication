@@ -33,7 +33,9 @@ jobs:
       - name: Prepare site
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: python3 .github/scripts/build.py
+        run: |
+          python3 .github/scripts/build.py
+          python3 .github/scripts/test-public-clean-r125.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

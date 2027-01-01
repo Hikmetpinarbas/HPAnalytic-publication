@@ -4,6 +4,10 @@ root=Path.cwd();dest=root/'_site';base=os.environ.get('BASE_PATH','').rstrip('/'
 if base and (not base.startswith('/') or '..' in base):raise SystemExit('Invalid Pages base path')
 if dest.exists():shutil.rmtree(dest)
 shutil.copytree(root,dest,ignore=shutil.ignore_patterns('.git','.github','_site','node_modules'))
+# Workshop source remains in Git history/repo, but is not a public route.
+for p in (dest/'atolye.html',dest/'atolye-arsiv-r115.html'):
+ if p.exists():p.unlink()
+if (dest/'atolye').exists():shutil.rmtree(dest/'atolye')
 if base:
  names=sorted([re.escape(p.name) for p in root.iterdir() if not p.name.startswith('.')],key=len,reverse=True)
  roots='(?:'+'|'.join(names)+')'
