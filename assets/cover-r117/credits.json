@@ -1,0 +1,77 @@
+{
+  "kislyak": {
+    "slug": "kislyak",
+    "credit": "Dmitry Burdonov",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Матвей_Кисляк.png",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": true,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/%D0%9C%D0%B0%D1%82%D0%B2%D0%B5%D0%B9_%D0%9A%D0%B8%D1%81%D0%BB%D1%8F%D0%BA.png",
+    "source_sha256": "3e9d54fb6b396f7d3dba319da788e5ef301817741877651eeea0576518677502",
+    "local_file": "source/kislyak.webp",
+    "local_sha256": "cdc256156c6be30be1cd1cdbfece797d5d71ed63b1918b083dad4c5bf1edc0b7"
+  },
+  "boteli": {
+    "slug": "boteli",
+    "credit": "PikaYolo",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Winsley_Boteli_lors_du_match_FC_Sion_-_FC_Vaduz,_le_09_Ao%C3%BBt_2026.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modified": true,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Winsley_Boteli_lors_du_match_FC_Sion_-_FC_Vaduz%2C_le_09_Ao%C3%BBt_2026.jpg",
+    "source_sha256": "5374f2c3b295b87c150a780b647d6cf76d9350d098c91582dbb92d6c5efa26fb",
+    "local_file": "source/boteli.webp",
+    "local_sha256": "3980c1e0d1063624634541c1f68bd5f13c555e5855b46f62a7d4f5e1b9e7aedd"
+  },
+  "hadj": {
+    "slug": "hadj-moussa",
+    "credit": "Hainotdeptrai",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:MCI_VS_FER_2024_(Anis_Hadj_Moussa).jpg",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modified": true,
+    "source_resolution": "241x355",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/MCI_VS_FER_2024_%28Anis_Hadj_Moussa%29.jpg",
+    "source_sha256": "ec20fe6a4eef3c70a640cd0767deea2c4706a6ef23c3b5acd9c414f9a5530549",
+    "local_file": "source/hadj.webp",
+    "local_sha256": "12dc252e16ec6c0fdd4f56f22a59f8eb85f1c3e37ab62ef5170508750893e675"
+  },
+  "milenkovic": {
+    "credit": "Екатерина Лаут",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nikola_Milenkovi%C4%87_2018.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source_sha256": "ebdf2ffd692c3ff236908f5b411fb8234d72836bad8378b7f2f2479d7d64eefb",
+    "local_file": "source/milenkovic.webp",
+    "local_sha256": "5ecbfac8ca798d6026d376eac8bbed0d5f50f985411e436333674e53488bb3ea",
+    "modified": true
+  },
+  "pereira": {
+    "credit": "Bryan Berlin / WikiPortraits / Pereira",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Leo_Pereira_Brazil_V_Morocco_13_June_2026-136_(cropped).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Leo_Pereira_Brazil_V_Morocco_13_June_2026-136_%28cropped%29.jpg",
+    "source_sha256": "750f9f0e39e34913f09564655c6da3392e200ff2f84b7cce401930b85593a36c",
+    "local_file": "source/pereira.webp",
+    "local_sha256": "5399efc04dc1f65d76da14ba84148709910d7eb00b527bfd8e4c1fedb64992e1",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "solet": {
+    "credit": "Werner100359 / Solet",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_WSG_Tirol_(_mit_Meisterteller%C3%BCbergabe_22._Mai_2021)_05.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/FC_RB_Salzburg_gegen_WSG_Tirol_%28_mit_Meisterteller%C3%BCbergabe_22._Mai_2021%29_05.jpg",
+    "source_sha256": "af2bf0e613d43a9cc1d78d6cecdaa8543513a35fa14f9cd10b254fd3b33d4487",
+    "local_file": "source/solet.webp",
+    "local_sha256": "1e67d8a29a0a36bfb8f82511c8bcd1bbacbcc63d44242bc70fb3eb53f6fc1930",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "rrahmani": {
+    "credit": "HPAnalytic · özgün veri imzası",
+    "license": "Fotoğraf lisansı doğrulanmadı",
+    "source": "",
+    "license_url": "",
+    "modified": false,
+    "local_file": "portraits/rrahmani-signature.webp"
+  }
+}

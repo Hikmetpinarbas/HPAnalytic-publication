@@ -1,0 +1,12 @@
+.hpa-cb-figure{display:grid;grid-template-columns:minmax(96px,142px) minmax(110px,155px) minmax(0,1fr);align-items:center;gap:clamp(10px,2vw,22px);margin:18px 0 24px;padding:12px;border:1px solid #2a2a33;border-radius:10px;background:#0f0f13;color:#f4f2ec;min-width:0}
+.hpa-cb-figure img{width:100%;height:auto;aspect-ratio:400/460;object-fit:cover;border-radius:5px;display:block}
+.hpa-cb-figure svg{width:100%;height:auto;display:block;overflow:visible}
+.hpa-cb-figure figcaption{margin:0!important;font:13px/1.45 system-ui,sans-serif!important;color:#a0a0aa;min-width:0}
+.hpa-cb-figure .cb-k{font:10px/1.4 ui-monospace,monospace;letter-spacing:.12em;color:#b4ff39;text-transform:uppercase}
+.hpa-cb-figure .cb-name{font:400 22px/1.15 Newsreader,Georgia,serif;color:#f4f2ec;margin:4px 0}
+.hpa-cb-figure .cb-value{display:block;font:12px/1.45 ui-monospace,monospace;color:#f4f2ec}
+.hpa-cb-figure .cb-scope{font-size:11px;line-height:1.4;color:#a0a0aa}
+.hpa-cb-figure a{color:#b4ff39;text-underline-offset:3px}
+.hpa-cb-figure [role=button]{cursor:pointer;outline:none}
+.hpa-cb-figure [role=button]:focus-visible{outline:2px solid #b4ff39;outline-offset:3px}
+@media(max-width:560px){.hpa-cb-figure{grid-template-columns:minmax(80px,1fr) minmax(100px,1.25fr);gap:8px;padding:9px}.hpa-cb-figure figcaption{grid-column:1/-1}.hpa-cb-figure img{max-height:130px;object-fit:cover}.hpa-cb-figure svg{max-height:145px}}

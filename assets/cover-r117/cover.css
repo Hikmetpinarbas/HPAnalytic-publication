@@ -1,0 +1,4 @@
+/* Each artboard is composed at its own ratio; do not crop away the title or graphic. */
+html:root body.p-master-article figure.hpa-atmosphere-cover picture{aspect-ratio:1200/630!important;background:#0a0a0c}
+html:root body.p-master-article figure.hpa-atmosphere-cover picture img.hpa-atmosphere-image{object-fit:contain!important;object-position:center!important}
+@media(max-width:700px){html:root body.p-master-article figure.hpa-atmosphere-cover picture{aspect-ratio:4/5!important}}

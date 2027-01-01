@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 function boot(){
- document.querySelectorAll('[data-mercek-carousel]').forEach(el=>HPAMercekCarousel.mount(el.querySelector('[data-mr-stage]'),HPAMercekCards[el.dataset.mercekCarousel]));
+ document.querySelectorAll('[data-mercek-carousel]').forEach(el=>HPAMercekCarousel.mount(el.querySelector('[data-mr-stage]'),el.dataset.mercekCarousel==='besiktas-stoper'?HPAMercekCards['besiktas-stoper'].slice(1):HPAMercekCards[el.dataset.mercekCarousel]));
  document.querySelectorAll('[data-hpa-scene]').forEach(el=>HPAMercek.mount(el,el.dataset.hpaScene));
  if(window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   gsap.registerPlugin(ScrollTrigger);

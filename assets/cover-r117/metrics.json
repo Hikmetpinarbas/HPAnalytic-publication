@@ -1,0 +1,209 @@
+{
+  "kislyak": {
+    "title": "Kislyak × Galatasaray",
+    "kind": "pizza",
+    "metrics": [
+      {
+        "label": "İsabetli progresif pas",
+        "unit": "/90",
+        "max": 10
+      },
+      {
+        "label": "Şuta giden pas",
+        "unit": "/90",
+        "max": 3
+      },
+      {
+        "label": "Pas isabeti",
+        "unit": "%",
+        "max": 100
+      },
+      {
+        "label": "Pas arası",
+        "unit": "/90",
+        "max": 7
+      },
+      {
+        "label": "Top kazanımı",
+        "unit": "/90",
+        "max": 6
+      },
+      {
+        "label": "Savunma mücadelesi kazanma",
+        "unit": "%",
+        "max": 100
+      }
+    ],
+    "players": [
+      {
+        "name": "Kislyak",
+        "minutes": 1567,
+        "values": [
+          8.5,
+          0.98,
+          86.34,
+          5.74,
+          4.77,
+          44.17
+        ]
+      },
+      {
+        "name": "Lucas Torreira",
+        "minutes": 1091,
+        "values": [
+          6.021998166819432,
+          0.24747937671860679,
+          90.42553191489361,
+          5.774518790100825,
+          4.784601283226398,
+          47.540983606557376
+        ]
+      },
+      {
+        "name": "Gabriel Sara",
+        "minutes": 1058,
+        "values": [
+          7.145557655954631,
+          2.551984877126654,
+          81.54929577464789,
+          4.593572778827977,
+          4.253308128544424,
+          52.11267605633803
+        ]
+      },
+      {
+        "name": "Mario Lemina",
+        "minutes": 749,
+        "values": [
+          8.050734312416555,
+          null,
+          91.28440366972477,
+          5.166889185580774,
+          4.445927903871829,
+          49.056603773584904
+        ]
+      }
+    ],
+    "scope": "CSKA · 17 lig maçı / 1.567 dk; Galatasaray · 18 Aralık lig kesiti. Dilim alanı her ölçünün sabit ölçeğine göre."
+  },
+  "boteli": {
+    "title": "Şut ve pas: Üç santrforun iş yükü",
+    "kind": "rings",
+    "metrics": [
+      {
+        "label": "Şut",
+        "unit": "/90",
+        "max": 6.08
+      },
+      {
+        "label": "Pas",
+        "unit": "/90",
+        "max": 13.95
+      }
+    ],
+    "players": [
+      {
+        "name": "Winsley Boteli",
+        "values": [
+          3.98,
+          13.95
+        ]
+      },
+      {
+        "name": "Victor Osimhen",
+        "values": [
+          6.08,
+          11.44
+        ]
+      },
+      {
+        "name": "Deniz Gül",
+        "values": [
+          2.73,
+          12.52
+        ]
+      }
+    ],
+    "scope": "18 Aralık karşılaştırma kesiti. Farklı lig ve roller doğrudan kalite sırası vermez."
+  },
+  "hadj": {
+    "title": "Çalım hacmi ve başarı oranı",
+    "kind": "rings",
+    "metrics": [
+      {
+        "label": "Çalım denemesi",
+        "unit": "adet",
+        "max": 141
+      },
+      {
+        "label": "Başarı",
+        "unit": "%",
+        "max": 100
+      }
+    ],
+    "players": [
+      {
+        "name": "Anis Hadj Moussa",
+        "values": [
+          141,
+          46.81
+        ]
+      },
+      {
+        "name": "Václav Černý",
+        "values": [
+          61,
+          55.74
+        ]
+      }
+    ],
+    "scope": "Oyuncu özetindeki çalım denemeleri ve başarı oranları."
+  },
+  "cb": {
+    "title": "Hava ve savunma mücadeleleri",
+    "kind": "rings",
+    "metrics": [
+      {
+        "label": "Hava mücadelesi",
+        "unit": "%",
+        "max": 100
+      },
+      {
+        "label": "Savunma mücadelesi",
+        "unit": "%",
+        "max": 100
+      }
+    ],
+    "players": [
+      {
+        "name": "Nikola Milenković",
+        "values": [
+          65.38,
+          65.22
+        ]
+      },
+      {
+        "name": "Amir Rrahmani",
+        "values": [
+          71.58,
+          66.67
+        ]
+      },
+      {
+        "name": "Léo Pereira",
+        "values": [
+          69.4,
+          66.05
+        ]
+      },
+      {
+        "name": "Oumar Solet",
+        "values": [
+          51.85,
+          58.57
+        ]
+      }
+    ],
+    "scope": "Aday özetleri · başarı oranı (%) · müsabaka türleri farklı olabilir."
+  }
+}
