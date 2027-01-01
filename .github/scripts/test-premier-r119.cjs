@@ -11,6 +11,7 @@ const ctx={};vm.runInNewContext(read('assets/mercek-r114/carousel-data.js'),ctx)
 for(const k of ['kislyak','boteli','hadj-moussa','besiktas-stoper']){
  const h=read('premier-'+k+'.html');
  if(['kislyak','boteli'].includes(k))assert.ok(h.includes('data-hpa-flow='));
+ else if(k==='besiktas-stoper')assert.ok(h.includes('data-hpa-cb-compact'));
  else assert.equal((h.match(/data-mercek-carousel=/g)||[]).length,1);
  assert.ok(ctx.HPAMercekCards[k].length>=2);
  for(const c of ctx.HPAMercekCards[k])for(const p of c.players)assert.equal(p.values.length,c.metrics.length);

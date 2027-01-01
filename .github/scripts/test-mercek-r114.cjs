@@ -6,6 +6,7 @@ const cards=ctx.HPAMercekCards;
 for(const slug of ['kislyak','boteli','hadj-moussa','besiktas-stoper']){
  const html=fs.readFileSync(path.join(root,'premier-'+slug+'.html'),'utf8');
  if(['kislyak','boteli'].includes(slug))assert.ok(html.includes('data-hpa-flow='),slug+' flow');
+ else if(slug==='besiktas-stoper')assert.ok(html.includes('data-hpa-cb-compact'),slug+' compact');
  else assert.equal((html.match(/data-mercek-carousel=/g)||[]).length,1,slug+' carousel');
  assert.equal((html.match(/data-hpa-scene=/g)||[]).length,1,slug+' scene');
  assert.match(html,/id="mercek"/);
