@@ -1,0 +1,6 @@
+/* Polar figures remain centered in editorial flow, not in the evidence grid. */
+.hpa-evidence-pair:has(> [data-hpa-polar]){display:block!important}
+.hpa-evidence-pair>[data-hpa-polar]{width:min(100%,500px);max-width:500px;margin:18px auto!important}
+.hp-polar-chart svg text{font-size:11px}
+.hp-polar-chart svg>circle{stroke:#41414B}
+@media(max-width:540px){.hpa-evidence-pair>[data-hpa-polar]{width:100%;margin:12px auto!important}}
