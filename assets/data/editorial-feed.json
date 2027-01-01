@@ -2,12 +2,6 @@
   "items": [
     {
       "source": "HPAnalytic",
-      "text": "Çizim Atölyesi",
-      "type": "navigation",
-      "url": "/atolye.html"
-    },
-    {
-      "source": "HPAnalytic",
       "text": "Premier analizleri ve yazılar",
       "type": "navigation",
       "url": "/yazi/index.html"
