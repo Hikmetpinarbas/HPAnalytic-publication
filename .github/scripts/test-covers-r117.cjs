@@ -11,6 +11,6 @@ for(const slug of ['kislyak','boteli','hadj-moussa','besiktas-stoper']){
  if(slug==='besiktas-stoper')assert.equal((s.match(/data-cb-r117/g)||[]).length,4);
 }
 const c=JSON.parse(fs.readFileSync(path.join(root,'assets/cover-r117/credits.json'),'utf8'));
-assert.match(c.rrahmani.license,/doğrulanmadı/);
+assert.match(c.rrahmani.source,/sscnapoli\.it/);assert.ok(c.rrahmani.local_sha256&&c.rrahmani.modified);assert.ok(fs.statSync(path.join(root,'assets/cover-r117',c.rrahmani.local_file)).size>1000);
 for(const k of ['kislyak','boteli','hadj','milenkovic','pereira','solet'])assert.ok(c[k].source&&c[k].license_url);
-console.log('PASS: 4 covers × 7 sizes, 4 CB figures, attribution and missing-photo disclosure');
+console.log('PASS: 4 covers × 7 sizes, 4 CB figures, attribution and sourced Rrahmani portrait');
