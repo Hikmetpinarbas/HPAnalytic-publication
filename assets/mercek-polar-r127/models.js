@@ -530,10 +530,10 @@ globalThis.HPAPolarModels={
         ]
       },
       {
-        "title": "Leo Pereira",
+        "title": "Léo Pereira",
         "series": [
           {
-            "name": "Leo Pereira",
+            "name": "Léo Pereira",
             "values": [
               11.118737131091283,
               63.32
@@ -740,10 +740,10 @@ globalThis.HPAPolarModels={
         ]
       },
       {
-        "title": "Leo Pereira × Emmanuel Agbadou",
+        "title": "Léo Pereira × Emmanuel Agbadou",
         "series": [
           {
-            "name": "Leo Pereira",
+            "name": "Léo Pereira",
             "values": [
               11.118737131091283,
               63.32
@@ -761,10 +761,10 @@ globalThis.HPAPolarModels={
         ]
       },
       {
-        "title": "Leo Pereira × Emirhan Topçu",
+        "title": "Léo Pereira × Emirhan Topçu",
         "series": [
           {
-            "name": "Leo Pereira",
+            "name": "Léo Pereira",
             "values": [
               11.118737131091283,
               63.32
@@ -782,10 +782,10 @@ globalThis.HPAPolarModels={
         ]
       },
       {
-        "title": "Leo Pereira × Tiago Djaló",
+        "title": "Léo Pereira × Tiago Djaló",
         "series": [
           {
-            "name": "Leo Pereira",
+            "name": "Léo Pereira",
             "values": [
               11.118737131091283,
               63.32
@@ -803,10 +803,10 @@ globalThis.HPAPolarModels={
         ]
       },
       {
-        "title": "Leo Pereira × Yasin Özcan",
+        "title": "Léo Pereira × Yasin Özcan",
         "series": [
           {
-            "name": "Leo Pereira",
+            "name": "Léo Pereira",
             "values": [
               11.118737131091283,
               63.32
