@@ -23,7 +23,7 @@ const load=Promise.all(['players','topography','metrica'].map(n=>fetch('/assets/
 function player(host,all,name,allowShots){
  const p=all.players.find(x=>x.name===name);if(!p)throw Error('Oyuncu bulunamadı');
  host.replaceChildren();host.classList.add('hv');let index=0,zone=-1;
- const head=el('div','hv-head',host),title=el('div','',head);el('div','hv-k',title,'Mercek · kaynak kesiti');el('h3','',title,name);
+ const head=el('div','hv-head',host),title=el('div','',head);el('div','hv-k',title,'Mercek · son 12 görünüm');el('h3','',title,name);
  const nav=el('div','hv-nav',head),body=el('div','',host),meta=el('p','hv-meta',host);
  const hasShots=allowShots&&p.shots.matches>0; const n=hasShots?3:2;
  function draw(){

@@ -1,0 +1,56 @@
+{
+  "version": "r119",
+  "visual_language": {
+    "background": "#0A0A0C",
+    "positive": "#B4FF39",
+    "contrast": "#FF6B35"
+  },
+  "sources": [
+    {
+      "reference": "viz_03_percentile_pizza_radar.html",
+      "use": "Rol profili ve oyuncu karşılaştırması; sabit ölçekler"
+    },
+    {
+      "reference": "01-hacim-ve-tehdit.svg",
+      "use": "Şut hacmi ve sonuç ayrımı; şut konumu yoksa harita üretilmez"
+    },
+    {
+      "reference": "03_KARSILASTIRMALI_BALON.png",
+      "use": "Karşılaştırma hiyerarşisi; dairesel rol kartları"
+    },
+    {
+      "reference": "04_ROWLINSON_mplsoccer_network.svg",
+      "use": "Bağlantı dili; doğrulanmış pas uçları yoksa ağ çizilmez"
+    }
+  ],
+  "articles": {
+    "kislyak": [
+      "role-pizza",
+      "percentile",
+      "reception-regions"
+    ],
+    "boteli": [
+      "shots-passes",
+      "peer-shot-volume",
+      "shot-outcomes"
+    ],
+    "hadj-moussa": [
+      "dribble-progressive",
+      "volume-success",
+      "reception-regions"
+    ],
+    "besiktas-stoper": [
+      "aerial-duel",
+      "progressive-pass",
+      "defensive-duel"
+    ]
+  },
+  "data_sources": [
+    "assets/mercek-r114/carousel-data.js",
+    "assets/visual-scale-r118/players.json"
+  ],
+  "notes": [
+    "Farklı örneklemler ayrı gösterilir.",
+    "Takip ve şut koordinatları yoksa mekânsal konum uydurulmaz."
+  ]
+}
