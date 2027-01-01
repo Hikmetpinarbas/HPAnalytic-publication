@@ -1,4 +1,4 @@
-/* ANTIGRAVITY_SHELL — Canonical Graph Host Contract:
+/* HPAnalytic_SHELL — Canonical Graph Host Contract:
    mount(host, sourceReceipt, bus, familyAdapter)
    Patched for Vitruvius 050 MOTION_CONTRACT v1.0:
    - Validates real metadata, SHA-256, evidence class, start-only endpoint gate & stable IDs before render

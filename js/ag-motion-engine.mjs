@@ -1,4 +1,4 @@
-/* ANTIGRAVITY_SHELL — Single RAF scheduler, 3-layer spatial stage (with WebGL fallback),
+/* HPAnalytic_SHELL — Single RAF scheduler, 3-layer spatial stage (with WebGL fallback),
    smart header, modal inert/focus restoration, and editorial reveal.
    Native scroll is single authority. No new global state bus.
    Patched for Vitruvius 050 MOTION_CONTRACT v1.0:

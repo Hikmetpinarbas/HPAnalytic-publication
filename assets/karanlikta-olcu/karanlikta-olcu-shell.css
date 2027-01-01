@@ -349,7 +349,7 @@ a:hover{text-decoration-color:var(--buz)}
   .rozet,.cerceve,.patron{border-color:CanvasText}
 }
 
-/* Claude ART_PLATE_PITCH_REVIEW Salon V CSS */
+/* HPAnalytic ART_PLATE_PITCH_REVIEW Salon V CSS */
 #salon-5 .s5-duzen{display:grid;gap:var(--m-11)}
 #salon-5 .s5-levha{margin-inline:calc(var(--kenar)*-1)}
 #salon-5 .s5-sahne{position:relative;background:var(--zemin);border-block:1px solid var(--hat)}

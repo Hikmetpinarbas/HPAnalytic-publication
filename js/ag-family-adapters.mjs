@@ -2,7 +2,7 @@
    Implements MOTION_CONTRACT v1.0 across all 6 data entity families
    (sector, petal, edge, ring, time-window, axis-annotation) + approved art plate (plate-layer).
    - Zero second global bus, zero second RAF scheduler.
-   - Read-only wrapping for Claude's Günebakan (petal) and Yankı (time-window) and approved art plates.
+   - Read-only wrapping for HPAnalytic's Günebakan (petal) and Yankı (time-window) and approved art plates.
    - Scientific honesty: start-only pass sources without endpoints trigger HOLD on sector/edge. */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -123,7 +123,7 @@ export function createSectorAdapter({
   };
 }
 
-/** 2. PETAL ADAPTER — Günebakan (Read-only wrapper: NEVER mutates Claude's golden-angle SVG geometry) */
+/** 2. PETAL ADAPTER — Günebakan (Read-only wrapper: NEVER mutates HPAnalytic's golden-angle SVG geometry) */
 export function createPetalAdapter({
   familyId = 'gunebakan',
   title = 'Günebakan (Salt-Okunur Sarma)',
@@ -140,7 +140,7 @@ export function createPetalAdapter({
     describeIdle() {
       return {
         title: `${title} · Yaprak seçimi`,
-        detail: 'Claude Günebakan SVG geometrisi byte-korunur; yaprak üzerine gelin veya sabitleyin.'
+        detail: 'Günebakan SVG geometrisi byte-korunur; yaprak üzerine gelin veya sabitleyin.'
       };
     },
     render(stage) {
@@ -310,7 +310,7 @@ export function createAxisAdapter({
   };
 }
 
-/** 7. APPROVED ART PLATE ADAPTER — Animates Claude's byte-preserved SVG art plate ONLY
+/** 7. APPROVED ART PLATE ADAPTER — Animates HPAnalytic's byte-preserved SVG art plate ONLY
     (e.g. original illustrative art: Caravaggio directional light + keystone/arch/shadow focus).
     Never alters SVG paths/coordinates; strictly ILLUSTRATIVE; single RAF via scheduler.scheduleOnce. */
 export function createArtPlateAdapter({
@@ -416,7 +416,7 @@ export function createArtPlateAdapter({
   };
 }
 
-/** Registry helper for Codex integration gate */
+/** Registry helper for HPAnalytic integration gate */
 export const FAMILY_ADAPTER_REGISTRY = Object.freeze({
   sector: createSectorAdapter,
   petal: createPetalAdapter,
