@@ -19,7 +19,7 @@ function plot(frame,axes){
  const g=sv('svg',{viewBox:'0 0 200 184','aria-hidden':'true'},chart);
  const read=el('p','hp-polar-read');read.setAttribute('aria-live','polite');
  const info=el('div','hp-polar-info'),legend=el('div','hp-polar-legend');
- frame.series.forEach((s,j)=>{const n=el('span','hp-polar-series',s.name+(s.scope?' · '+s.scope:''));n.style.setProperty('--series',j?O:L);legend.append(n)});
+ frame.series.forEach((s,j)=>{const n=el('span','hp-polar-series',s.name+(s.scope?' · '+s.scope:'')+((s.scope&&/^\d+\s*dk/.test(s.scope)&&parseInt(s.scope,10)<180)?' · kısa örneklem':''));n.style.setProperty('--series',j?O:L);legend.append(n)});
  info.append(legend,read);body.append(chart,info);card.append(body);
  let selected=0;const hits=[],marks=[],labels=[];
  for(const r of [.25,.5,.75,1])sv('circle',{cx:100,cy:92,r:70*r,fill:'none',stroke:D,'stroke-width':.65,'stroke-dasharray':r===1?'none':'2 3'},g);
