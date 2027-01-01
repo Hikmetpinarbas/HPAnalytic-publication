@@ -26,3 +26,16 @@
 .hf-base{color:#B4FF39}.hf-peer{color:#FF6B35}.hf-cross,.hf-sep{color:#8A8A93}
 @media(min-width:800px){.hf{--hf-w:340px}}
 @media(prefers-reduced-motion:reduce){.hf-view{overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x pan-y}.hf-track{transform:none!important;will-change:auto}.hf-replica{display:none}.hf-tile{scroll-snap-align:start}.hf *{transition:none!important;animation:none!important}}
+
+/* R124: proportionate bubbles, whole cards on narrow screens. */
+.hf .hf-snap{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.hf .hf-snap::-webkit-scrollbar{display:none}
+.hf .hf-snap .hf-track{transform:none;will-change:auto}
+.hf .hf-snap .hf-tile{scroll-snap-align:start;scroll-snap-stop:always}
+.hf-glyph circle[data-hf-bubble]{transform-box:fill-box;transform-origin:center}
+@media(max-width:600px){
+ .hf .hf-snap .hf-group{width:100%}
+ .hf .hf-snap .hf-tile{flex:0 0 100%;width:100%;min-width:0}
+ .hf .hf-snap .hf-track{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.hf-glyph circle[data-hf-bubble]{animation:none!important;transform:none!important}}
