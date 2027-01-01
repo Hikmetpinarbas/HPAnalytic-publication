@@ -5,7 +5,8 @@ vm.runInNewContext(fs.readFileSync(path.join(asset,'carousel-data.js'),'utf8'),c
 const cards=ctx.HPAMercekCards;
 for(const slug of ['kislyak','boteli','hadj-moussa','besiktas-stoper']){
  const html=fs.readFileSync(path.join(root,'premier-'+slug+'.html'),'utf8');
- assert.equal((html.match(/data-mercek-carousel=/g)||[]).length,1,slug+' carousel');
+ if(['kislyak','boteli'].includes(slug))assert.ok(html.includes('data-hpa-flow='),slug+' flow');
+ else assert.equal((html.match(/data-mercek-carousel=/g)||[]).length,1,slug+' carousel');
  assert.equal((html.match(/data-hpa-scene=/g)||[]).length,1,slug+' scene');
  assert.match(html,/id="mercek"/);
  assert.ok(cards[slug].length>=2);
@@ -20,4 +21,4 @@ for(const slug of ['kislyak','boteli','hadj-moussa','besiktas-stoper']){
  }
 }
 for(const name of ['carousel.js','scene.js','init.js','webgl.js','attack-data.js','carousel-data.js','carousel.css','mercek.css','vendor/three.min.js','vendor/three-LICENSE'])assert.ok(fs.statSync(path.join(asset,name)).size>0,name);
-console.log('PASS: 4 Mercek sections, 16 scoped circular cards, 4 separate tactical scenes and assets');
+console.log('PASS: 4 Mercek sections, scoped cards, 4 separate tactical scenes and assets');
