@@ -1,4 +1,4 @@
-/* HPAnalytic integration & Antigravity Final Motion Layer — VITRUVIUS 050.
+/* HPAnalytic integration & HPAnalytic Final Motion Layer — VITRUVIUS 050.
  * Single rAF scheduler (window.__AG_SCHEDULER__), single V3 state bus (window.__HPA_V3_BUS__),
  * native scroll authority, 1.0/0.35 selection contrast, transient hover + tap/Enter/Space pin,
  * ESC clear + focus restore, offscreen/hidden/reduced-motion pause, pagehide teardown.

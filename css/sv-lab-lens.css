@@ -1,4 +1,4 @@
-/* Visual mutation only during transient hover; permanent selection stays with Claude. */
+/* Visual mutation only during transient hover; permanent selection stays with HPAnalytic. */
 #levha[data-sv-lens="READY_TEST_ONLY"] [data-sv-hover="true"]{opacity:1!important;filter:drop-shadow(0 0 1px var(--lime))}
 #levha[data-sv-lens="READY_TEST_ONLY"] .bolgeler [data-sv-zone-hover="true"]{outline:1px solid var(--lime);outline-offset:-2px;background:rgba(180,255,57,.045)}
 #levha[data-sv-lens="READY_TEST_ONLY"] .bolgeler [aria-pressed="true"]{outline:2px solid var(--lime);outline-offset:-2px}

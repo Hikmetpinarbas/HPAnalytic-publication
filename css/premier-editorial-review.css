@@ -12,7 +12,7 @@
 @media(max-width:600px){.hpa-portrait-scene{min-height:420px;aspect-ratio:4/5}.hpa-portrait-photo{object-position:55% 35%}.hpa-portrait-scene::after{background:linear-gradient(0deg,#0A0A0C 0%,rgba(10,10,12,.92) 21%,rgba(10,10,12,.43) 44%,transparent 72%)}.hpa-portrait-brief{width:calc(100% - 44px);bottom:26px}.hpa-portrait-brief h2{font-size:clamp(2.5rem,11vw,4rem);margin-bottom:12px}.hpa-portrait-kicker{font-size:.65rem}}
 
 .p-master-article .hpa-portrait-cover{margin:24px 0 18px}.p-master-article .hpa-portrait-cover img{border:0}.p-master-article .hpa-portrait-brief h2{color:#F4F2EC}
-/* Claude cover critique, existing two Premier articles only. */
+/* HPAnalytic cover critique, existing two Premier articles only. */
 .p-master-article main .band>.container>.eyebrow{font-size:11px;line-height:1.5;letter-spacing:.045em;color:#8A8A93}
 .p-master-article main .band>.container>.eyebrow .tag-hold{color:#8A8A93}
 .p-master-article main .band>.container>h1{
