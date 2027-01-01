@@ -8,7 +8,7 @@
 <meta content="dark" name="color-scheme"/>
 <meta content="#0A0A0C" name="theme-color"/>
 <meta charset="utf-8"/>
-<link rel="stylesheet" href="/assets/css/hpa-layout-r36.css">
+<link rel="stylesheet" href="/assets/css/hpa-layout-r36.css?v=approved-scope">
 <script defer src="/js/sv-vendor/gsap.min.js"></script>
 <script defer src="/assets/vendor/ScrollTrigger.hpa.min.js"></script>
 <script defer src="/assets/vendor/lenis.min.js"></script>
@@ -94,7 +94,7 @@
 <script integrity="sha256-6xBetgDTUkSRoFiOSWeROZtyFNvGAt5rDbsEhEc40M4=" src="assets/karanlikta-olcu/ag-motion-review.mjs" type="module"></script>
 <script integrity="sha256-uzk3WHY0sDCj3A6z5rIoi1hEI+Q6pj6VjFLs6siJw2M=" src="assets/karanlikta-olcu/katplani-a11y.mjs" type="module"></script>
 <link href="assets/karanlikta-olcu/assembly-fit.css" rel="stylesheet"/>
-<link href="/assets/css/hpa-integrated.css?v=r125" rel="stylesheet"/><link href="/assets/css/hpa-footer.css" rel="stylesheet"/><link href="/assets/css/hpa-nav-refinement.css" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/hpa-site-motion-r23.css"><link rel="stylesheet" href="/assets/css/hpa-editorial-motion-r34.css"><link rel="icon" type="image/svg+xml" href="/assets/brand/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/icon-180.png"><link rel="manifest" href="/assets/brand/site.webmanifest"><meta name="theme-color" content="#0A0A0C"><link rel="stylesheet" href="/assets/css/hpa-navigation-r38.css"><script defer src="/assets/js/hpa-navigation-r38.js?v=r125"></script>
+<link href="/assets/css/hpa-integrated.css?v=r125" rel="stylesheet"/><link href="/assets/css/hpa-footer.css" rel="stylesheet"/><link href="/assets/css/hpa-nav-refinement.css" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/hpa-site-motion-r23.css"><link rel="stylesheet" href="/assets/css/hpa-editorial-motion-r34.css"><link rel="icon" type="image/svg+xml" href="/assets/brand/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/icon-180.png"><link rel="manifest" href="/assets/brand/site.webmanifest"><meta name="theme-color" content="#0A0A0C"><link rel="stylesheet" href="/assets/css/hpa-navigation-r38.css"><script defer src="/assets/js/hpa-navigation-r38.js?v=approved-scope"></script>
 <link rel="stylesheet" href="/assets/css/hpa-command-r42.css"><link rel="stylesheet" href="/assets/css/hpa-r52-type-motion.css"><link rel="stylesheet" href="/assets/css/hpa-experience-r67.css"><script defer src="/assets/js/hpa-experience-r67.js"></script><link rel="stylesheet" href="/assets/mercek-polar-r127/menu.css"></head>
 <body class="p-arama" id="ust"><noscript><a class="hpa-nav-noscript" href="/harita.html">Site haritası</a></noscript>
 <a class="atla" href="#ana">İçeriğe geç</a>
@@ -136,48 +136,14 @@
 </header>
 <main class="ag-search" id="ana">
 <p class="ag-search__meta">HPANALYTIC · ARŞİV</p>
-<h1>Arşiv ve Oda Arama</h1>
-<label class="sr" for="ag-q">Rota, makale veya konu ara</label>
+<h1>Yazılarda ara</h1>
+<label class="sr" for="ag-q">Oyuncu veya yazı ara</label>
 <input autocomplete="off" class="ag-search__input" id="ag-q" placeholder="Oda, makale veya konu yazın (ör. Kislyak, Stoper, Lab, Lobanovskyi)..." type="search"/>
 
 <ul class="ag-search__list" id="ag-results"></ul>
 </main>
 <script type="module">
-    const ROUTES = [
-      { t: 'Bir maçın hacmi (Kapak)', u: 'index.html', c: '01 · Kapak' },
-
-
-
-
-
-
-
-
-
-      { t: 'Alan Laboratuvarı · Pas, mücadele ve kazanım/kayıp', u: 'lab.html', c: 'Taktik laboratuvarı' },
-
-
-      { t: 'Kültür', u: 'kultur.html', c: '13 · Kültür' },
-
-      { t: 'İşbirliği', u: 'isbirligi.html', c: '15 · İşbirliği' },
-      { t: 'Manifesto / Hakkında', u: 'manifesto.html', c: '16 · Hakkında' },
-      { t: 'Kaynaklar ve Yöntem', u: 'kaynaklar.html', c: '17 · Kaynaklar' },
-
-      { t: "Matvey Kislyak: Galatasaray pasla bir hat daha aşabilir mi?", u: 'premier-kislyak.html', c: 'Premier 01' },
- { t: "Beşiktaş’ın dört stoper adayı: Hava topu mu, pasla çıkış mı?", u: 'premier-besiktas-stoper.html', c: 'Premier' },
- { t: "Anis Hadj Moussa: Beşiktaş sağda bire biri kazanır mı?", u: 'premier-hadj-moussa.html', c: 'Premier' },
- { t: "Winsley Boteli: Galatasaray’ın ceza sahasında yeni bir seçenek mi?", u: 'premier-boteli.html', c: 'Premier' },
-
-      
-
-      
-      
-      
-      
-
-      
-      
-      ];
+    const ROUTES = [{"t": "Ana sayfa", "u": "/", "c": "HPAnalytic"}, {"t": "Yazılar", "u": "/yazi/", "c": "HPAnalytic"}, {"t": "Hakkımızda", "u": "/kimlik.html", "c": "HPAnalytic"}, {"t": "Site haritası", "u": "/harita.html", "c": "HPAnalytic"}, {"t": "Görsel kaynakları", "u": "/cover-credits-r117.html", "c": "HPAnalytic"}, {"t": "English edition", "u": "/en/", "c": "HPAnalytic"}, {"t": "Matvey Kislyak", "u": "/premier-kislyak.html", "c": "Premier"}, {"t": "Winsley Boteli", "u": "/premier-boteli.html", "c": "Premier"}, {"t": "Anis Hadj Moussa", "u": "/premier-hadj-moussa.html", "c": "Premier"}, {"t": "Beşiktaş’ın dört stoper adayı", "u": "/premier-besiktas-stoper.html", "c": "Premier"}, {"t": "Matvey Kislyak (EN)", "u": "/en/premier-kislyak.html", "c": "Premier"}, {"t": "Winsley Boteli (EN)", "u": "/en/premier-boteli.html", "c": "Premier"}, {"t": "Anis Hadj Moussa (EN)", "u": "/en/premier-hadj-moussa.html", "c": "Premier"}, {"t": "Beşiktaş CB candidates (EN)", "u": "/en/premier-besiktas-stoper.html", "c": "Premier"}];
     const q = document.getElementById('ag-q');
     const ul = document.getElementById('ag-results');
     const count = document.getElementById('ag-count');
@@ -213,11 +179,11 @@
 <aside aria-hidden="true" aria-labelledby="katplani-baslik" aria-modal="true" class="katplani" id="katplani" role="dialog">
 <div class="katplani-ic">
 <div class="katplani-ust">
-<p class="mono" id="katplani-baslik">Kat planı · 32 rota</p>
+<p class="mono" id="katplani-baslik">Yayın menüsü</p>
 
 </div>
 <nav aria-label="Salon geçişleri">
-<p class="mono katplani-bolum">Karanlıkta Ölçü · Salonlar</p>
+<p class="mono katplani-bolum">HPAnalytic</p>
 <ul class="katplani-liste">
 
 
@@ -228,40 +194,9 @@
 
 </ul>
 </nav>
-<nav aria-label="Tüm site rotaları (32)">
-<p class="mono katplani-bolum">Arşiv ve Dosyalar (32 rota)</p>
-<ul class="katplani-rotalar">
-<li><a href="404.html"><span class="no">01</span><span>404: top dışarıda</span><span class="rota-yol mono">404.html</span></a></li>
-<li><a aria-current="page" href="arama.html"><span class="no">02</span><span>Arama</span><span class="rota-yol mono">arama.html</span></a></li>
-
-
-
-
-<li><a href="index.html"><span class="no">07</span><span>Kapak · Karanlıkta Ölçü</span><span class="rota-yol mono">index.html</span></a></li>
-<li><a href="isbirligi.html"><span class="no">08</span><span>İşbirliği: destek var, müdahale yok</span><span class="rota-yol mono">isbirligi.html</span></a></li>
-<li><a href="kaynaklar.html"><span class="no">09</span><span>Kaynaklar, yöntem ve kanıt</span><span class="rota-yol mono">kaynaklar.html</span></a></li>
-<li><a href="kultur.html"><span class="no">10</span><span>Kültür: aynı oyun, başka oda</span><span class="rota-yol mono">kultur.html</span></a></li>
-
-
-
-
-
-<li><a href="manifesto.html"><span class="no">16</span><span>Hakkımızda ve manifesto</span><span class="rota-yol mono">manifesto.html</span></a></li>
-
-<li><a href="premier-besiktas-stoper.html"><span class="no">19</span><span>Beşiktaş’ın dört stoper adayı</span><span class="rota-yol mono">premier-besiktas-stoper.html</span></a></li><li><a href="premier-hadj-moussa.html"><span class="no">20</span><span>Anis Hadj Moussa</span><span class="rota-yol mono">premier-hadj-moussa.html</span></a></li><li><a href="premier-boteli.html"><span class="no">21</span><span>Winsley Boteli</span><span class="rota-yol mono">premier-boteli.html</span></a></li><li><a href="premier-kislyak.html"><span class="no">18</span><span>Matvey Kislyak: Galatasaray&#x27;ın aradığı orta saha işlevi, daha hızlı koşmak değil daha hızlı karar vermek mi?</span><span class="rota-yol mono">premier-kislyak.html</span></a></li>
-
-
-
-
-
-
-
-
-
-
-
-
-</ul>
+<nav aria-label="Yayın rotaları">
+<p class="mono katplani-bolum">Yazılar ve gezinme</p>
+<ul class="katplani-rotalar"><li><a href="/"><span class="no">01</span><span>Ana sayfa</span></a></li><li><a href="/yazi/"><span class="no">02</span><span>Yazılar</span></a></li><li><a href="/kimlik.html"><span class="no">03</span><span>Hakkımızda</span></a></li><li><a href="/arama.html"><span class="no">04</span><span>Arama</span></a></li><li><a href="/harita.html"><span class="no">05</span><span>Site haritası</span></a></li><li><a href="/cover-credits-r117.html"><span class="no">06</span><span>Görsel kaynakları</span></a></li><li><a href="/en/"><span class="no">07</span><span>English edition</span></a></li><li><a href="/premier-kislyak.html"><span class="no">08</span><span>Matvey Kislyak</span></a></li><li><a href="/premier-boteli.html"><span class="no">09</span><span>Winsley Boteli</span></a></li><li><a href="/premier-hadj-moussa.html"><span class="no">10</span><span>Anis Hadj Moussa</span></a></li><li><a href="/premier-besiktas-stoper.html"><span class="no">11</span><span>Beşiktaş’ın dört stoper adayı</span></a></li><li><a href="/en/premier-kislyak.html"><span class="no">12</span><span>Matvey Kislyak (EN)</span></a></li><li><a href="/en/premier-boteli.html"><span class="no">13</span><span>Winsley Boteli (EN)</span></a></li><li><a href="/en/premier-hadj-moussa.html"><span class="no">14</span><span>Anis Hadj Moussa (EN)</span></a></li><li><a href="/en/premier-besiktas-stoper.html"><span class="no">15</span><span>Beşiktaş CB candidates (EN)</span></a></li></ul>
 </nav>
 <div class="katplani-alt">
 <span aria-hidden="true"></span>
@@ -287,11 +222,7 @@
 <div class="hp-footer__group"><h3 class="hp-footer__group-title">Keşfet</h3><ul class="hp-footer__list"><li><a class="hp-footer__link" href="/yazi/">Yazılar</a></li><li><a class="hp-footer__link" href="/arama.html">Arama</a></li></ul></div>
 <div class="hp-footer__group">
 <h3 class="hp-footer__group-title">Yayın</h3>
-<ul class="hp-footer__list">
-<li><a class="hp-footer__link" data-route="manifesto" href="./manifesto.html">Manifesto</a></li>
-<li><a class="hp-footer__link" data-route="kaynaklar" href="./kaynaklar.html">Kaynaklar</a></li>
-<li><a class="hp-footer__link" data-route="isbirligi" href="./isbirligi.html">İşbirliği</a></li>
-</ul>
+<ul class="hp-footer__list"><li><a class="hp-footer__link" href="/kimlik.html">Hakkımızda</a></li><li><a class="hp-footer__link" href="/cover-credits-r117.html">Görsel kaynakları</a></li></ul>
 </div>
 </nav>
 <!-- 4 · Bottom bar -->
@@ -308,5 +239,5 @@
 </div>
 </div>
 </footer>
-<script defer="" src="/assets/js/hpa-integrated.js?v=r125"></script><script defer src="/assets/js/hpa-site-motion-r23.js"></script><script defer src="/assets/js/hpa-editorial-motion-r34.js"></script><script defer src="/assets/mercek-polar-r127/menu.js"></script></body>
+<script defer="" src="/assets/js/hpa-integrated.js?v=approved-scope"></script><script defer src="/assets/js/hpa-site-motion-r23.js"></script><script defer src="/assets/js/hpa-editorial-motion-r34.js"></script><script defer src="/assets/mercek-polar-r127/menu.js?v=approved-scope"></script></body>
 </html>

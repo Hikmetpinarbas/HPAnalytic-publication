@@ -243,8 +243,7 @@
       const hp = h.replace(/index\.html$/, '');
       // Named direct aliases are proved by the existing editorial/laboratory navigation.
       const aliases = {
-        yazi: ['/makale.html', '/premier-kislyak.html', '/premier-besiktas-stoper.html', '/premier-hadj-moussa.html', '/premier-boteli.html'],
-        lab: ['/lab.html']
+        yazi: ['/premier-kislyak.html', '/premier-besiktas-stoper.html', '/premier-hadj-moussa.html', '/premier-boteli.html']
       };
       const exact = p === hp;
       const section = (hp !== '/' && hp.endsWith('/') && p.startsWith(hp))
@@ -930,7 +929,7 @@
       }
     });
 
-    /* Six Signatures on atolye.html (Kilim, Kıyı, Altı Ses, Günebakan, Nefes, Yankı) */
+    /* Existing signature component */
     const sigGrid = document.querySelector('.im');
     if (sigGrid) {
       const figs = [...sigGrid.querySelectorAll('figure')];

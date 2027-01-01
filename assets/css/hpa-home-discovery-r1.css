@@ -72,7 +72,7 @@ body:has(#hpa-main) .hp-footer__source{padding-bottom:6px}
 }
 @media(max-width:360px){
  #hpa-main #kesif .hpf-head{gap:6px}
- #hpa-main #kesif .hpf-head h2{font-size:clamp(28px,9.4vw,34px)}
+ #hpa-main #kesif .hpf-head :is(h1,h2){font-size:clamp(28px,9.4vw,34px)}
  #hpa-main #kesif .hpf-text-link{flex:0 0 auto;white-space:nowrap;font-size:12px}
 }
 

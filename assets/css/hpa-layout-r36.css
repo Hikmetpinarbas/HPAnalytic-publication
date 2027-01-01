@@ -44,7 +44,7 @@
 #hpa-h04 #hpa-main #kesif .hpf-head {
   align-items:end;gap:12px;margin:0 0 clamp(14px,2vw,24px)
 }
-#hpa-h04 #hpa-main :is(#kesif .hpf-head h2,.hpa-data-rail h2) {
+#hpa-h04 #hpa-main :is(#kesif .hpf-head :is(h1,h2),.hpa-data-rail h2) {
   margin:0;color:var(--hpa-paper);font:400 clamp(30px,4.1vw,58px)/1.02 var(--hpa-display);
   letter-spacing:-.035em;text-wrap:balance
 }
