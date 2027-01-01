@@ -16,6 +16,6 @@ const rail=host.children[0],slides=rail.children;
 assert.equal(slides.length,16);
 assert.ok(slides.every(s=>s.children[1].children.length===2));
 assert.equal(slides.filter(s=>s.children[2].children.some(n=>(n.textContent||'').includes('Kısa örneklem'))).length,4);
-assert.ok(fs.readFileSync('premier-besiktas-stoper.html','utf8').includes('data-hpa-cb-compact'));
+assert.ok(fs.readFileSync('premier-besiktas-stoper.html','utf8').includes('data-hpa-polar="cb-roles"'));
 assert.ok(!fs.readFileSync('premier-besiktas-stoper.html','utf8').includes('data-mercek-carousel="besiktas-stoper"'));
 console.log('PASS: 16 comparisons, 2 metrics each, 4 short-sample notices, no legacy mount');

@@ -1,4 +1,3 @@
-// Adaptation: Claude chiaroscuro + Atrium micro-interaction; native Sergi navigation.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const fine=matchMedia('(hover:hover) and (pointer:fine)');
 const hero=document.querySelector('.kapak');

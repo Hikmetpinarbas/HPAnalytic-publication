@@ -1,4 +1,4 @@
-/* DeepSeek menu donor, mounted on the existing native dialog. No new router. */
+/* HPAnalytic bileşeni */
 (()=> {
  const plan=document.getElementById('plan');if(!plan)return;
  const rooms=[...plan.querySelectorAll('.odalar a[href]')];if(!rooms.length)return;

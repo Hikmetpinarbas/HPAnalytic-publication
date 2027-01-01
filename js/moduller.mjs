@@ -1,7 +1,4 @@
-// Takılabilir modül kancaları. Antigravity / Codex ileride bir slota mount sağlayınca bağlanır.
-// Slot:  <div data-modul="antigravity" data-durum="HOLD">…</div>
-// Kayıt: window.__HPA_MODUL['antigravity'] = { mount(el){ /* kendi verisini getirir */ } };
-//        sonra: dispatchEvent(new Event('hpa:modul'))
+// Takılabilir modül kancaları: mevcut veri ve seçim sözleşmesini korur.
 // Kural: modül ana V3 bus'ını değiştirmez, ikinci seçim yöneticisi kurmaz, aynı source receipt/event_id kullanır.
 const R = (window.__HPA_MODUL = window.__HPA_MODUL || {});
 async function bagla() {

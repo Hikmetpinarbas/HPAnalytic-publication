@@ -1,4 +1,4 @@
-/* Curated from actual Antigravity Neon donor: one optical focus, native rail. */
+/* HPAnalytic bileşeni */
 #hpf-rail{--hpf-peek:clamp(16px,4.2vw,56px);--hpf-gap:clamp(7px,1vw,12px);box-sizing:border-box;padding-inline:var(--hpf-peek);gap:var(--hpf-gap);scroll-padding-inline:var(--hpf-peek)}
 #hpf-rail .hpf-slide{flex:0 0 100%;scroll-snap-align:center;box-sizing:border-box;min-width:0}
 #hpf-rail .hpf-slide .hpf-copy{opacity:1;transition:none}

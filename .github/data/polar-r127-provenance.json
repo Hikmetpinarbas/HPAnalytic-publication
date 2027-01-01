@@ -1,0 +1,14 @@
+{
+  "schema": "hpa.polar.provenance.v1",
+  "reference": "https://github.com/harshkrishna17/Polar-Shot-Map-in-R",
+  "reference_credit": "Harsh Krishna",
+  "implementation": "Independent HPAnalytic role-metric polar plots; no upstream source code or image copied.",
+  "data_sources": [
+    "assets/mercek-r114/carousel-data.js",
+    "assets/mercek-flow-r120/data.json",
+    "premier-boteli.html",
+    "premier-besiktas-stoper.html"
+  ],
+  "heat_source": "assets/visual-scale-r118/topography.json",
+  "limitations": "Metric angles are categories, not shot directions. Heat cells are event-label counts, not tracking or pitch control."
+}

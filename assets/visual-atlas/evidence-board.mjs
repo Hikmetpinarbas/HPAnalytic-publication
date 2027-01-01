@@ -1,4 +1,4 @@
-/** HPAnalytic evidence reader. DeepSeek structure adapted. No selection store or rAF. */
+/* HPAnalytic bileşeni */
 const isObj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const txt=x=>typeof x==='string'&&x.trim()?x.trim():null;
 const num=x=>typeof x==='number'&&Number.isFinite(x)?x:null;

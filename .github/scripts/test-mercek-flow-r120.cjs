@@ -12,7 +12,7 @@ for(const k of ['work','peers'])assert.ok(d.boteli[k].players.every(p=>p.values.
 for(const slug of ['kislyak','boteli']){
  const h=read('premier-'+slug+'.html');
  assert.ok(!h.includes('data-v118-player=')&&!h.includes('data-mercek-carousel='));
- assert.ok(h.includes('/assets/mercek-flow-r120/flow.js')&&h.includes('/assets/mercek-flow-r120/flow.css'));
+ assert.ok(h.includes('data-hpa-polar='));
  assert.ok(h.includes('id="mercek"'));
 }
 assert.ok(!read('premier-kislyak.html').includes('class="kr-donor-svg"'));

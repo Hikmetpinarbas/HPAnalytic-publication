@@ -220,7 +220,7 @@
 .p-master-article article.gv h2{font:400 clamp(26px,3vw,38px)/1.1 var(--hpai-serif);letter-spacing:-.015em;margin:2.2em 0 .6em;padding-top:.7em;border-top:1px solid var(--hpai-line2);max-width:24ch}
 .p-master-article .eyebrow{margin-bottom:10px}
 
-/* ================= ANTIGRAVITY FINAL MOTION LAYER (additive, dark-only, 9-token) ================= */
+/* HPAnalytic bileşeni */
 /* Unified 1.0 / 0.35 selection contrast for graph rooms (overrides harsh .12 dim) */
 .hpai-gv .target{transition:opacity 200ms cubic-bezier(.16,1,.3,1),filter 200ms ease}
 .hpai-gv .target.muted{opacity:.35!important}

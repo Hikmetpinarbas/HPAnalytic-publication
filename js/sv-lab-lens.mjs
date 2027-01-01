@@ -1,5 +1,4 @@
-/* DeepSeek interaction contract, additive physical binding for Claude's unchanged
-   sonar1 and Günebakan SVG marks. No renderer, no new global bus, no new data. */
+/* HPAnalytic bileşeni */
 import {a as bus,n as yukle} from './p-VG7RWH6I.js';
 const root=document.getElementById('levha');
 if(root){

@@ -60,7 +60,7 @@
  [data-hpa-art="cloud-editorial-draft"] #saha [data-hpa-art-veil]{transition:none!important}
 }
 
-/* Claude art critique: home-only editorial rhythm; selection remains a role match. */
+/* HPAnalytic bileşeni */
 [data-hpa-art="cloud-editorial-draft"] #saha .hpai-celllabel{
   fill:#F4F2EC;fill-opacity:.94;stroke:none!important;stroke-width:0!important;
   font-family:'JetBrains Mono',monospace;font-weight:500;font-size:1.25px;letter-spacing:.12px;
