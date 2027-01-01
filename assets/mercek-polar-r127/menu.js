@@ -1,11 +1,7 @@
 /* Shared, keyboard-accessible navigation. Native dialog; no external runtime. */
 (function(){
 'use strict';
-const groups=[
- ['Yayın',[['/','Ana sayfa'],['/yazi/','Yazılar'],['/premier-kislyak.html','Kislyak'],['/premier-boteli.html','Boteli'],['/premier-hadj-moussa.html','Hadj Moussa'],['/premier-besiktas-stoper.html','Dört stoper']]],
- ['Keşfet',[['/grafik-skalasi.html','Grafik Skalası'],['/lab.html','Alan laboratuvarı'],['/kultur.html','Kültür'],['/arama.html','Arama'],['/harita.html','Site haritası']]],
- ['HPAnalytic',[['/kimlik.html','Hakkımızda'],['/manifesto.html','Manifesto'],['/kaynaklar.html','Kaynaklar'],['/isbirligi.html','İşbirliği']]]
-];
+const groups = [["Yayın", [["/", "Ana sayfa"], ["/yazi/", "Yazılar"], ["/premier-kislyak.html", "Matvey Kislyak"], ["/premier-boteli.html", "Winsley Boteli"], ["/premier-hadj-moussa.html", "Anis Hadj Moussa"], ["/premier-besiktas-stoper.html", "Beşiktaş’ın dört stoper adayı"]]], ["Keşfet", [["/arama.html", "Arama"], ["/harita.html", "Site haritası"], ["/en/", "English edition"]]], ["HPAnalytic", [["/kimlik.html", "Hakkımızda"], ["/cover-credits-r117.html", "Görsel kaynakları"]]]];
 function boot(){
  if(document.getElementById('hpa-menu-r127'))return;
  const d=document.createElement('dialog');d.id='hpa-menu-r127';d.className='hp-menu';d.setAttribute('aria-labelledby','hp-menu-title');

@@ -19,7 +19,7 @@ function legend(p,items){p.replaceChildren();for(const [label,c] of items){let e
 function hit(g,label,cb){g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',label);g.addEventListener('click',cb);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cb()}})}
 function motion(n){if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&root.gsap)gsap.fromTo(n,{opacity:.65},{opacity:1,duration:.28,clearProps:'opacity'})}
 function swipe(box,cb){let a=null;box.addEventListener('pointerdown',e=>{a=[e.clientX,e.clientY]});box.addEventListener('pointerup',e=>{if(!a)return;let dx=e.clientX-a[0],dy=e.clientY-a[1];a=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.3*Math.abs(dy))cb(dx<0?1:-1)});box.addEventListener('pointercancel',()=>a=null)}
-const load=Promise.all(['players','topography','metrica'].map(n=>fetch('/assets/visual-scale-r118/'+n+'.json').then(r=>{if(!r.ok)throw Error(n);return r.json()})));
+const dataFile=n=>fetch('/assets/visual-scale-r118/'+n+'.json').then(r=>{if(!r.ok)throw Error(n);return r.json()});const load=Promise.all([document.querySelector('[data-v118-player],[data-v118-set]')?dataFile('players'):null,document.querySelector('[data-v118-topo]')?dataFile('topography'):null,document.querySelector('[data-v118-metrica]')?dataFile('metrica'):null]);
 function player(host,all,name,allowShots){
  const p=all.players.find(x=>x.name===name);if(!p)throw Error('Oyuncu bulunamadı');
  host.replaceChildren();host.classList.add('hv');let index=0,zone=-1;
