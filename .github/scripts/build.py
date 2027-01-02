@@ -52,6 +52,19 @@ def load_allowlist(root):
             raise FileNotFoundError(f'Allowlisted file is missing: {name}')
     return files
 
+# Public Cloudflare Web Analytics site token (not an API credential).
+CF_BEACON_TOKEN = 'cbdaa97398b44b3797dd439ccb83f81d'
+CF_BEACON = ("<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+             "data-cf-beacon='{\"token\": \"" + CF_BEACON_TOKEN + "\"}'></script>")
+
+def add_web_analytics(html):
+    # Fail closed rather than silently double-counting an existing beacon.
+    if 'cloudflareinsights.com/beacon.min.js' in html or 'data-cf-beacon' in html:
+        raise ValueError('Existing Cloudflare beacon: review before publishing')
+    if len(re.findall(r'</head\s*>', html, re.I)) != 1:
+        raise ValueError('Expected exactly one HTML head for analytics')
+    return re.sub(r'</head\s*>', lambda m: CF_BEACON + '\n' + m[0], html, count=1, flags=re.I)
+
 def transform_public_files(site, root, base):
     for f in site.rglob('*.html'):
         s = f.read_text(encoding='utf-8')
@@ -59,6 +72,7 @@ def transform_public_files(site, root, base):
         s = s.replace('/premier-kislyak.html#hpa-kislyak-axis', '/premier-kislyak.html#mercek')
         s = s.replace('Kislyak ve rol akranları: ilerletici pas ve savunma mücadelesi',
                       'Kislyak ve rol akranları: progresif pas ve savunma mücadelesi')
+        s = add_web_analytics(s)
         f.write_text(s, encoding='utf-8')
     if base:
         names = sorted([re.escape(p.name) for p in root.iterdir()

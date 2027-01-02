@@ -22,6 +22,7 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Verify editorial and release integrity
         run: |
+          python3 .github/scripts/test-web-analytics.py
           python3 .github/scripts/quality.py
           node .github/scripts/test-carousel.cjs
           node .github/scripts/test-mercek-r114.cjs
